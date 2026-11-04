@@ -15,6 +15,21 @@ const STORAGE_KEYS = {
 // Ambiances combinées avec noms épurés (sans Hz dans le bouton) + explication claire de leurs bienfaits
 const DEFAULT_PRESET_MIXES = [
   {
+    id: 'preset-tent-storm',
+    emoji: '⛺',
+    shortName: 'Tempête sous la Tente',
+    tag: 'Effet Cocon',
+    benefit: 'Idéal pour : Dormir profondément bien au chaud à l’abri',
+    description:
+      'La combinaison signature : Pluie sourde sur une tente (70 %) + Orage lointain sans éclairs secs (30 %) + Feu de cheminée qui crépite (50 %) pour la sensation immédiate d’être à l’abri pendant la tempête.',
+    isBuiltin: true,
+    mix: {
+      'rain-tent': 0.7,
+      'distant-thunder': 0.3,
+      'fire': 0.5
+    }
+  },
+  {
     id: 'preset-om-sanctuary',
     emoji: '🕉️',
     shortName: 'Sanctuaire Tibétain',
@@ -47,13 +62,74 @@ const DEFAULT_PRESET_MIXES = [
     }
   },
   {
+    id: 'preset-mountain-chalet',
+    emoji: '🏔️',
+    shortName: 'Chalet d’Altitude',
+    tag: 'Haute Montagne',
+    benefit: 'Idéal pour : S’isoler du froid & relâcher la pression',
+    description:
+      'Le blizzard sifflant d’altitude souffle dehors tandis que vous êtes blotti près d’un feu qui crépite avec le ronronnement calmant d’un chat (25–50 Hz).',
+    isBuiltin: true,
+    mix: {
+      'blizzard': 0.48,
+      'fire': 0.62,
+      'cat-purr': 0.45
+    }
+  },
+  {
+    id: 'preset-cozy-focus',
+    emoji: '☕',
+    shortName: 'Café & Train de Nuit',
+    tag: 'Cocon & Focus',
+    benefit: 'Idéal pour : Travailler, étudier ou lire sans se sentir seul',
+    description:
+      'Le murmure feutré d’un Coffee Shop avec ses tasses au loin, bercé par le « ta-dam, ta-dam » sourd d’un train de nuit et la pluie sur la vitre.',
+    isBuiltin: true,
+    mix: {
+      'coffee-shop': 0.46,
+      'night-train': 0.48,
+      'rain-tent': 0.45
+    }
+  },
+  {
+    id: 'preset-forest-dawn',
+    emoji: '🌲',
+    shortName: 'Aube en Forêt',
+    tag: 'Fraîcheur & Calme',
+    benefit: 'Idéal pour : Méditation matinale, lecture & clarté',
+    description:
+      'L’eau vive d’un ruisseau de montagne, le souffle doux du vent dans les pins, quelques chants espacés de merle et coucou au loin et des carillons de bambou.',
+    isBuiltin: true,
+    mix: {
+      'river': 0.48,
+      'pine-wind': 0.4,
+      'forest-birds': 0.36,
+      'wind-chimes': 0.32
+    }
+  },
+  {
+    id: 'preset-abyss-ice',
+    emoji: '🌊',
+    shortName: 'Abysses & Banquise',
+    tag: 'Isolation Totale',
+    benefit: 'Idéal pour : Couper totalement du monde extérieur',
+    description:
+      'Plongez dans le son sourd et feutré des profondeurs sous-marines mêlé au chant hypnotique des lacs gelés et aux accords lents d’Odyssée Ambient.',
+    isBuiltin: true,
+    mix: {
+      'underwater-abyss': 0.6,
+      'singing-ice': 0.42,
+      'music-odyssey': 0.45
+    }
+  },
+  {
     id: 'preset-528-miracle',
     emoji: '✨',
     shortName: 'Miracle & Cœur',
     tag: 'Harmonie & Amour',
     benefit: 'Idéal pour : Apaiser le stress & ouvrir le cœur',
     description:
-      'Enveloppe la fréquence 528 Hz (réduction du cortisol) dans des arpèges de harpe céleste, des chœurs éthérés et le murmure d’une rivière en forêt.',
+      'Enveloppe la fréquence 528 Hz (réduction du cortisol) dans des arpèges de harpe céleste, des chœurs éthérés et le murmure d’un ruisseau.',
     isBuiltin: true,
     mix: {
       'solfeggio-528': 0.28,
@@ -69,13 +145,13 @@ const DEFAULT_PRESET_MIXES = [
     tag: 'Détente Absolue',
     benefit: 'Idéal pour : Déconnecter après une longue journée',
     description:
-      'Mariez l’accord naturel 432 Hz avec de lents accords Ambient (style Brian Eno), quelques notes de piano feutré et une vraie pluie douce.',
+      'Mariez l’accord naturel 432 Hz avec de lents accords Ambient, quelques notes de piano feutré et une nuit d’été bercée par les grillons.',
     isBuiltin: true,
     mix: {
       'freq-432': 0.28,
       'music-odyssey': 0.48,
       'ambient-piano': 0.4,
-      'rain': 0.42
+      'summer-night': 0.36
     }
   },
   {
@@ -85,7 +161,7 @@ const DEFAULT_PRESET_MIXES = [
     tag: 'Corps & Douceur',
     benefit: 'Idéal pour : Relâcher les tensions physiques',
     description:
-      'Un ensemble de violoncelles chaleureux et de handpan accordés sur la fréquence de sécurité (174 Hz), bercés par le ressac lent des vagues océaniques.',
+      'Un ensemble de violoncelles chaleureux et de handpan accordés sur la fréquence de sécurité (174 Hz), bercés par le ressac lent des vagues sur les galets.',
     isBuiltin: true,
     mix: {
       'solfeggio-174': 0.3,
@@ -101,29 +177,13 @@ const DEFAULT_PRESET_MIXES = [
     tag: 'Sérénité Zen',
     benefit: 'Idéal pour : Paix intérieure & contemplation',
     description:
-      'Les cordes pincées du Koto japonais et la flûte en bambou Shakuhachi dialoguent avec les bols de cristal et l’eau vive d’un ruisseau.',
+      'Les cordes pincées du Koto japonais et la flûte en bambou dialoguent avec les carillons éoliens et une pluie tropicale chaude sur les feuilles.',
     isBuiltin: true,
     mix: {
       'solfeggio-639': 0.25,
       'music-kyoto': 0.48,
-      'crystal-bowls': 0.35,
-      'river': 0.4
-    }
-  },
-  {
-    id: 'preset-lofi-alpha',
-    emoji: '☕',
-    shortName: 'Focus & Flow',
-    tag: 'Concentration',
-    benefit: 'Idéal pour : Travailler, lire ou étudier (TDAH)',
-    description:
-      'Accords veloutés de piano électrique Rhodes, bruit brun enveloppant et onde Alpha sous une pluie fine pour isoler l’esprit des distractions.',
-    isBuiltin: true,
-    mix: {
-      'music-rhodes': 0.5,
-      'binaural-alpha': 0.24,
-      'brown-noise': 0.25,
-      'rain': 0.42
+      'wind-chimes': 0.34,
+      'tropical-rain': 0.42
     }
   },
   {
@@ -133,29 +193,13 @@ const DEFAULT_PRESET_MIXES = [
     tag: 'Détente Sensorielle',
     benefit: 'Idéal pour : Déclencher le relâchement nerveux & le sommeil',
     description:
-      'Tapotements doux sur le bois, pages de livre tournées lentement et tintements de glace sur un tapis de pluie nocturne.',
+      'Tapotements doux sur le bois, pages de livre tournées lentement, pas feutrés dans la neige fraîche et ronronnement de chat.',
     isBuiltin: true,
     mix: {
-      'asmr-tapping': 0.48,
+      'asmr-tapping': 0.46,
       'asmr-pages': 0.42,
-      'ice': 0.35,
-      'rain': 0.22
-    }
-  },
-  {
-    id: 'preset-schumann-earth',
-    emoji: '🌍',
-    shortName: 'Souffle de la Terre',
-    tag: 'Vitalité & Racines',
-    benefit: 'Idéal pour : Se recentrer et retrouver son énergie',
-    description:
-      'La résonance fondamentale de la Terre (Schumann) accompagnée des notes hypnotiques du Handpan et d’une rivière forestière.',
-    isBuiltin: true,
-    mix: {
-      'schumann-resonance': 0.45,
-      'solfeggio-396': 0.26,
-      'handpan': 0.42,
-      'river': 0.45
+      'snow': 0.38,
+      'cat-purr': 0.35
     }
   }
 ];
@@ -186,6 +230,19 @@ const TILE_ICONS = {
   'ethereal-choir': `<svg viewBox="0 0 24 24"><path d="M12 3c-4 4-7 7-7 11a7 7 0 0 0 14 0c0-4-3-7-7-11z"/><circle cx="12" cy="14" r="2.5"/></svg>`,
   'drone-pad': `<svg viewBox="0 0 24 24"><path d="M2 9c4-3 8 3 12 0s6-3 8 0"/><path d="M2 15c4-3 8 3 12 0s6-3 8 0"/></svg>`,
   'ambient-pad': `<svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>`,
+  'rain-tent': `<svg viewBox="0 0 24 24"><polygon points="12 4 2 20 22 20 12 4"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="8" y1="2" x2="6" y2="6"/><line x1="16" y1="2" x2="14" y2="6"/></svg>`,
+  'distant-thunder': `<svg viewBox="0 0 24 24"><path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/><path d="M4 19c3-1.5 6 1.5 9 0s5-1.5 7 0"/></svg>`,
+  'tropical-rain': `<svg viewBox="0 0 24 24"><path d="M17 3c-6 0-11 5-11 11 0 3 2 5 5 5 6 0 11-5 11-11 0-3-2-5-5-5z"/><path d="M6 19L19 6"/><circle cx="8" cy="8" r="1.5"/></svg>`,
+  'underwater-abyss': `<svg viewBox="0 0 24 24"><circle cx="9" cy="15" r="3"/><circle cx="15" cy="9" r="2"/><circle cx="14" cy="18" r="1.5"/><path d="M2 5c3-2 6 2 9 0s6-2 11 0"/></svg>`,
+  'pine-wind': `<svg viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>`,
+  'blizzard': `<svg viewBox="0 0 24 24"><path d="M2 8h15a3 3 0 1 0-3-3"/><path d="M2 12h18a3 3 0 1 1-3 3"/><path d="M2 16h10a3 3 0 1 1-3 3"/><circle cx="6" cy="5" r="1"/><circle cx="18" cy="19" r="1"/></svg>`,
+  'singing-ice': `<svg viewBox="0 0 24 24"><polygon points="12 2 19 9 12 22 5 9 12 2"/><path d="M2 15c3-2 6 2 9 0s6-2 11 0"/></svg>`,
+  'cat-purr': `<svg viewBox="0 0 24 24"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3.1-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5z"/></svg>`,
+  'summer-night': `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><circle cx="18" cy="5" r="1"/><circle cx="15" cy="8" r="1"/></svg>`,
+  'forest-birds': `<svg viewBox="0 0 24 24"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/></svg>`,
+  'coffee-shop': `<svg viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>`,
+  'night-train': `<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16"/><path d="M12 3v8"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/><path d="m8 18-2 3"/><path d="m16 18 2 3"/></svg>`,
+  'wind-chimes': `<svg viewBox="0 0 24 24"><path d="M4 4h16"/><line x1="7" y1="4" x2="7" y2="16"/><line x1="11" y1="4" x2="11" y2="20"/><line x1="15" y1="4" x2="15" y2="14"/><line x1="18" y1="4" x2="18" y2="18"/></svg>`,
   'rain': `<svg viewBox="0 0 24 24"><path d="M16 13v8m-4-6v6m-4-8v8M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/></svg>`,
   'waves': `<svg viewBox="0 0 24 24"><path d="M2 12c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0"/><path d="M2 17c2-2.5 4-2.5 6 0s4 2.5 6 0 4-2.5 6 0"/></svg>`,
   'river': `<svg viewBox="0 0 24 24"><path d="M4 6c3-2 6 2 9 0s5-2 7 0"/><path d="M3 12c3-2 6 2 9 0s5-2 8 0"/><path d="M5 18c3-2 6 2 9 0s4-2 6 0"/></svg>`,
@@ -326,6 +383,10 @@ class ZenApp {
       TILE_ICONS[item.id] ||
       (item.kind === 'sacred-freq' ? TILE_ICONS['sacred-freq'] : TILE_ICONS['ambient-pad']);
 
+    const roleBadgeHtml = item.roleBadge
+      ? `<span class="missing-badge">${item.roleBadge}</span>`
+      : `<span class="missing-badge" data-missing-badge="${item.id}" hidden>Studio HQ</span>`;
+
     article.innerHTML = `
       <div class="tile-top">
         <div class="tile-icon-wrap">
@@ -335,9 +396,7 @@ class ZenApp {
           <div class="equalizer-bars" aria-hidden="true">
             <span></span><span></span><span></span>
           </div>
-          <span class="missing-badge" data-missing-badge="${item.id}" hidden>
-            Studio HQ
-          </span>
+          ${roleBadgeHtml}
         </div>
       </div>
 

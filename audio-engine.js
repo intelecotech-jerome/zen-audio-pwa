@@ -422,13 +422,50 @@ export class SoundEngine {
       },
 
       // =====================================================================
-      // ONGLET 4 : NATURE & EAU (VRAIS FICHIERS AUDIO STUDIO HQ EN BOUCLE)
+      // ONGLET 4 : NATURE, MÉTÉO, FAUNE & COCON (FONDS CONTINUS & TEXTURES)
       // =====================================================================
+      'rain-tent': {
+        id: 'rain-tent',
+        name: 'Pluie sur une Tente',
+        subtitle: 'Son mat, sourd & ultra-sécurisant (Effet cocon)',
+        roleBadge: 'Fond continu',
+        group: '1. L’Eau & la Météo (Les rois du sommeil & du masquage sonore)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'rain-tent',
+        defaultVolume: 0.65,
+        accent: '#38bdf8'
+      },
+      'distant-thunder': {
+        id: 'distant-thunder',
+        name: 'Orage Lointain',
+        subtitle: 'Grondements sourds (40–100 Hz) sans éclairs secs',
+        roleBadge: 'Texture ponctuelle',
+        group: '1. L’Eau & la Météo (Les rois du sommeil & du masquage sonore)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'distant-thunder',
+        defaultVolume: 0.35,
+        accent: '#818cf8'
+      },
+      'tropical-rain': {
+        id: 'tropical-rain',
+        name: 'Pluie Tropicale',
+        subtitle: 'Forêt humide & grosses gouttes sur feuilles',
+        roleBadge: 'Fond continu',
+        group: '1. L’Eau & la Météo (Les rois du sommeil & du masquage sonore)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'tropical-rain',
+        defaultVolume: 0.5,
+        accent: '#2dd4bf'
+      },
       'rain': {
         id: 'rain',
         name: 'Pluie Douce',
-        subtitle: 'Enregistrement Studio • Gouttes & Pluie',
-        group: 'Eau, Forêt & Éléments Naturels (Audio Studio HQ)',
+        subtitle: 'Enregistrement Studio • Averse fine régulière',
+        roleBadge: 'Fond continu',
+        group: '1. L’Eau & la Météo (Les rois du sommeil & du masquage sonore)',
         category: 'nature',
         kind: 'loop',
         src: './assets/sounds/rain.ogg',
@@ -436,23 +473,12 @@ export class SoundEngine {
         defaultVolume: 0.5,
         accent: '#38bdf8'
       },
-      'waves': {
-        id: 'waves',
-        name: 'Vagues Océaniques',
-        subtitle: 'Enregistrement Studio • Ressac marin',
-        group: 'Eau, Forêt & Éléments Naturels (Audio Studio HQ)',
-        category: 'nature',
-        kind: 'loop',
-        src: './assets/sounds/waves.ogg',
-        altSrc: './assets/sounds/waves.mp3',
-        defaultVolume: 0.5,
-        accent: '#0ea5e9'
-      },
       'river': {
         id: 'river',
-        name: 'Rivière & Forêt',
-        subtitle: 'Enregistrement Studio • Ruisseau',
-        group: 'Eau, Forêt & Éléments Naturels (Audio Studio HQ)',
+        name: 'Ruisseau de Montagne',
+        subtitle: 'Clapotis d’eau vive & fraîcheur méditative',
+        roleBadge: 'Fond continu',
+        group: '1. L’Eau & la Météo (Les rois du sommeil & du masquage sonore)',
         category: 'nature',
         kind: 'loop',
         src: './assets/sounds/river.ogg',
@@ -460,17 +486,151 @@ export class SoundEngine {
         defaultVolume: 0.46,
         accent: '#10b981'
       },
+      'waves': {
+        id: 'waves',
+        name: 'Vagues sur les Galets',
+        subtitle: 'Ressac lent (8–10s) • Guide respiratoire',
+        roleBadge: 'Fond continu',
+        group: '1. L’Eau & la Météo (Les rois du sommeil & du masquage sonore)',
+        category: 'nature',
+        kind: 'loop',
+        src: './assets/sounds/waves.ogg',
+        altSrc: './assets/sounds/waves.mp3',
+        defaultVolume: 0.5,
+        accent: '#0ea5e9'
+      },
+      'underwater-abyss': {
+        id: 'underwater-abyss',
+        name: 'Profondeurs Abysses',
+        subtitle: 'Son sourd sous-marin & bulles lentes',
+        roleBadge: 'Fond continu',
+        group: '1. L’Eau & la Météo (Les rois du sommeil & du masquage sonore)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'underwater-abyss',
+        defaultVolume: 0.55,
+        accent: '#0284c7'
+      },
       'fire': {
         id: 'fire',
         name: 'Feu de Cheminée',
         subtitle: 'Enregistrement Studio • Bois qui crépite',
-        group: 'Eau, Forêt & Éléments Naturels (Audio Studio HQ)',
+        roleBadge: 'Texture ponctuelle',
+        group: '1. L’Eau & la Météo (Les rois du sommeil & du masquage sonore)',
         category: 'nature',
         kind: 'loop',
         src: './assets/sounds/fire.ogg',
         altSrc: './assets/sounds/fire.mp3',
         defaultVolume: 0.52,
         accent: '#f97316'
+      },
+      'pine-wind': {
+        id: 'pine-wind',
+        name: 'Vent dans les Pins',
+        subtitle: 'Souffle doux organique & feuilles d’automne',
+        roleBadge: 'Fond continu',
+        group: '2. Le Vent & le Froid (Haute Montagne & Glace)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'pine-wind',
+        defaultVolume: 0.45,
+        accent: '#34d399'
+      },
+      'blizzard': {
+        id: 'blizzard',
+        name: 'Blizzard d’Altitude',
+        subtitle: 'Vent sifflant isolant (Effet chalet montagne)',
+        roleBadge: 'Fond continu',
+        group: '2. Le Vent & le Froid (Haute Montagne & Glace)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'blizzard',
+        defaultVolume: 0.46,
+        accent: '#93c5fd'
+      },
+      'singing-ice': {
+        id: 'singing-ice',
+        name: 'Glace qui Chante',
+        subtitle: 'Vibrations graves de lac gelé & banquise',
+        roleBadge: 'Texture ponctuelle',
+        group: '2. Le Vent & le Froid (Haute Montagne & Glace)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'singing-ice',
+        defaultVolume: 0.44,
+        accent: '#67e8f9'
+      },
+      'cat-purr': {
+        id: 'cat-purr',
+        name: 'Ronronnement de Chat',
+        subtitle: 'Vibration régulière (25–50 Hz) • Calmant direct',
+        roleBadge: 'Fond continu',
+        group: '3. La Faune & la Nature Vivante (Ancrage & Détente)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'cat-purr',
+        defaultVolume: 0.48,
+        accent: '#fb923c'
+      },
+      'summer-night': {
+        id: 'summer-night',
+        name: 'Nuit d’Été (Grillons)',
+        subtitle: 'Grillons & cigales douces • Vacances & tiédeur',
+        roleBadge: 'Texture ponctuelle',
+        group: '3. La Faune & la Nature Vivante (Ancrage & Détente)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'summer-night',
+        defaultVolume: 0.38,
+        accent: '#facc15'
+      },
+      'forest-birds': {
+        id: 'forest-birds',
+        name: 'Oiseaux au Matin',
+        subtitle: 'Chants doux espacés (Merle, rouge-gorge, coucou)',
+        roleBadge: 'Texture ponctuelle',
+        group: '3. La Faune & la Nature Vivante (Ancrage & Détente)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'forest-birds',
+        defaultVolume: 0.38,
+        accent: '#4ade80'
+      },
+      'coffee-shop': {
+        id: 'coffee-shop',
+        name: 'Café Feutré (Coffee Shop)',
+        subtitle: 'Murmure lointain & léger tintement de tasses',
+        roleBadge: 'Fond continu',
+        group: '4. Sons « Cocon & Focus » (Travail, Devoirs & Méditation)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'coffee-shop',
+        defaultVolume: 0.46,
+        accent: '#f59e0b'
+      },
+      'night-train': {
+        id: 'night-train',
+        name: 'Train de Nuit sur Rails',
+        subtitle: '« Ta-dam, ta-dam » régulier et sourd du wagon',
+        roleBadge: 'Fond continu',
+        group: '4. Sons « Cocon & Focus » (Travail, Devoirs & Méditation)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'night-train',
+        defaultVolume: 0.48,
+        accent: '#a78bfa'
+      },
+      'wind-chimes': {
+        id: 'wind-chimes',
+        name: 'Carillons Éoliens',
+        subtitle: 'Notes aléatoires de bambou & métal doux',
+        roleBadge: 'Texture ponctuelle',
+        group: '4. Sons « Cocon & Focus » (Travail, Devoirs & Méditation)',
+        category: 'nature',
+        kind: 'nature-synth',
+        synthType: 'wind-chimes',
+        defaultVolume: 0.38,
+        accent: '#2dd4bf'
       },
 
       // =====================================================================
@@ -480,6 +640,7 @@ export class SoundEngine {
         id: 'asmr-tapping',
         name: 'Tapping Bois & Verre',
         subtitle: 'Ongles & doigts sur bois/objets',
+        roleBadge: 'Texture ponctuelle',
         group: 'Sons de Contact & Manipulation (Audio Studio HQ)',
         category: 'asmr',
         kind: 'loop',
@@ -492,6 +653,7 @@ export class SoundEngine {
         id: 'asmr-scratching',
         name: 'Scratching Texturé',
         subtitle: 'Grattage doux bois & surfaces',
+        roleBadge: 'Texture ponctuelle',
         group: 'Sons de Contact & Manipulation (Audio Studio HQ)',
         category: 'asmr',
         kind: 'loop',
@@ -504,6 +666,7 @@ export class SoundEngine {
         id: 'asmr-pages',
         name: 'Feuilletage de Livre',
         subtitle: 'Manipulation lente de papier épais',
+        roleBadge: 'Texture ponctuelle',
         group: 'Sons de Contact & Manipulation (Audio Studio HQ)',
         category: 'asmr',
         kind: 'loop',
@@ -516,7 +679,8 @@ export class SoundEngine {
         id: 'asmr-plastic',
         name: 'Froissement Plastique',
         subtitle: 'Emballages & cellophane froissés',
-        group: 'Manipulations d’Objets & Textures Cristallines',
+        roleBadge: 'Texture ponctuelle',
+        group: 'Manipulations d’Objets & Textures Hiver ASMR',
         category: 'asmr',
         kind: 'loop',
         src: './assets/sounds/plastic.ogg',
@@ -528,7 +692,8 @@ export class SoundEngine {
         id: 'asmr-bubbles',
         name: 'Bulles & Effervescence',
         subtitle: 'Bulles d’eau & savon délicates',
-        group: 'Manipulations d’Objets & Textures Cristallines',
+        roleBadge: 'Texture ponctuelle',
+        group: 'Manipulations d’Objets & Textures Hiver ASMR',
         category: 'asmr',
         kind: 'loop',
         src: './assets/sounds/bubbles.ogg',
@@ -536,29 +701,31 @@ export class SoundEngine {
         defaultVolume: 0.42,
         accent: '#38bdf8'
       },
-      'ice': {
-        id: 'ice',
-        name: 'Glace qui Craque',
-        subtitle: 'Glaçons cristallins & fissures',
-        group: 'Manipulations d’Objets & Textures Cristallines',
-        category: 'asmr',
-        kind: 'loop',
-        src: './assets/sounds/ice.ogg',
-        altSrc: './assets/sounds/ice.mp3',
-        defaultVolume: 0.45,
-        accent: '#67e8f9'
-      },
       'snow': {
         id: 'snow',
-        name: 'Neige Craquante',
-        subtitle: 'Pas feutrés dans la neige fraîche',
-        group: 'Manipulations d’Objets & Textures Cristallines',
+        name: 'Pas dans la Neige Fraîche',
+        subtitle: 'Crunch sourd et feutré très recherché',
+        roleBadge: 'Texture ponctuelle',
+        group: 'Manipulations d’Objets & Textures Hiver ASMR',
         category: 'asmr',
         kind: 'loop',
         src: './assets/sounds/snow.ogg',
         altSrc: './assets/sounds/snow.mp3',
         defaultVolume: 0.45,
         accent: '#e2e8f0'
+      },
+      'ice': {
+        id: 'ice',
+        name: 'Glace qui Craque',
+        subtitle: 'Glaçons cristallins & fissures fines',
+        roleBadge: 'Texture ponctuelle',
+        group: 'Manipulations d’Objets & Textures Hiver ASMR',
+        category: 'asmr',
+        kind: 'loop',
+        src: './assets/sounds/ice.ogg',
+        altSrc: './assets/sounds/ice.mp3',
+        defaultVolume: 0.45,
+        accent: '#67e8f9'
       }
     };
 
@@ -742,6 +909,8 @@ export class SoundEngine {
       instance = this._createAmbientPad(trackGain);
     } else if (def.kind === 'instrument') {
       instance = this._createInstrumentGenerator(def.instrumentType, trackGain);
+    } else if (def.kind === 'nature-synth') {
+      instance = await this._createNatureSynthGenerator(def.synthType, trackGain);
     } else if (def.kind === 'loop') {
       instance = await this._createNatureLoopOrFallback(def, trackGain);
     }
@@ -2337,8 +2506,1264 @@ export class SoundEngine {
   }
 
   // =========================================================================
-  // 5. LECTEUR DE BOUCLES STUDIO HQ (Seamless Crossfade + Fallback Procédural)
+  // 5. LECTEUR DE BOUCLES STUDIO HQ & GÉNÉRATEURS NATURE/COCON HYBRIDES
   // =========================================================================
+
+  async _ensureStudioBufferLoaded(id) {
+    if (this.decodedBuffers.has(id)) {
+      return this.decodedBuffers.get(id);
+    }
+    const def = this.catalog[id];
+    if (!def || this.missingFiles.has(id)) return null;
+
+    const validUrl = await this._checkFileAvailable(def.src, def.altSrc);
+    if (!validUrl) {
+      this.missingFiles.add(id);
+      return null;
+    }
+    try {
+      const response = await fetch(validUrl);
+      const arrayBuffer = await response.arrayBuffer();
+      const audioBuffer = await this.ctx.decodeAudioData(arrayBuffer);
+      this.decodedBuffers.set(id, audioBuffer);
+      return audioBuffer;
+    } catch (_) {
+      this.missingFiles.add(id);
+      return null;
+    }
+  }
+
+  async _createNatureSynthGenerator(synthType, destinationNode) {
+    switch (synthType) {
+      case 'rain-tent':
+        return await this._createRainOnTent(destinationNode);
+      case 'distant-thunder':
+        return this._createDistantThunder(destinationNode);
+      case 'tropical-rain':
+        return await this._createTropicalRain(destinationNode);
+      case 'underwater-abyss':
+        return await this._createUnderwaterAbyss(destinationNode);
+      case 'pine-wind':
+        return this._createPineWind(destinationNode);
+      case 'blizzard':
+        return this._createMountainBlizzard(destinationNode);
+      case 'singing-ice':
+        return await this._createSingingIceLake(destinationNode);
+      case 'cat-purr':
+        return this._createCatPurr(destinationNode);
+      case 'summer-night':
+        return this._createSummerNightCrickets(destinationNode);
+      case 'forest-birds':
+        return this._createMorningForestBirds(destinationNode);
+      case 'coffee-shop':
+        return this._createCozyCoffeeShop(destinationNode);
+      case 'night-train':
+        return this._createNightTrainRails(destinationNode);
+      case 'wind-chimes':
+        return this._createBambooMetalWindChimes(destinationNode);
+      default:
+        return this._createColoredNoise('pink', destinationNode);
+    }
+  }
+
+  /**
+   * 1. Pluie sur une tente / vitre :
+   * Son mat, sourd et ultra-sécurisant (effet « cocon » immédiat).
+   * Filtre le vrai fichier rain.ogg (ou bruit rose/brun) à travers la résonance acoustique
+   * d'une toile de tente tendue (160–340 Hz) + gouttes sourdes feutrées sur la toile.
+   */
+  async _createRainOnTent(destinationNode) {
+    let active = true;
+    let dropTimer = null;
+    const stopCallbacks = [];
+
+    // Filtre acoustique "intérieur de tente" (coupe les aigus sifflants, renforce le mat 180-320 Hz)
+    const tentLowpass = this.ctx.createBiquadFilter();
+    tentLowpass.type = 'lowpass';
+    tentLowpass.frequency.setValueAtTime(340, this.ctx.currentTime);
+    tentLowpass.Q.setValueAtTime(0.85, this.ctx.currentTime);
+
+    const canvasBody = this.ctx.createBiquadFilter();
+    canvasBody.type = 'peaking';
+    canvasBody.frequency.setValueAtTime(175, this.ctx.currentTime);
+    canvasBody.Q.setValueAtTime(1.1, this.ctx.currentTime);
+    canvasBody.gain.setValueAtTime(5.5, this.ctx.currentTime);
+
+    tentLowpass.connect(canvasBody);
+    canvasBody.connect(destinationNode);
+
+    const rainBuffer = await this._ensureStudioBufferLoaded('rain');
+    if (rainBuffer) {
+      const loopInst = this._startSeamlessBufferLoop(rainBuffer, tentLowpass);
+      stopCallbacks.push(loopInst.stop);
+    }
+
+    // Lit continu de bruit brun/rose mat pour densifier l'effet cocon
+    const warmBed = this._createColoredNoise('brown', tentLowpass);
+    stopCallbacks.push(warmBed.stop);
+
+    // Gouttes sourdes qui tapent la toile de tente au-dessus de la tête
+    const scheduleCanvasDrop = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+
+      const osc = this.ctx.createOscillator();
+      const env = this.ctx.createGain();
+      const pan = this.ctx.createStereoPanner();
+
+      const baseFreq = 135 + Math.random() * 145;
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(baseFreq * 1.35, now);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.72, now + 0.045);
+
+      const amp = 0.09 + Math.random() * 0.12;
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(amp, now + 0.005);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
+
+      pan.pan.setValueAtTime((Math.random() - 0.5) * 1.5, now);
+
+      osc.connect(env);
+      env.connect(pan);
+      pan.connect(tentLowpass);
+
+      osc.start(now);
+      osc.stop(now + 0.065);
+
+      dropTimer = setTimeout(scheduleCanvasDrop, 45 + Math.random() * 110);
+    };
+
+    scheduleCanvasDrop();
+
+    return {
+      stop: () => {
+        active = false;
+        if (dropTimer) clearTimeout(dropTimer);
+        stopCallbacks.forEach((fn) => {
+          try {
+            fn();
+          } catch (_) {}
+        });
+        try {
+          tentLowpass.disconnect();
+          canvasBody.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 2. Orage lointain (Grondements sourds 40–100 Hz) :
+   * AUCUN éclair sec qui fait sursauter ! Uniquement le roulement grave et feutré
+   * du tonnerre au loin (entre 40 et 100 Hz), qui se marie merveilleusement avec le bruit brun.
+   */
+  _createDistantThunder(destinationNode) {
+    let active = true;
+    let rumbleTimer = null;
+    const activeNodes = new Set();
+
+    // Tapis atmosphérique grave très doux (45–80 Hz)
+    const bedFilter = this.ctx.createBiquadFilter();
+    bedFilter.type = 'lowpass';
+    bedFilter.frequency.setValueAtTime(78, this.ctx.currentTime);
+    const bedGain = this.ctx.createGain();
+    bedGain.gain.setValueAtTime(0.32, this.ctx.currentTime);
+    bedFilter.connect(bedGain);
+    bedGain.connect(destinationNode);
+
+    const brownBed = this._createColoredNoise('brown', bedFilter);
+
+    const triggerRollingThunder = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const rollDuration = 6.0 + Math.random() * 3.5;
+
+      // Bruit de grondement filtré strictement entre 40 Hz et 100 Hz
+      const bufLen = Math.floor(this.ctx.sampleRate * rollDuration);
+      const buf = this.ctx.createBuffer(2, bufLen, this.ctx.sampleRate);
+      for (let ch = 0; ch < 2; ch++) {
+        const data = buf.getChannelData(ch);
+        let last = 0;
+        for (let i = 0; i < bufLen; i++) {
+          const white = Math.random() * 2 - 1;
+          last = (last + 0.025 * white) / 1.025;
+          data[i] = last * 3.5;
+        }
+      }
+
+      const src = this.ctx.createBufferSource();
+      src.buffer = buf;
+
+      const bandpass = this.ctx.createBiquadFilter();
+      bandpass.type = 'bandpass';
+      bandpass.frequency.setValueAtTime(52 + Math.random() * 28, now); // 52–80 Hz
+      bandpass.Q.setValueAtTime(0.9, now);
+
+      const safetyLowpass = this.ctx.createBiquadFilter();
+      safetyLowpass.type = 'lowpass';
+      safetyLowpass.frequency.setValueAtTime(102, now); // Coupe tout au-dessus de 100 Hz
+
+      // Onde sub-grave de résonance nuageuse (46–68 Hz)
+      const subOsc = this.ctx.createOscillator();
+      subOsc.type = 'sine';
+      const startFreq = 58 + Math.random() * 18;
+      subOsc.frequency.setValueAtTime(startFreq, now);
+      subOsc.frequency.exponentialRampToValueAtTime(38, now + rollDuration);
+
+      const subGain = this.ctx.createGain();
+      subGain.gain.setValueAtTime(0.28, now);
+
+      // Enveloppe lente à double vague (roulement lointain progressif, zéro attaque brusque)
+      const env = this.ctx.createGain();
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.65, now + rollDuration * 0.28);
+      env.gain.linearRampToValueAtTime(0.32, now + rollDuration * 0.48);
+      env.gain.linearRampToValueAtTime(0.52, now + rollDuration * 0.65);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + rollDuration);
+
+      const pan = this.ctx.createStereoPanner();
+      const startPan = (Math.random() - 0.5) * 1.2;
+      pan.pan.setValueAtTime(startPan, now);
+      pan.pan.linearRampToValueAtTime(-startPan * 0.6, now + rollDuration);
+
+      src.connect(bandpass);
+      bandpass.connect(safetyLowpass);
+      subOsc.connect(subGain);
+      subGain.connect(safetyLowpass);
+
+      safetyLowpass.connect(env);
+      env.connect(pan);
+      pan.connect(destinationNode);
+      if (this.reverbNode) pan.connect(this.reverbNode);
+
+      src.start(now);
+      subOsc.start(now);
+      src.stop(now + rollDuration + 0.1);
+      subOsc.stop(now + rollDuration + 0.1);
+
+      activeNodes.add(src);
+      activeNodes.add(subOsc);
+      src.onended = () => activeNodes.delete(src);
+      subOsc.onended = () => activeNodes.delete(subOsc);
+
+      rumbleTimer = setTimeout(triggerRollingThunder, 6500 + Math.random() * 6500);
+    };
+
+    triggerRollingThunder();
+
+    return {
+      stop: () => {
+        active = false;
+        if (rumbleTimer) clearTimeout(rumbleTimer);
+        brownBed.stop();
+        activeNodes.forEach((n) => {
+          try {
+            n.stop();
+            n.disconnect();
+          } catch (_) {}
+        });
+        try {
+          bedFilter.disconnect();
+          bedGain.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 3. Pluie tropicale / Forêt humide :
+   * Une pluie plus dense et chaude, avec de grosses gouttes qui tombent sur de larges feuilles.
+   */
+  async _createTropicalRain(destinationNode) {
+    let active = true;
+    let leafTimer = null;
+    const stopCallbacks = [];
+
+    const warmCanopyFilter = this.ctx.createBiquadFilter();
+    warmCanopyFilter.type = 'lowpass';
+    warmCanopyFilter.frequency.setValueAtTime(1350, this.ctx.currentTime);
+
+    const humidityBody = this.ctx.createBiquadFilter();
+    humidityBody.type = 'peaking';
+    humidityBody.frequency.setValueAtTime(420, this.ctx.currentTime);
+    humidityBody.Q.setValueAtTime(0.9, this.ctx.currentTime);
+    humidityBody.gain.setValueAtTime(4.0, this.ctx.currentTime);
+
+    warmCanopyFilter.connect(humidityBody);
+    humidityBody.connect(destinationNode);
+
+    const rainBuffer = await this._ensureStudioBufferLoaded('rain');
+    if (rainBuffer) {
+      const loopInst = this._startSeamlessBufferLoop(rainBuffer, warmCanopyFilter);
+      stopCallbacks.push(loopInst.stop);
+    } else {
+      const pinkInst = this._createColoredNoise('pink', warmCanopyFilter);
+      stopCallbacks.push(pinkInst.stop);
+    }
+
+    // Grosses gouttes chaudes tombant sur de larges feuilles de bananier/monstera
+    const triggerBroadLeafDrop = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+
+      const osc = this.ctx.createOscillator();
+      const filter = this.ctx.createBiquadFilter();
+      const env = this.ctx.createGain();
+      const pan = this.ctx.createStereoPanner();
+
+      const dropFreq = 260 + Math.random() * 380;
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(dropFreq * 0.85, now);
+      osc.frequency.exponentialRampToValueAtTime(dropFreq * 1.45, now + 0.028);
+      osc.frequency.exponentialRampToValueAtTime(dropFreq * 0.7, now + 0.065);
+
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(dropFreq, now);
+      filter.Q.setValueAtTime(2.4, now);
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.14 + Math.random() * 0.1, now + 0.006);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+
+      pan.pan.setValueAtTime((Math.random() - 0.5) * 1.6, now);
+
+      osc.connect(filter);
+      filter.connect(env);
+      env.connect(pan);
+      pan.connect(destinationNode);
+      if (this.reverbNode) pan.connect(this.reverbNode);
+
+      osc.start(now);
+      osc.stop(now + 0.085);
+
+      leafTimer = setTimeout(triggerBroadLeafDrop, 65 + Math.random() * 140);
+    };
+
+    triggerBroadLeafDrop();
+
+    return {
+      stop: () => {
+        active = false;
+        if (leafTimer) clearTimeout(leafTimer);
+        stopCallbacks.forEach((fn) => {
+          try {
+            fn();
+          } catch (_) {}
+        });
+        try {
+          warmCanopyFilter.disconnect();
+          humidityBody.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 4. Profondeurs sous-marines (Abysses) :
+   * Un son sourd, feutré, avec quelques bulles lentes. Exceptionnel pour couper totalement du monde extérieur.
+   */
+  async _createUnderwaterAbyss(destinationNode) {
+    let active = true;
+    let bubbleTimer = null;
+    const now = this.ctx.currentTime;
+    const stopCallbacks = [];
+
+    // Filtre hydrophone sous-marin très feutré (< 165 Hz) modulé par un courant marin lent
+    const abyssFilter = this.ctx.createBiquadFilter();
+    abyssFilter.type = 'lowpass';
+    abyssFilter.frequency.setValueAtTime(135, now);
+    abyssFilter.Q.setValueAtTime(1.8, now);
+
+    const currentLfo = this.ctx.createOscillator();
+    const currentDepth = this.ctx.createGain();
+    currentLfo.type = 'sine';
+    currentLfo.frequency.setValueAtTime(0.08, now);
+    currentDepth.gain.setValueAtTime(45, now);
+    currentLfo.connect(currentDepth);
+    currentDepth.connect(abyssFilter.frequency);
+    currentLfo.start(now);
+
+    // Bourdonnement sub-aquatique profond (54 Hz)
+    const subDrone = this.ctx.createOscillator();
+    const subGain = this.ctx.createGain();
+    subDrone.type = 'sine';
+    subDrone.frequency.setValueAtTime(54, now);
+    subGain.gain.setValueAtTime(0.24, now);
+    subDrone.connect(subGain);
+    subGain.connect(destinationNode);
+    subDrone.start(now);
+
+    abyssFilter.connect(destinationNode);
+
+    const wavesBuffer = await this._ensureStudioBufferLoaded('waves');
+    if (wavesBuffer) {
+      const waveLoop = this._startSeamlessBufferLoop(wavesBuffer, abyssFilter);
+      stopCallbacks.push(waveLoop.stop);
+    }
+    const brownBed = this._createColoredNoise('brown', abyssFilter);
+    stopCallbacks.push(brownBed.stop);
+
+    // Bulles sous-marines lentes et feutrées
+    const triggerSlowAbyssBubble = () => {
+      if (!active || !this.ctx) return;
+      const t = this.ctx.currentTime;
+      const count = 1 + Math.floor(Math.random() * 3);
+
+      for (let i = 0; i < count; i++) {
+        const start = t + i * (0.18 + Math.random() * 0.22);
+        const dur = 0.14 + Math.random() * 0.1;
+        const base = 130 + Math.random() * 140;
+
+        const osc = this.ctx.createOscillator();
+        const lowpass = this.ctx.createBiquadFilter();
+        const env = this.ctx.createGain();
+        const pan = this.ctx.createStereoPanner();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(base, start);
+        osc.frequency.exponentialRampToValueAtTime(base * 2.1, start + dur);
+
+        lowpass.type = 'lowpass';
+        lowpass.frequency.setValueAtTime(380, start);
+
+        env.gain.setValueAtTime(0.0001, start);
+        env.gain.linearRampToValueAtTime(0.12, start + dur * 0.25);
+        env.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+        pan.pan.setValueAtTime((Math.random() - 0.5) * 1.2, start);
+
+        osc.connect(lowpass);
+        lowpass.connect(env);
+        env.connect(pan);
+        pan.connect(destinationNode);
+        if (this.reverbNode) pan.connect(this.reverbNode);
+
+        osc.start(start);
+        osc.stop(start + dur + 0.02);
+      }
+
+      bubbleTimer = setTimeout(triggerSlowAbyssBubble, 2400 + Math.random() * 3600);
+    };
+
+    triggerSlowAbyssBubble();
+
+    return {
+      stop: () => {
+        active = false;
+        if (bubbleTimer) clearTimeout(bubbleTimer);
+        stopCallbacks.forEach((fn) => {
+          try {
+            fn();
+          } catch (_) {}
+        });
+        try {
+          currentLfo.stop();
+          subDrone.stop();
+          currentLfo.disconnect();
+          subDrone.disconnect();
+          abyssFilter.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 5. Vent dans les pins / Feuilles d'automne :
+   * Un souffle doux et organique (proche du bruit rose) qui traverse les aiguilles de pins.
+   */
+  _createPineWind(destinationNode) {
+    const now = this.ctx.currentTime;
+
+    const filterPine = this.ctx.createBiquadFilter();
+    filterPine.type = 'bandpass';
+    filterPine.frequency.setValueAtTime(420, now);
+    filterPine.Q.setValueAtTime(1.6, now);
+
+    const filterLeaves = this.ctx.createBiquadFilter();
+    filterLeaves.type = 'lowpass';
+    filterLeaves.frequency.setValueAtTime(680, now);
+
+    const lfo1 = this.ctx.createOscillator();
+    const lfo1Depth = this.ctx.createGain();
+    lfo1.type = 'sine';
+    lfo1.frequency.setValueAtTime(0.09, now);
+    lfo1Depth.gain.setValueAtTime(210, now);
+    lfo1.connect(lfo1Depth);
+    lfo1Depth.connect(filterPine.frequency);
+
+    const lfo2 = this.ctx.createOscillator();
+    const lfo2Depth = this.ctx.createGain();
+    lfo2.type = 'sine';
+    lfo2.frequency.setValueAtTime(0.05, now);
+    lfo2Depth.gain.setValueAtTime(0.55, now);
+
+    const panner = this.ctx.createStereoPanner();
+    lfo2.connect(lfo2Depth);
+    lfo2Depth.connect(panner.pan);
+
+    const outGain = this.ctx.createGain();
+    outGain.gain.setValueAtTime(0.75, now);
+
+    filterPine.connect(filterLeaves);
+    filterLeaves.connect(panner);
+    panner.connect(outGain);
+    outGain.connect(destinationNode);
+
+    const pinkBed = this._createColoredNoise('pink', filterPine);
+    lfo1.start(now);
+    lfo2.start(now);
+
+    return {
+      stop: () => {
+        pinkBed.stop();
+        try {
+          lfo1.stop();
+          lfo2.stop();
+          lfo1.disconnect();
+          lfo2.disconnect();
+          filterPine.disconnect();
+          filterLeaves.disconnect();
+          outGain.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 6. Blizzard / Vent d'altitude :
+   * Plus sifflant et isolant, génial à mixer avec un feu de cheminée pour l'effet « chalet en haute montagne ».
+   */
+  _createMountainBlizzard(destinationNode) {
+    const now = this.ctx.currentTime;
+
+    // 1. Grondement sourd du vent contre les parois du chalet
+    const lowWindFilter = this.ctx.createBiquadFilter();
+    lowWindFilter.type = 'lowpass';
+    lowWindFilter.frequency.setValueAtTime(240, now);
+    lowWindFilter.connect(destinationNode);
+    const brownWind = this._createColoredNoise('brown', lowWindFilter);
+
+    // 2. Sifflement d'altitude résonant à deux rafales croisées
+    const whistleA = this.ctx.createBiquadFilter();
+    whistleA.type = 'bandpass';
+    whistleA.frequency.setValueAtTime(640, now);
+    whistleA.Q.setValueAtTime(4.8, now);
+
+    const whistleB = this.ctx.createBiquadFilter();
+    whistleB.type = 'bandpass';
+    whistleB.frequency.setValueAtTime(920, now);
+    whistleB.Q.setValueAtTime(5.5, now);
+
+    const lfoA = this.ctx.createOscillator();
+    const depthA = this.ctx.createGain();
+    lfoA.type = 'sine';
+    lfoA.frequency.setValueAtTime(0.12, now);
+    depthA.gain.setValueAtTime(280, now);
+    lfoA.connect(depthA);
+    depthA.connect(whistleA.frequency);
+
+    const lfoB = this.ctx.createOscillator();
+    const depthB = this.ctx.createGain();
+    lfoB.type = 'sine';
+    lfoB.frequency.setValueAtTime(0.075, now);
+    depthB.gain.setValueAtTime(340, now);
+    lfoB.connect(depthB);
+    depthB.connect(whistleB.frequency);
+
+    const whistleGain = this.ctx.createGain();
+    whistleGain.gain.setValueAtTime(0.48, now);
+
+    whistleA.connect(whistleGain);
+    whistleB.connect(whistleGain);
+    whistleGain.connect(destinationNode);
+    if (this.reverbNode) whistleGain.connect(this.reverbNode);
+
+    const pinkWind = this._createColoredNoise('pink', whistleA);
+    const pinkWind2 = this._createColoredNoise('pink', whistleB);
+
+    lfoA.start(now);
+    lfoB.start(now);
+
+    return {
+      stop: () => {
+        brownWind.stop();
+        pinkWind.stop();
+        pinkWind2.stop();
+        try {
+          lfoA.stop();
+          lfoB.stop();
+          lfoA.disconnect();
+          lfoB.disconnect();
+          whistleA.disconnect();
+          whistleB.disconnect();
+          whistleGain.disconnect();
+          lowWindFilter.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 7. Glace qui chante / Banquise qui craque :
+   * Le son des lacs gelés : vibrations graves sous la glace + chants de dispersion acoustique
+   * quasi-spatiaux + petits craquements cristallins (ice.ogg), hypnotique avec des nappes de synthé.
+   */
+  async _createSingingIceLake(destinationNode) {
+    let active = true;
+    let singTimer = null;
+    const stopCallbacks = [];
+
+    // 1. Vrais craquements cristallins du fichier ice.ogg
+    const iceBuffer = await this._ensureStudioBufferLoaded('ice');
+    if (iceBuffer) {
+      const iceGain = this.ctx.createGain();
+      iceGain.gain.setValueAtTime(0.55, this.ctx.currentTime);
+      iceGain.connect(destinationNode);
+      const iceLoop = this._startSeamlessBufferLoop(iceBuffer, iceGain);
+      stopCallbacks.push(iceLoop.stop);
+    }
+
+    // 2. Résonance sous-glaciaire grave (vibration de la banquise 58 Hz)
+    const subIce = this.ctx.createOscillator();
+    const subGain = this.ctx.createGain();
+    subIce.type = 'sine';
+    subIce.frequency.setValueAtTime(58, this.ctx.currentTime);
+    subGain.gain.setValueAtTime(0.18, this.ctx.currentTime);
+    subIce.connect(subGain);
+    subGain.connect(destinationNode);
+    subIce.start(this.ctx.currentTime);
+
+    // 3. "Chant des lacs gelés" (ondes de flexion dispersives caractéristiques de la glace)
+    const triggerIceSong = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const dur = 1.4 + Math.random() * 1.8;
+
+      const osc = this.ctx.createOscillator();
+      const env = this.ctx.createGain();
+      const pan = this.ctx.createStereoPanner();
+
+      const startFreq = 480 + Math.random() * 520;
+      const endFreq = 95 + Math.random() * 90;
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(startFreq, now);
+      osc.frequency.exponentialRampToValueAtTime(endFreq, now + dur);
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.14, now + dur * 0.2);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      pan.pan.setValueAtTime((Math.random() - 0.5) * 1.5, now);
+
+      osc.connect(env);
+      env.connect(pan);
+      pan.connect(destinationNode);
+      if (this.reverbNode) pan.connect(this.reverbNode);
+
+      osc.start(now);
+      osc.stop(now + dur + 0.05);
+
+      singTimer = setTimeout(triggerIceSong, 2600 + Math.random() * 4200);
+    };
+
+    triggerIceSong();
+
+    return {
+      stop: () => {
+        active = false;
+        if (singTimer) clearTimeout(singTimer);
+        stopCallbacks.forEach((fn) => {
+          try {
+            fn();
+          } catch (_) {}
+        });
+        try {
+          subIce.stop();
+          subIce.disconnect();
+          subGain.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 8. Ronronnement de chat (25 à 50 Hz) :
+   * Sa vibration régulière (fondamentale 27.5 Hz + harmonique 55 Hz) modulée par un cycle
+   * respiratoire félin naturel agit comme un calmant physique direct.
+   */
+  _createCatPurr(destinationNode) {
+    const now = this.ctx.currentTime;
+
+    // Fondamentale laryngée (27.5 Hz) + 2e harmonique (55 Hz) + timbre doux (82.5 Hz)
+    const oscFund = this.ctx.createOscillator();
+    const oscHarm2 = this.ctx.createOscillator();
+    const oscHarm3 = this.ctx.createOscillator();
+
+    oscFund.type = 'sine';
+    oscFund.frequency.setValueAtTime(27.5, now);
+
+    oscHarm2.type = 'triangle';
+    oscHarm2.frequency.setValueAtTime(55.0, now);
+
+    oscHarm3.type = 'sine';
+    oscHarm3.frequency.setValueAtTime(82.5, now);
+
+    const g1 = this.ctx.createGain();
+    const g2 = this.ctx.createGain();
+    const g3 = this.ctx.createGain();
+    g1.gain.setValueAtTime(0.52, now);
+    g2.gain.setValueAtTime(0.32, now);
+    g3.gain.setValueAtTime(0.12, now);
+
+    const purrBodyFilter = this.ctx.createBiquadFilter();
+    purrBodyFilter.type = 'lowpass';
+    purrBodyFilter.frequency.setValueAtTime(135, now);
+
+    // Cycle respiratoire du chat (~0.26 Hz = 3.8 secondes par inspiration/expiration)
+    const breathLfo = this.ctx.createOscillator();
+    const breathDepth = this.ctx.createGain();
+    breathLfo.type = 'sine';
+    breathLfo.frequency.setValueAtTime(0.26, now);
+    breathDepth.gain.setValueAtTime(0.22, now);
+
+    // Micro-vibration du ronronnement (27.5 Hz AM)
+    const flutterLfo = this.ctx.createOscillator();
+    const flutterDepth = this.ctx.createGain();
+    flutterLfo.type = 'sine';
+    flutterLfo.frequency.setValueAtTime(27.5, now);
+    flutterDepth.gain.setValueAtTime(0.14, now);
+
+    const masterPurrGain = this.ctx.createGain();
+    masterPurrGain.gain.setValueAtTime(0.55, now);
+
+    breathLfo.connect(breathDepth);
+    breathDepth.connect(masterPurrGain.gain);
+    flutterLfo.connect(flutterDepth);
+    flutterDepth.connect(masterPurrGain.gain);
+
+    // Souffle chaud feutré de la respiration féline
+    const breathFilter = this.ctx.createBiquadFilter();
+    breathFilter.type = 'bandpass';
+    breathFilter.frequency.setValueAtTime(210, now);
+    breathFilter.Q.setValueAtTime(1.8, now);
+    const breathNoiseGain = this.ctx.createGain();
+    breathNoiseGain.gain.setValueAtTime(0.14, now);
+    breathFilter.connect(breathNoiseGain);
+    breathNoiseGain.connect(masterPurrGain);
+
+    const softNoise = this._createColoredNoise('pink', breathFilter);
+
+    oscFund.connect(g1);
+    oscHarm2.connect(g2);
+    oscHarm3.connect(g3);
+    g1.connect(purrBodyFilter);
+    g2.connect(purrBodyFilter);
+    g3.connect(purrBodyFilter);
+    purrBodyFilter.connect(masterPurrGain);
+    masterPurrGain.connect(destinationNode);
+
+    oscFund.start(now);
+    oscHarm2.start(now);
+    oscHarm3.start(now);
+    breathLfo.start(now);
+    flutterLfo.start(now);
+
+    return {
+      stop: () => {
+        softNoise.stop();
+        try {
+          oscFund.stop();
+          oscHarm2.stop();
+          oscHarm3.stop();
+          breathLfo.stop();
+          flutterLfo.stop();
+          oscFund.disconnect();
+          oscHarm2.disconnect();
+          oscHarm3.disconnect();
+          masterPurrGain.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 9. Nuit d'été (Grillons et cigales douces) :
+   * Un rythme constant, feutré et hypnotique qui évoque instantanément les vacances et la tiédeur.
+   */
+  _createSummerNightCrickets(destinationNode) {
+    let active = true;
+    let chirpTimer = null;
+    const now = this.ctx.currentTime;
+
+    // 1. Tiédeur nocturne & cigales lointaines très douces
+    const nightAirFilter = this.ctx.createBiquadFilter();
+    nightAirFilter.type = 'bandpass';
+    nightAirFilter.frequency.setValueAtTime(2600, now);
+    nightAirFilter.Q.setValueAtTime(3.2, now);
+
+    const warmthLowpass = this.ctx.createBiquadFilter();
+    warmthLowpass.type = 'lowpass';
+    warmthLowpass.frequency.setValueAtTime(3400, now);
+
+    const airLfo = this.ctx.createOscillator();
+    const airDepth = this.ctx.createGain();
+    airLfo.type = 'sine';
+    airLfo.frequency.setValueAtTime(0.18, now);
+    airDepth.gain.setValueAtTime(0.06, now);
+
+    const airGain = this.ctx.createGain();
+    airGain.gain.setValueAtTime(0.1, now);
+    airLfo.connect(airDepth);
+    airDepth.connect(airGain.gain);
+
+    nightAirFilter.connect(warmthLowpass);
+    warmthLowpass.connect(airGain);
+    airGain.connect(destinationNode);
+
+    const nightBed = this._createColoredNoise('pink', nightAirFilter);
+    airLfo.start(now);
+
+    // 2. Chœur de grillons doux espacés dans le jardin nocturne
+    const triggerCricketChirp = () => {
+      if (!active || !this.ctx) return;
+      const t = this.ctx.currentTime;
+      const baseFreq = 3250 + (Math.random() - 0.5) * 280;
+      const panPos = (Math.random() - 0.5) * 1.4;
+      const pulses = 3 + Math.floor(Math.random() * 2);
+
+      const pan = this.ctx.createStereoPanner();
+      pan.pan.setValueAtTime(panPos, t);
+
+      const mellowFilter = this.ctx.createBiquadFilter();
+      mellowFilter.type = 'lowpass';
+      mellowFilter.frequency.setValueAtTime(3600, t);
+      pan.connect(mellowFilter);
+      mellowFilter.connect(destinationNode);
+      if (this.reverbNode) mellowFilter.connect(this.reverbNode);
+
+      for (let p = 0; p < pulses; p++) {
+        const start = t + p * 0.042;
+        const osc = this.ctx.createOscillator();
+        const env = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(baseFreq, start);
+
+        env.gain.setValueAtTime(0.0001, start);
+        env.gain.linearRampToValueAtTime(0.055, start + 0.008);
+        env.gain.exponentialRampToValueAtTime(0.0001, start + 0.032);
+
+        osc.connect(env);
+        env.connect(pan);
+        osc.start(start);
+        osc.stop(start + 0.036);
+      }
+
+      chirpTimer = setTimeout(triggerCricketChirp, 360 + Math.random() * 520);
+    };
+
+    triggerCricketChirp();
+
+    return {
+      stop: () => {
+        active = false;
+        if (chirpTimer) clearTimeout(chirpTimer);
+        nightBed.stop();
+        try {
+          airLfo.stop();
+          airLfo.disconnect();
+          nightAirFilter.disconnect();
+          warmthLowpass.disconnect();
+          airGain.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 10. Oiseaux de forêt au matin :
+   * Chants doux et espacés (merle mélodieux, rouge-gorge, coucou au loin)
+   * plutôt qu'une volière trop aiguë fatigante.
+   */
+  _createMorningForestBirds(destinationNode) {
+    let active = true;
+    let birdTimer = null;
+
+    const triggerGentleBird = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const pan = this.ctx.createStereoPanner();
+      pan.pan.setValueAtTime((Math.random() - 0.5) * 1.5, now);
+      pan.connect(destinationNode);
+      if (this.reverbNode) pan.connect(this.reverbNode);
+
+      const choice = Math.random();
+
+      if (choice < 0.36) {
+        // 1. Coucou au loin ("Cou-cou" doux à la tierce mineure descendante : 660 Hz -> 528 Hz)
+        const notes = [
+          { freq: 659.25, offset: 0, dur: 0.24, amp: 0.11 },
+          { freq: 528.0, offset: 0.34, dur: 0.36, amp: 0.095 }
+        ];
+        notes.forEach((n) => {
+          const osc = this.ctx.createOscillator();
+          const env = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(n.freq, now + n.offset);
+          env.gain.setValueAtTime(0.0001, now + n.offset);
+          env.gain.linearRampToValueAtTime(n.amp, now + n.offset + 0.035);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + n.offset + n.dur);
+          osc.connect(env);
+          env.connect(pan);
+          osc.start(now + n.offset);
+          osc.stop(now + n.offset + n.dur + 0.02);
+        });
+      } else if (choice < 0.72) {
+        // 2. Merle mélodieux (phrase flûtée grave et ronde entre 1050 Hz et 1550 Hz)
+        const phraseNotes = 3 + Math.floor(Math.random() * 2);
+        for (let i = 0; i < phraseNotes; i++) {
+          const start = now + i * 0.24;
+          const dur = 0.19;
+          const f1 = 1050 + Math.random() * 420;
+          const f2 = 1150 + Math.random() * 450;
+
+          const osc = this.ctx.createOscillator();
+          const env = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f1, start);
+          osc.frequency.exponentialRampToValueAtTime(f2, start + dur);
+
+          env.gain.setValueAtTime(0.0001, start);
+          env.gain.linearRampToValueAtTime(0.09, start + 0.03);
+          env.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+          osc.connect(env);
+          env.connect(pan);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        }
+      } else {
+        // 3. Rouge-gorge doux au loin (petite goutte mélodique liquide)
+        const steps = 3;
+        for (let i = 0; i < steps; i++) {
+          const start = now + i * 0.15;
+          const dur = 0.12;
+          const base = 1650 + i * 140;
+
+          const osc = this.ctx.createOscillator();
+          const env = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(base, start);
+          osc.frequency.exponentialRampToValueAtTime(base * 0.88, start + dur);
+
+          env.gain.setValueAtTime(0.0001, start);
+          env.gain.linearRampToValueAtTime(0.065, start + 0.02);
+          env.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+          osc.connect(env);
+          env.connect(pan);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        }
+      }
+
+      // Espacement naturel (3.2 à 6.5 secondes de calme entre les chants)
+      birdTimer = setTimeout(triggerGentleBird, 3200 + Math.random() * 3400);
+    };
+
+    triggerGentleBird();
+
+    return {
+      stop: () => {
+        active = false;
+        if (birdTimer) clearTimeout(birdTimer);
+      }
+    };
+  }
+
+  /**
+   * 11. Brouhaha de café feutré (Coffee Shop) :
+   * Un murmure lointain de conversations incompréhensibles avec un léger tintement de tasses.
+   * Stimule la concentration sans se sentir seul.
+   */
+  _createCozyCoffeeShop(destinationNode) {
+    let active = true;
+    let cupTimer = null;
+    const now = this.ctx.currentTime;
+    const stopNodes = [];
+
+    // 4 flux de formants vocaux syllabiques feutrés (240 Hz - 780 Hz) = murmure humain indistinct et chaud
+    const formantCenters = [260, 390, 540, 710];
+    const masterMurmur = this.ctx.createBiquadFilter();
+    masterMurmur.type = 'lowpass';
+    masterMurmur.frequency.setValueAtTime(880, now);
+    masterMurmur.connect(destinationNode);
+
+    const pinkSource = this._createColoredNoise('pink', masterMurmur);
+
+    formantCenters.forEach((center, idx) => {
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(center, now);
+      bp.Q.setValueAtTime(2.6, now);
+
+      const syllabicLfo = this.ctx.createOscillator();
+      const syllabicDepth = this.ctx.createGain();
+      syllabicLfo.type = 'sine';
+      syllabicLfo.frequency.setValueAtTime(1.8 + idx * 0.65, now);
+      syllabicDepth.gain.setValueAtTime(75, now);
+      syllabicLfo.connect(syllabicDepth);
+      syllabicDepth.connect(bp.frequency);
+
+      const pan = this.ctx.createStereoPanner();
+      pan.pan.setValueAtTime((idx - 1.5) * 0.45, now);
+
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.22, now);
+
+      const voiceBed = this._createColoredNoise('pink', bp);
+      bp.connect(g);
+      g.connect(pan);
+      pan.connect(masterMurmur);
+
+      syllabicLfo.start(now);
+      stopNodes.push(() => {
+        voiceBed.stop();
+        syllabicLfo.stop();
+        syllabicLfo.disconnect();
+        bp.disconnect();
+      });
+    });
+
+    // Tintements délicats de tasses en porcelaine et petites cuillères au loin
+    const triggerPorcelainClink = () => {
+      if (!active || !this.ctx) return;
+      const t = this.ctx.currentTime;
+
+      const base = 1850 + Math.random() * 650;
+      const pan = this.ctx.createStereoPanner();
+      pan.pan.setValueAtTime((Math.random() - 0.5) * 1.3, t);
+      pan.connect(destinationNode);
+      if (this.reverbNode) pan.connect(this.reverbNode);
+
+      [1.0, 2.38].forEach((ratio, idx) => {
+        const osc = this.ctx.createOscillator();
+        const env = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(base * ratio, t);
+
+        const dur = idx === 0 ? 0.14 : 0.06;
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(idx === 0 ? 0.045 : 0.02, t + 0.003);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+        osc.connect(env);
+        env.connect(pan);
+        osc.start(t);
+        osc.stop(t + dur + 0.02);
+      });
+
+      cupTimer = setTimeout(triggerPorcelainClink, 4500 + Math.random() * 6500);
+    };
+
+    triggerPorcelainClink();
+
+    return {
+      stop: () => {
+        active = false;
+        if (cupTimer) clearTimeout(cupTimer);
+        pinkSource.stop();
+        stopNodes.forEach((fn) => {
+          try {
+            fn();
+          } catch (_) {}
+        });
+        try {
+          masterMurmur.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 12. Train de nuit sur les rails :
+   * Le « ta-dam, ta-dam » régulier et sourd d'un wagon-lit, ultra-efficace pour bercer l'esprit.
+   */
+  _createNightTrainRails(destinationNode) {
+    let active = true;
+    let railTimer = null;
+    const now = this.ctx.currentTime;
+
+    // 1. Roulement continu et sourd de l'intérieur du wagon-lit (60-140 Hz)
+    const cabinLowpass = this.ctx.createBiquadFilter();
+    cabinLowpass.type = 'lowpass';
+    cabinLowpass.frequency.setValueAtTime(145, now);
+
+    const swayLfo = this.ctx.createOscillator();
+    const swayDepth = this.ctx.createGain();
+    swayLfo.type = 'sine';
+    swayLfo.frequency.setValueAtTime(0.35, now); // Bercement lent de la suspension
+    swayDepth.gain.setValueAtTime(32, now);
+    swayLfo.connect(swayDepth);
+    swayDepth.connect(cabinLowpass.frequency);
+
+    const cabinGain = this.ctx.createGain();
+    cabinGain.gain.setValueAtTime(0.65, now);
+    cabinLowpass.connect(cabinGain);
+    cabinGain.connect(destinationNode);
+
+    const cabinBrown = this._createColoredNoise('brown', cabinLowpass);
+    swayLfo.start(now);
+
+    // 2. Le fameux « ta-dam... ta-dam... » régulier et sourd des joints de rails
+    const triggerTaDam = () => {
+      if (!active || !this.ctx) return;
+      const t = this.ctx.currentTime;
+
+      const beats = [
+        { offset: 0.0, freq: 86, amp: 0.28 }, // "ta-"
+        { offset: 0.17, freq: 71, amp: 0.34 }, // "-dam"
+        { offset: 0.72, freq: 82, amp: 0.19 }, // bogie arrière "ta-"
+        { offset: 0.89, freq: 68, amp: 0.23 } // "-dam"
+      ];
+
+      beats.forEach((b) => {
+        const start = t + b.offset;
+        const osc = this.ctx.createOscillator();
+        const env = this.ctx.createGain();
+        const lp = this.ctx.createBiquadFilter();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(b.freq, start);
+        osc.frequency.exponentialRampToValueAtTime(42, start + 0.09);
+
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(130, start);
+
+        env.gain.setValueAtTime(0.0001, start);
+        env.gain.linearRampToValueAtTime(b.amp, start + 0.012);
+        env.gain.exponentialRampToValueAtTime(0.0001, start + 0.11);
+
+        osc.connect(lp);
+        lp.connect(env);
+        env.connect(destinationNode);
+
+        osc.start(start);
+        osc.stop(start + 0.12);
+      });
+
+      railTimer = setTimeout(triggerTaDam, 1650);
+    };
+
+    triggerTaDam();
+
+    return {
+      stop: () => {
+        active = false;
+        if (railTimer) clearTimeout(railTimer);
+        cabinBrown.stop();
+        try {
+          swayLfo.stop();
+          swayLfo.disconnect();
+          cabinLowpass.disconnect();
+          cabinGain.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 13. Carillons éoliens (Bambou & Métal doux) :
+   * Quelques notes pentatoniques aléatoires portées par le vent, auto-accordées
+   * à la fréquence sacrée active.
+   */
+  _createBambooMetalWindChimes(destinationNode) {
+    let active = true;
+    let chimeTimer = null;
+    const pentatonicRatios = [1.0, 1.125, 1.25, 1.5, 1.6667, 2.0, 2.25, 2.5];
+
+    const triggerChimeGust = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const root = this.getHarmonicRootFreq();
+      const notesInGust = 1 + Math.floor(Math.random() * 3);
+
+      for (let i = 0; i < notesInGust; i++) {
+        const start = now + i * (0.16 + Math.random() * 0.28);
+        const ratio = pentatonicRatios[Math.floor(Math.random() * pentatonicRatios.length)];
+        const isBamboo = Math.random() < 0.45;
+
+        const pan = this.ctx.createStereoPanner();
+        pan.pan.setValueAtTime((Math.random() - 0.5) * 1.4, start);
+        pan.connect(destinationNode);
+        if (this.reverbNode) pan.connect(this.reverbNode);
+
+        if (isBamboo) {
+          // Carillon en bambou creux (son boisé chaud et court)
+          const freq = root * ratio * 1.5;
+          const osc = this.ctx.createOscillator();
+          const bp = this.ctx.createBiquadFilter();
+          const env = this.ctx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, start);
+
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(freq, start);
+          bp.Q.setValueAtTime(4.0, start);
+
+          env.gain.setValueAtTime(0.0001, start);
+          env.gain.linearRampToValueAtTime(0.18, start + 0.006);
+          env.gain.exponentialRampToValueAtTime(0.0001, start + 0.42);
+
+          osc.connect(bp);
+          bp.connect(env);
+          env.connect(pan);
+          osc.start(start);
+          osc.stop(start + 0.45);
+        } else {
+          // Carillon en métal doux (Koshi / tube résonant cristallin mais feutré)
+          const freq = root * ratio * 2.0;
+          const osc1 = this.ctx.createOscillator();
+          const osc2 = this.ctx.createOscillator();
+          const env = this.ctx.createGain();
+
+          osc1.type = 'sine';
+          osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(freq, start);
+          osc2.frequency.setValueAtTime(freq * 2.756, start);
+
+          const g2 = this.ctx.createGain();
+          g2.gain.setValueAtTime(0.04, start);
+          g2.gain.exponentialRampToValueAtTime(0.0001, start + 0.4);
+
+          env.gain.setValueAtTime(0.0001, start);
+          env.gain.linearRampToValueAtTime(0.14, start + 0.012);
+          env.gain.exponentialRampToValueAtTime(0.0001, start + 2.6);
+
+          osc1.connect(env);
+          osc2.connect(g2);
+          g2.connect(env);
+          env.connect(pan);
+
+          osc1.start(start);
+          osc2.start(start);
+          osc1.stop(start + 2.7);
+          osc2.stop(start + 0.45);
+        }
+      }
+
+      chimeTimer = setTimeout(triggerChimeGust, 2400 + Math.random() * 3800);
+    };
+
+    triggerChimeGust();
+
+    return {
+      stop: () => {
+        active = false;
+        if (chimeTimer) clearTimeout(chimeTimer);
+      }
+    };
+  }
 
   async _createNatureLoopOrFallback(def, destinationNode) {
     if (this.decodedBuffers.has(def.id)) {
