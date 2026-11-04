@@ -1,7 +1,7 @@
 /**
- * Service Worker (sw.js) — Cache complet Hors-Ligne (App + 11 Enregistrements Studio .ogg)
+ * Service Worker (sw.js) — Cache v6 (Mise à jour immédiate)
  */
-const CACHE_NAME = 'aether-zen-pwa-v5';
+const CACHE_NAME = 'aether-zen-pwa-v6';
 
 const CORE_ASSETS = [
   './',

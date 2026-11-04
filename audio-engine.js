@@ -1,13 +1,15 @@
 /**
  * audio-engine.js
- * Moteur Web Audio API Hybride (Synthèse Mathématique + Musique Générative Auto-Accordée + Boucles Audio Studio HQ)
+ * Moteur Web Audio API Hybride — Aether Relaxation, Méthode Silva, Solfeggio, Instruments & Studio Audio
  *
- * Fonctionnalités clés :
- * 1. Auto-Tune Sacré : Les fonds musicaux génératifs s'accordent mathématiquement en temps réel
- *    sur la Fréquence Sacrée active (174 Hz → 963 Hz, 432 Hz, ou Mantra OM 136.1 Hz).
- * 2. Chant OM Tibétain Diphonique (Gyuto) + Bols Tibétains (frappés + frottés au maillet) + Gong Tam-Tam avec "wash" métallique.
- * 3. 5 Fonds Musicaux Évolutifs complets : Odyssée Ambient, Harpe Céleste & Kalimba, Cordes & Violoncelle, Piano Rhodes Chill, Jardin de Kyoto (Koto & Shakuhachi).
- * 4. Lecteur Seamless Crossfade Loop lisant les vrais enregistrements studio (.ogg/.mp3) de /assets/sounds/ (Pluie, Vagues, Rivière, Feu de bois, Neige, Glace, Tapping, Scratching, Feuilletage, Plastique, Bulles).
+ * Nouveautés :
+ * 1. Architecture "Background Audio Lock-Screen" iOS & Android renforcée :
+ *    - Génération d'un vrai flux WAV continu de 10 secondes (avec micro-bruit thermique non-nul à -52 dB
+ *      pour empêcher le détecteur de silence d'iOS/Android de couper l'AudioContext à l'extinction de l'écran).
+ *    - Reprise automatique sur `statechange` (`interrupted` / `suspended`), `visibilitychange` et WakeLock API.
+ * 2. Méthode Silva (José Silva) :
+ *    - Niveau Alpha Silva (10 Hz : Pulsation isochrone douce + Battement binaural 200/210 Hz pour le travail sur le Moi intérieur).
+ *    - Niveau Thêta Silva (7.5 Hz : Frontière Alpha-Thêta pour la visualisation créatrice et le subconscient).
  */
 
 export class SoundEngine {
@@ -16,6 +18,7 @@ export class SoundEngine {
     this.masterGain = null;
     this.compressor = null;
     this.reverbNode = null;
+    this.streamDest = null;
     this.activeNodes = new Map();
     this.decodedBuffers = new Map();
     this.missingFiles = new Set();
@@ -23,6 +26,7 @@ export class SoundEngine {
     this.isFadingOut = false;
     this.userMasterVolume = 0.85;
     this.keepAliveAudio = null;
+    this.wakeLock = null;
     this.onStateChange = onStateChange;
 
     this.catalog = {
@@ -298,13 +302,85 @@ export class SoundEngine {
       },
 
       // =====================================================================
-      // ONGLET 3 : BRUITS COLORÉS & ONDES CÉRÉBRALES / SCHUMANN
+      // ONGLET 3 : MÉTHODE SILVA, ONDES CÉRÉBRALES & BRUITS COLORÉS
       // =====================================================================
+      'silva-alpha': {
+        id: 'silva-alpha',
+        name: 'Méthode Silva • Alpha',
+        subtitle: 'Moi intérieur & Visualisation (10 Hz)',
+        group: 'Méthode Silva & Ondes Cérébrales (Introspection)',
+        category: 'synthesis',
+        kind: 'silva',
+        baseFreq: 200,
+        beatFreq: 10.0,
+        defaultVolume: 0.36,
+        accent: '#38bdf8'
+      },
+      'silva-theta': {
+        id: 'silva-theta',
+        name: 'Silva Profond • 7.5 Hz',
+        subtitle: 'Subconscient & Créativité (Alpha-Thêta)',
+        group: 'Méthode Silva & Ondes Cérébrales (Introspection)',
+        category: 'synthesis',
+        kind: 'silva',
+        baseFreq: 180,
+        beatFreq: 7.5,
+        defaultVolume: 0.36,
+        accent: '#a78bfa'
+      },
+      'binaural-alpha': {
+        id: 'binaural-alpha',
+        name: 'Onde Alpha Pure',
+        subtitle: 'Flow & Calme mental • 10 Hz',
+        group: 'Méthode Silva & Ondes Cérébrales (Introspection)',
+        category: 'synthesis',
+        kind: 'binaural',
+        baseFreq: 200,
+        beatFreq: 10,
+        defaultVolume: 0.3,
+        accent: '#818cf8'
+      },
+      'binaural-theta': {
+        id: 'binaural-theta',
+        name: 'Onde Thêta Pure',
+        subtitle: 'Méditation profonde • 6 Hz',
+        group: 'Méthode Silva & Ondes Cérébrales (Introspection)',
+        category: 'synthesis',
+        kind: 'binaural',
+        baseFreq: 200,
+        beatFreq: 6,
+        defaultVolume: 0.3,
+        accent: '#c084fc'
+      },
+      'binaural-delta': {
+        id: 'binaural-delta',
+        name: 'Onde Delta Pure',
+        subtitle: 'Sommeil réparateur • 2.5 Hz',
+        group: 'Méthode Silva & Ondes Cérébrales (Introspection)',
+        category: 'synthesis',
+        kind: 'binaural',
+        baseFreq: 200,
+        beatFreq: 2.5,
+        defaultVolume: 0.28,
+        accent: '#60a5fa'
+      },
+      'schumann-resonance': {
+        id: 'schumann-resonance',
+        name: 'Schumann • 7.83 Hz',
+        subtitle: 'Ancrage & Vitalité terrestre',
+        group: 'Méthode Silva & Ondes Cérébrales (Introspection)',
+        category: 'synthesis',
+        kind: 'schumann',
+        carrierFreq: 62.64,
+        beatFreq: 7.83,
+        defaultVolume: 0.42,
+        accent: '#10b981'
+      },
       'white-noise': {
         id: 'white-noise',
         name: 'Bruit Blanc',
         subtitle: 'Masquage sonore intégral',
-        group: 'Bruits Colorés (Synthèse Mathématique)',
+        group: 'Bruits Colorés (Concentration & Sommeil)',
         category: 'synthesis',
         kind: 'noise',
         noiseColor: 'white',
@@ -315,7 +391,7 @@ export class SoundEngine {
         id: 'pink-noise',
         name: 'Bruit Rose',
         subtitle: 'Détente & Pluie fine (-3dB/oct)',
-        group: 'Bruits Colorés (Synthèse Mathématique)',
+        group: 'Bruits Colorés (Concentration & Sommeil)',
         category: 'synthesis',
         kind: 'noise',
         noiseColor: 'pink',
@@ -326,7 +402,7 @@ export class SoundEngine {
         id: 'brown-noise',
         name: 'Bruit Brun',
         subtitle: 'Focus & TDAH (-6dB/oct)',
-        group: 'Bruits Colorés (Synthèse Mathématique)',
+        group: 'Bruits Colorés (Concentration & Sommeil)',
         category: 'synthesis',
         kind: 'noise',
         noiseColor: 'brown',
@@ -337,60 +413,12 @@ export class SoundEngine {
         id: 'green-noise',
         name: 'Bruit Vert',
         subtitle: 'Équilibre naturel • 500 Hz',
-        group: 'Bruits Colorés (Synthèse Mathématique)',
+        group: 'Bruits Colorés (Concentration & Sommeil)',
         category: 'synthesis',
         kind: 'noise',
         noiseColor: 'green',
         defaultVolume: 0.42,
         accent: '#34d399'
-      },
-      'binaural-alpha': {
-        id: 'binaural-alpha',
-        name: 'Onde Alpha',
-        subtitle: 'Flow & Créativité • 10 Hz',
-        group: 'Ondes Cérébrales & Résonance Terrestre (Casque)',
-        category: 'synthesis',
-        kind: 'binaural',
-        baseFreq: 200,
-        beatFreq: 10,
-        defaultVolume: 0.3,
-        accent: '#818cf8'
-      },
-      'binaural-theta': {
-        id: 'binaural-theta',
-        name: 'Onde Thêta',
-        subtitle: 'Méditation profonde • 6 Hz',
-        group: 'Ondes Cérébrales & Résonance Terrestre (Casque)',
-        category: 'synthesis',
-        kind: 'binaural',
-        baseFreq: 200,
-        beatFreq: 6,
-        defaultVolume: 0.3,
-        accent: '#c084fc'
-      },
-      'binaural-delta': {
-        id: 'binaural-delta',
-        name: 'Onde Delta',
-        subtitle: 'Sommeil réparateur • 2.5 Hz',
-        group: 'Ondes Cérébrales & Résonance Terrestre (Casque)',
-        category: 'synthesis',
-        kind: 'binaural',
-        baseFreq: 200,
-        beatFreq: 2.5,
-        defaultVolume: 0.28,
-        accent: '#60a5fa'
-      },
-      'schumann-resonance': {
-        id: 'schumann-resonance',
-        name: 'Schumann 7.83 Hz',
-        subtitle: 'Ancrage & Vitalité (~62.6 Hz)',
-        group: 'Ondes Cérébrales & Résonance Terrestre (Casque)',
-        category: 'synthesis',
-        kind: 'schumann',
-        carrierFreq: 62.64,
-        beatFreq: 7.83,
-        defaultVolume: 0.42,
-        accent: '#10b981'
       },
 
       // =====================================================================
@@ -534,14 +562,9 @@ export class SoundEngine {
       }
     };
 
-    this._initSilentKeepAliveElement();
+    this._initBackgroundPersistence();
   }
 
-  /**
-   * Détecte si une Fréquence Sacrée (ou le Mantra OM 136.1 Hz) est active
-   * et calcule une fondamentale musicale transposée dans l'octave médiane (170 Hz - 280 Hz)
-   * pour que TOUS les fonds musicaux génératifs s'accordent dessus sans aucune dissonance !
-   */
   getHarmonicRootFreq() {
     for (const id of this.activeNodes.keys()) {
       const def = this.catalog[id];
@@ -552,10 +575,12 @@ export class SoundEngine {
         return root;
       }
       if (id === 'tibetan-om') {
-        return 136.1 * 1.5; // Quinte juste compatible 136.1 Hz
+        return 136.1 * 1.5;
+      }
+      if (id === 'silva-alpha') {
+        return 200.0;
       }
     }
-    // Par défaut : Do accordé en diapason harmonieux 432 Hz (C4 = 256 Hz, C3 = 192 Hz)
     return 216.0;
   }
 
@@ -582,13 +607,27 @@ export class SoundEngine {
 
       this.compressor.connect(this.masterGain);
       this.masterGain.connect(this.ctx.destination);
+
+      // Si l'OS tente de suspendre l'AudioContext lors de la mise en veille de l'écran,
+      // on le relance immédiatement tant que la lecture globale est active !
+      this.ctx.addEventListener('statechange', () => {
+        if (
+          this.isGlobalPlaying &&
+          this.activeNodes.size > 0 &&
+          (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted')
+        ) {
+          this.ctx.resume().catch(() => {});
+        }
+      });
     }
 
     if (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted') {
       await this.ctx.resume();
     }
 
-    this._startBackgroundKeepAlive();
+    if (this.isGlobalPlaying && this.activeNodes.size > 0) {
+      this._startBackgroundKeepAlive();
+    }
   }
 
   setMasterVolume(volume) {
@@ -677,6 +716,9 @@ export class SoundEngine {
       this._rampGain(this.masterGain.gain, this.userMasterVolume, 0.25);
     }
 
+    // Démarre immédiatement la session audio d'arrière-plan pendant l'interaction utilisateur
+    this._startBackgroundKeepAlive();
+
     const trackGain = this.ctx.createGain();
     const now = this.ctx.currentTime;
     trackGain.gain.cancelScheduledValues(now);
@@ -690,6 +732,8 @@ export class SoundEngine {
       instance = this._createColoredNoise(def.noiseColor, trackGain);
     } else if (def.kind === 'binaural') {
       instance = this._createBinauralBeat(def.baseFreq, def.beatFreq, trackGain);
+    } else if (def.kind === 'silva') {
+      instance = this._createSilvaMethodSound(def.baseFreq, def.beatFreq, trackGain);
     } else if (def.kind === 'schumann') {
       instance = this._createSchumannResonance(def.carrierFreq, def.beatFreq, trackGain);
     } else if (def.kind === 'sacred-freq') {
@@ -767,7 +811,7 @@ export class SoundEngine {
         }
       }, 380);
     } else {
-      if (this.ctx.state === 'suspended') {
+      if (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted') {
         await this.ctx.resume();
       }
       this.isGlobalPlaying = true;
@@ -940,8 +984,89 @@ export class SoundEngine {
   }
 
   // =========================================================================
-  // 2. ONDES BINAURALES & RÉSONANCE DE SCHUMANN (7.83 Hz / ~62.64 Hz)
+  // 2. MÉTHODE SILVA (10 Hz & 7.5 Hz), ONDES BINAURALES & SCHUMANN
   // =========================================================================
+
+  /**
+   * Générateur spécifique de la Méthode Silva (José Silva) :
+   * Combine :
+   * 1. Le battement binaural stéréo (200 Hz gauche / 210 Hz droite pour 10 Hz Alpha)
+   * 2. La pulsation isochrone douce caractéristique du "Son Alpha Silva" (modulation d'amplitude
+   *    rythmique feutrée à 10 Hz ou 7.5 Hz sur une onde chaude à 100 Hz, efficace même sans casque !)
+   */
+  _createSilvaMethodSound(baseFreq, beatFreq, destinationNode) {
+    const now = this.ctx.currentTime;
+
+    // 1. Couche Binaurale Stéréo
+    const oscLeft = this.ctx.createOscillator();
+    const panLeft = this.ctx.createStereoPanner();
+    oscLeft.type = 'sine';
+    oscLeft.frequency.setValueAtTime(baseFreq, now);
+    panLeft.pan.setValueAtTime(-1, now);
+
+    const oscRight = this.ctx.createOscillator();
+    const panRight = this.ctx.createStereoPanner();
+    oscRight.type = 'sine';
+    oscRight.frequency.setValueAtTime(baseFreq + beatFreq, now);
+    panRight.pan.setValueAtTime(1, now);
+
+    // 2. Couche Isochrone Douce "Silva" (pulsation rythmique veloutée à beatFreq Hz)
+    const isoCarrier = this.ctx.createOscillator();
+    const isoFilter = this.ctx.createBiquadFilter();
+    const isoGain = this.ctx.createGain();
+    const isoPulseLfo = this.ctx.createOscillator();
+    const isoPulseDepth = this.ctx.createGain();
+
+    isoCarrier.type = 'triangle';
+    isoCarrier.frequency.setValueAtTime(baseFreq * 0.5, now); // Sous-octave chaude (100 Hz ou 90 Hz)
+
+    isoFilter.type = 'lowpass';
+    isoFilter.frequency.setValueAtTime(240, now);
+
+    isoGain.gain.setValueAtTime(0.18, now);
+
+    isoPulseLfo.type = 'sine';
+    isoPulseLfo.frequency.setValueAtTime(beatFreq, now); // Pulsation exacte à 10 Hz ou 7.5 Hz
+    isoPulseDepth.gain.setValueAtTime(0.12, now);
+
+    isoPulseLfo.connect(isoPulseDepth);
+    isoPulseDepth.connect(isoGain.gain);
+
+    isoCarrier.connect(isoFilter);
+    isoFilter.connect(isoGain);
+
+    const trim = this.ctx.createGain();
+    trim.gain.setValueAtTime(0.45, now);
+
+    oscLeft.connect(panLeft);
+    panLeft.connect(trim);
+    oscRight.connect(panRight);
+    panRight.connect(trim);
+    isoGain.connect(trim);
+
+    trim.connect(destinationNode);
+
+    oscLeft.start(now);
+    oscRight.start(now);
+    isoCarrier.start(now);
+    isoPulseLfo.start(now);
+
+    return {
+      stop: () => {
+        try {
+          oscLeft.stop();
+          oscRight.stop();
+          isoCarrier.stop();
+          isoPulseLfo.stop();
+          oscLeft.disconnect();
+          oscRight.disconnect();
+          isoCarrier.disconnect();
+          isoPulseLfo.disconnect();
+          trim.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
 
   _createBinauralBeat(baseFreq, beatFreq, destinationNode) {
     const now = this.ctx.currentTime;
@@ -1142,23 +1267,17 @@ export class SoundEngine {
     }
   }
 
-  /**
-   * 4.1 ODYSSÉE AMBIENT (Style Brian Eno) :
-   * Progression de 4 accords riches (Imaj9 -> VIm9 -> IVmaj7 -> Vsus4) qui s'accordent
-   * en temps réel sur la Fréquence Sacrée active !
-   */
   _createMusicalOdyssey(destinationNode) {
     let active = true;
     let timer = null;
     let stepIndex = 0;
     const activeOscs = new Set();
 
-    // Ratios d'accords en justesse harmonique pure par rapport à la fondamentale sacrée
     const chordProgression = [
-      [0.5, 1.0, 1.25, 1.5, 1.875],     // Imaj7
-      [0.416, 0.833, 1.0, 1.25, 1.5],   // VIm9
-      [0.666, 1.0, 1.333, 1.666, 2.0],  // IVmaj9
-      [0.75, 1.125, 1.5, 1.6875, 2.25]  // Vsus4 / add9
+      [0.5, 1.0, 1.25, 1.5, 1.875],
+      [0.416, 0.833, 1.0, 1.25, 1.5],
+      [0.666, 1.0, 1.333, 1.666, 2.0],
+      [0.75, 1.125, 1.5, 1.6875, 2.25]
     ];
 
     const playChordStep = () => {
@@ -1225,23 +1344,18 @@ export class SoundEngine {
     };
   }
 
-  /**
-   * 4.2 HARPE CÉLESTE & KALIMBA (Auto-accordée sur la Fréquence Sacrée active)
-   */
   _createCelestialHarpMusic(destinationNode) {
     let active = true;
     let timer = null;
     let noteIdx = 0;
     const activeOscs = new Set();
 
-    // Arpège pentatonique majeur lumineux (1, 9/8, 5/4, 3/2, 5/3, 2, 9/4, 5/2)
     const harpRatios = [1.0, 1.125, 1.25, 1.5, 1.6667, 2.0, 2.25, 2.5, 2.0, 1.6667, 1.5, 1.25];
 
     const pluckString = () => {
       if (!active || !this.ctx) return;
       const now = this.ctx.currentTime;
       const root = this.getHarmonicRootFreq();
-      // 70% suit l'arpège doux, 30% choisit une note consonante surprise
       const ratio =
         Math.random() < 0.72
           ? harpRatios[noteIdx++ % harpRatios.length]
@@ -1259,7 +1373,7 @@ export class SoundEngine {
       osc1.type = 'triangle';
       osc2.type = 'sine';
       osc1.frequency.setValueAtTime(freq, now);
-      osc2.frequency.setValueAtTime(freq * 2, now); // Brillance kalimba/harpe
+      osc2.frequency.setValueAtTime(freq * 2, now);
 
       const overtoneGain = this.ctx.createGain();
       overtoneGain.gain.setValueAtTime(0.08, now);
@@ -1310,9 +1424,6 @@ export class SoundEngine {
     };
   }
 
-  /**
-   * 4.3 CORDES CHAUDES & VIOLONCELLE ZEN (Warm Strings auto-accordées)
-   */
   _createWarmStringsMusic(destinationNode) {
     let active = true;
     let timer = null;
@@ -1333,7 +1444,6 @@ export class SoundEngine {
       const notes = celloChords[chordStep++ % celloChords.length];
       const dur = 9.0;
 
-      // Filtre de caisse de résonance en bois de violoncelle
       const bodyFilter = this.ctx.createBiquadFilter();
       bodyFilter.type = 'lowpass';
       bodyFilter.frequency.setValueAtTime(540, now);
@@ -1345,7 +1455,6 @@ export class SoundEngine {
       env.gain.setValueAtTime(0.34, now + dur - 3.0);
       env.gain.linearRampToValueAtTime(0.0001, now + dur);
 
-      // Vibrato d'archet expressif (4.8 Hz)
       const vibrato = this.ctx.createOscillator();
       const vibDepth = this.ctx.createGain();
       vibrato.frequency.setValueAtTime(4.8, now);
@@ -1355,7 +1464,7 @@ export class SoundEngine {
       vibrato.stop(now + dur + 0.1);
       activeOscs.add(vibrato);
 
-      notes.forEach((mult, idx) => {
+      notes.forEach((mult) => {
         [-5, +5].forEach((det) => {
           const osc = this.ctx.createOscillator();
           osc.type = 'sawtooth';
@@ -1397,9 +1506,6 @@ export class SoundEngine {
     };
   }
 
-  /**
-   * 4.4 PIANO RHODES CHILL / LO-FI DOUX (Accords 7e/9e veloutés avec tremolo stéréo)
-   */
   _createChillRhodesMusic(destinationNode) {
     let active = true;
     let timer = null;
@@ -1407,10 +1513,10 @@ export class SoundEngine {
     const activeOscs = new Set();
 
     const jazzVoicings = [
-      [0.5, 1.0, 1.25, 1.5, 1.875],     // Imaj7
-      [0.5625, 1.125, 1.333, 1.666, 2], // IIm9
-      [0.4167, 0.833, 1.0, 1.25, 1.5],  // VIm7
-      [0.6667, 1.0, 1.333, 1.666, 1.875]// IVmaj9
+      [0.5, 1.0, 1.25, 1.5, 1.875],
+      [0.5625, 1.125, 1.333, 1.666, 2],
+      [0.4167, 0.833, 1.0, 1.25, 1.5],
+      [0.6667, 1.0, 1.333, 1.666, 1.875]
     ];
 
     const playRhodesChord = () => {
@@ -1421,7 +1527,7 @@ export class SoundEngine {
       const dur = 5.4;
 
       chord.forEach((mult, idx) => {
-        const startOffset = idx * 0.055; // Léger arpègement humain des doigts
+        const startOffset = idx * 0.055;
         const t = now + startOffset;
         const freq = root * mult;
 
@@ -1434,7 +1540,6 @@ export class SoundEngine {
         oscFund.type = 'sine';
         oscFund.frequency.setValueAtTime(freq, t);
 
-        // "Tine" métallique doux caractéristique du Fender Rhodes
         oscTine.type = 'sine';
         oscTine.frequency.setValueAtTime(freq * 4, t);
         tineGain.gain.setValueAtTime(0.035, t);
@@ -1480,15 +1585,11 @@ export class SoundEngine {
     };
   }
 
-  /**
-   * 4.5 JARDIN DE KYOTO (Koto japonais pincé + Flûte Shakuhachi soufflée)
-   */
   _createKyotoGardenMusic(destinationNode) {
     let active = true;
     let timer = null;
     const activeOscs = new Set();
 
-    // Gamme japonaise Hirajoshi accordée sur la fréquence sacrée active
     const hirajoshi = [1.0, 1.125, 1.2, 1.5, 1.6, 2.0, 2.25, 2.4];
 
     const playKyotoPhrase = () => {
@@ -1498,7 +1599,6 @@ export class SoundEngine {
       const ratio = hirajoshi[Math.floor(Math.random() * hirajoshi.length)];
       const freq = root * ratio;
 
-      // 1. Pincement de corde de Koto
       const kotoOsc = this.ctx.createOscillator();
       const kotoFilter = this.ctx.createBiquadFilter();
       const kotoEnv = this.ctx.createGain();
@@ -1528,7 +1628,6 @@ export class SoundEngine {
       kotoOsc.stop(now + 2.9);
       activeOscs.add(kotoOsc);
 
-      // 2. Une fois sur trois, souffle une note longue de flûte Shakuhachi
       if (Math.random() < 0.38) {
         const fluteDur = 4.2;
         const fluteOsc = this.ctx.createOscillator();
@@ -1570,17 +1669,10 @@ export class SoundEngine {
     };
   }
 
-  /**
-   * 4.6 MANTRA OM TIBÉTAIN DIPHONIQUE (136.1 Hz — Moines de Gyuto) :
-   * - Bourdon thoracique grave (68.05 Hz) avec grain laryngé
-   * - Fondamentale sacrée 136.1 Hz
-   * - Harmoniques diphoniques flûtées (544.4 Hz / 680.5 Hz / 816.6 Hz) qui chantent lorsque le "Oooo" se referme en "Mmmm"
-   */
   _createTibetanOmChant(destinationNode) {
     const now = this.ctx.currentTime;
     const baseOm = 136.1;
 
-    // 3 Moines avec décalage d'accordage naturel + sous-harmonique de gorge à 68.05 Hz
     const voices = [
       { freq: baseOm * 0.5, type: 'sawtooth', detune: -3, pan: -0.4, gain: 0.32 },
       { freq: baseOm * 0.5, type: 'triangle', detune: +3, pan: 0.4, gain: 0.26 },
@@ -1589,7 +1681,6 @@ export class SoundEngine {
       { freq: baseOm * 1.5, type: 'triangle', detune: +1, pan: 0.0, gain: 0.14 }
     ];
 
-    // Formants vocaux profonds ("Oooo" -> "Mmmm")
     const formant1 = this.ctx.createBiquadFilter();
     formant1.type = 'bandpass';
     formant1.frequency.setValueAtTime(410, now);
@@ -1600,7 +1691,6 @@ export class SoundEngine {
     formant2.frequency.setValueAtTime(760, now);
     formant2.Q.setValueAtTime(5.5, now);
 
-    // Filtre de résonance diphonique harmonique (harmoniques 4, 5 et 6 de 136.1 Hz : 544.4 Hz - 816.6 Hz)
     const overtoneFilter = this.ctx.createBiquadFilter();
     overtoneFilter.type = 'bandpass';
     overtoneFilter.frequency.setValueAtTime(680.5, now);
@@ -1613,7 +1703,6 @@ export class SoundEngine {
     chestFilter.type = 'lowpass';
     chestFilter.frequency.setValueAtTime(260, now);
 
-    // Cycle respiratoire lent du Mantra OM (12.5 secondes)
     const breathLfo = this.ctx.createOscillator();
     const lfoToF1 = this.ctx.createGain();
     const lfoToF2 = this.ctx.createGain();
@@ -1685,16 +1774,12 @@ export class SoundEngine {
     };
   }
 
-  /**
-   * 4.7 BOLS TIBÉTAINS (Alliage 7 métaux : Chant continu frotté au maillet + Frappes modales)
-   */
   _createTibetanBowls(destinationNode) {
     let active = true;
     let timer = null;
     const activeOscs = new Set();
     const now = this.ctx.currentTime;
 
-    // 1. Bol chantant frotté en continu (Rim Singing Bowl à 272.2 Hz = 2 × 136.1 Hz)
     const rimOsc1 = this.ctx.createOscillator();
     const rimOsc2 = this.ctx.createOscillator();
     const rimGain = this.ctx.createGain();
@@ -1705,10 +1790,10 @@ export class SoundEngine {
     rimOsc1.type = 'sine';
     rimOsc2.type = 'sine';
     rimOsc1.frequency.setValueAtTime(272.2, now);
-    rimOsc2.frequency.setValueAtTime(273.1, now); // Battement lent du métal frotté (0.9 Hz)
+    rimOsc2.frequency.setValueAtTime(273.1, now);
 
     rimGain.gain.setValueAtTime(0.11, now);
-    rimLfo.frequency.setValueAtTime(0.22, now); // Rotation circulaire du maillet en bois autour du bol
+    rimLfo.frequency.setValueAtTime(0.22, now);
     rimLfoDepth.gain.setValueAtTime(0.65, now);
     rimLfo.connect(rimLfoDepth);
     rimLfoDepth.connect(rimPan.pan);
@@ -1726,7 +1811,6 @@ export class SoundEngine {
     activeOscs.add(rimOsc2);
     activeOscs.add(rimLfo);
 
-    // 2. Frappes périodiques de grands bols tibétains
     const bowlRoots = [136.1, 174.0, 204.15, 272.2];
 
     const strikeBowl = () => {
@@ -1851,9 +1935,6 @@ export class SoundEngine {
     };
   }
 
-  /**
-   * 4.8 GONG TAM-TAM & DIAPASONS THÉRAPEUTIQUES (Onde grave + "Wash" métallique réaliste)
-   */
   _createTherapeuticGong(destinationNode) {
     let active = true;
     let timer = null;
@@ -1862,7 +1943,7 @@ export class SoundEngine {
     const triggerGong = () => {
       if (!active || !this.ctx) return;
       const now = this.ctx.currentTime;
-      const base = Math.random() > 0.4 ? 68.05 : 87.0; // Sous-octaves de 136.1 Hz et 174 Hz
+      const base = Math.random() > 0.4 ? 68.05 : 87.0;
       const ratios = [1, 1.36, 1.5, 2.0, 2.78, 3.52];
 
       ratios.forEach((r, idx) => {
@@ -1887,7 +1968,6 @@ export class SoundEngine {
         osc.onended = () => nodes.delete(osc);
       });
 
-      // Ajout du "Wash" métallique (shimmer) qui s'épanouit 1.5s après l'impact de la mailloche
       const washDur = 7.5;
       const bufSize = Math.floor(this.ctx.sampleRate * washDur);
       const washBuf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
@@ -2283,7 +2363,7 @@ export class SoundEngine {
       }
     }
 
-    const fallbackInstance = this._createProceduralNatureOrAsmrFallback(def.id, destinationNode);
+    const fallbackInstance = this._createColoredNoise(def.id === 'fire' ? 'brown' : 'pink', destinationNode);
     return {
       ...fallbackInstance,
       isFallback: true
@@ -2350,40 +2430,116 @@ export class SoundEngine {
     };
   }
 
-  _createProceduralNatureOrAsmrFallback(id, destinationNode) {
-    return this._createColoredNoise(id === 'fire' ? 'brown' : 'pink', destinationNode);
-  }
-
   // =========================================================================
-  // 6. MAINTIEN EN ARRIÈRE-PLAN iOS / ANDROID (Écran Verrouillé & MediaSession)
+  // 6. ARCHITECTURE LECTURE ÉCRAN ÉTEINT / VEILLE SUR iOS & ANDROID
   // =========================================================================
 
-  _initSilentKeepAliveElement() {
-    const silentWavBase64 =
-      'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
+  /**
+   * Génère un vrai fichier WAV PCM 16-bit de 10 secondes contenant un souffle thermique
+   * quasi-inaudible (-52 dB) mais NON-NUL.
+   * Pourquoi ? Sur iOS et Android, un fichier <audio> de 0.01s ou contenant des zéros purs
+   * est détecté comme "silence numérique" et l'OS coupe le moteur Web Audio dès que l'écran
+   * se verrouille. Un vrai flux de 10s non-nul maintient le démon audio matériel actif !
+   */
+  _initBackgroundPersistence() {
+    const sampleRate = 8000;
+    const seconds = 10;
+    const numSamples = sampleRate * seconds;
+    const buffer = new ArrayBuffer(44 + numSamples * 2);
+    const view = new DataView(buffer);
+
+    const writeStr = (offset, str) => {
+      for (let i = 0; i < str.length; i++) {
+        view.setUint8(offset + i, str.charCodeAt(i));
+      }
+    };
+
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + numSamples * 2, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); // PCM
+    view.setUint16(22, 1, true); // Mono
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, 'data');
+    view.setUint32(40, numSamples * 2, true);
+
+    // Onde sub-audible très douce + dither thermique non-nul pour tromper le "silence detector" mobile
+    for (let i = 0; i < numSamples; i++) {
+      const t = i / sampleRate;
+      const carrier = Math.sin(2 * Math.PI * 68.05 * t) * 18 + (Math.random() * 6 - 3);
+      view.setInt16(44 + i * 2, Math.round(carrier), true);
+    }
+
+    const blob = new Blob([buffer], { type: 'audio/wav' });
+    const wavUrl = URL.createObjectURL(blob);
+
     const audio = document.createElement('audio');
-    audio.src = silentWavBase64;
+    audio.src = wavUrl;
     audio.loop = true;
+    audio.preload = 'auto';
     audio.playsInline = true;
     audio.setAttribute('playsinline', '');
     audio.setAttribute('webkit-playsinline', '');
-    audio.volume = 0.01;
+    audio.volume = 0.08;
     this.keepAliveAudio = audio;
+
+    // Écouteur de visibilité : si l'utilisateur verrouille son téléphone ou change d'app,
+    // on force immédiatement la reprise de l'AudioContext et du flux porteur
+    document.addEventListener('visibilitychange', () => {
+      if (this.isGlobalPlaying && this.activeNodes.size > 0) {
+        if (this.ctx && (this.ctx.state === 'suspended' || this.ctx.state === 'interrupted')) {
+          this.ctx.resume().catch(() => {});
+        }
+        if (this.keepAliveAudio && this.keepAliveAudio.paused) {
+          this.keepAliveAudio.play().catch(() => {});
+        }
+        if (document.visibilityState === 'visible') {
+          this._requestWakeLock();
+        }
+      }
+    });
+  }
+
+  async _requestWakeLock() {
+    if ('wakeLock' in navigator && this.isGlobalPlaying) {
+      try {
+        if (!this.wakeLock) {
+          this.wakeLock = await navigator.wakeLock.request('screen');
+          this.wakeLock.addEventListener('release', () => {
+            this.wakeLock = null;
+          });
+        }
+      } catch (_) {}
+    }
+  }
+
+  _releaseWakeLock() {
+    if (this.wakeLock) {
+      this.wakeLock.release().catch(() => {});
+      this.wakeLock = null;
+    }
   }
 
   _startBackgroundKeepAlive() {
-    if (!this.keepAliveAudio) return;
-    if (this.keepAliveAudio.paused) {
+    if (this.keepAliveAudio && this.keepAliveAudio.paused) {
       this.keepAliveAudio.play().catch(() => {});
     }
+    this._requestWakeLock();
     this._updateMediaSession();
   }
 
   _stopBackgroundKeepAlive() {
-    if (!this.keepAliveAudio) return;
-    try {
-      this.keepAliveAudio.pause();
-    } catch (_) {}
+    if (this.keepAliveAudio) {
+      try {
+        this.keepAliveAudio.pause();
+      } catch (_) {}
+    }
+    this._releaseWakeLock();
   }
 
   _updateMediaSession() {
@@ -2398,8 +2554,8 @@ export class SoundEngine {
 
     navigator.mediaSession.metadata = new MediaMetadata({
       title,
-      artist: 'Aether • Fréquences Sacrées, Musique & Studio Audio',
-      album: 'Relaxation, Focus & Méditation',
+      artist: 'Aether • Méditation, Silva & Fréquences Sacrées',
+      album: 'Audio Continu en Arrière-Plan',
       artwork: [
         {
           src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='115' fill='%23090d16'/%3E%3Ccircle cx='256' cy='256' r='140' fill='none' stroke='%2338bdf8' stroke-width='16' stroke-opacity='0.5'/%3E%3Ccircle cx='256' cy='256' r='90' fill='none' stroke='%23818cf8' stroke-width='16'/%3E%3Ccircle cx='256' cy='256' r='45' fill='%23c084fc'/%3E%3C/svg%3E",

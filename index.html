@@ -15,10 +15,10 @@
     <meta name="apple-mobile-web-app-title" content="Aether" />
     <meta
       name="description"
-      content="Application PWA de relaxation, 9 fréquences sacrées Solfeggio, chant OM tibétain 136.1 Hz, instruments, nature et ASMR."
+      content="Application PWA de relaxation, Méthode Silva, 9 fréquences sacrées Solfeggio, chant OM tibétain, instruments et ASMR."
     />
 
-    <title>Aether — Fréquences Sacrées, Instruments, Nature &amp; ASMR</title>
+    <title>Aether — Relaxation, Méthode Silva &amp; Fréquences Sacrées</title>
     <link rel="manifest" href="./manifest.json" />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -26,7 +26,7 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <main class="app-shell">
-      <!-- 1. HEADER : Accueil personnalisable & Sélecteur rapide de Combinaisons / Favoris (100% visible) -->
+      <!-- 1. HEADER : Accueil personnalisable & Carrousel latéral de Sons Combinés avec carte explicative -->
       <header class="app-header">
         <div class="header-top">
           <div class="greeting-block">
@@ -59,11 +59,29 @@
           </button>
         </div>
 
-        <!-- Grille fluide de combinaisons pré-établies + favoris localStorage (retour à la ligne automatique) -->
-        <div id="profiles-bar" class="profiles-bar" aria-label="Profils et favoris"></div>
+        <!-- Carrousel horizontal tactile de combinaisons (noms courts sans Hz) -->
+        <div class="mix-carousel-section">
+          <div class="carousel-header-row">
+            <span class="carousel-section-label">Ambiances &amp; Sons Combinés</span>
+            <span class="carousel-swipe-hint">Glisser ↔</span>
+          </div>
+          <div id="profiles-bar" class="profiles-carousel" aria-label="Ambiances combinées"></div>
+
+          <!-- Carte explicative dynamique sous le carrousel : explique les bienfaits de la combinaison -->
+          <div id="mix-insight-card" class="mix-insight-card">
+            <div class="mix-insight-top">
+              <span id="mix-insight-badge" class="mix-insight-badge">Sélectionnez une ambiance</span>
+              <span id="mix-insight-benefit" class="mix-insight-benefit">Voyage sonore multi-pistes</span>
+            </div>
+            <p id="mix-insight-desc" class="mix-insight-desc">
+              Faites glisser les ambiances ci-dessus et touchez-en une pour lancer instantanément une combinaison harmonieuse et découvrir ses bienfaits.
+            </p>
+            <div id="mix-insight-tracks" class="mix-insight-tracks"></div>
+          </div>
+        </div>
       </header>
 
-      <!-- 2. NAVIGATION PAR ONGLETS CATÉGORISÉS (Grille 3x2 toujours 100% visible sans coupure) -->
+      <!-- 2. NAVIGATION PAR ONGLETS CATÉGORISÉS (Grille 3x2 toujours 100% visible) -->
       <nav class="tabs-nav" role="tablist" aria-label="Catégories sonores">
         <button
           class="tab-btn is-active"
@@ -72,7 +90,7 @@
           data-tab="tab-frequencies"
           type="button"
         >
-          <span>✨ Fréquences Sacrées</span>
+          <span>✨ Fréquences</span>
         </button>
         <button
           class="tab-btn"
@@ -81,7 +99,7 @@
           data-tab="tab-instruments"
           type="button"
         >
-          <span>🕉️ Instruments &amp; OM</span>
+          <span>🕉️ Musique &amp; OM</span>
         </button>
         <button
           class="tab-btn"
@@ -90,7 +108,7 @@
           data-tab="tab-synthesis"
           type="button"
         >
-          <span>🎧 Bruits &amp; Ondes</span>
+          <span>🧠 Silva &amp; Ondes</span>
         </button>
         <button
           class="tab-btn"
@@ -108,7 +126,7 @@
           data-tab="tab-asmr"
           type="button"
         >
-          <span>🫧 ASMR &amp; Triggers</span>
+          <span>🫧 ASMR Studio</span>
         </button>
         <button
           class="tab-btn"
@@ -117,30 +135,30 @@
           data-tab="tab-mix"
           type="button"
         >
-          <span>🌙 Mix &amp; Guide</span>
+          <span>🌙 Minuteur &amp; Guide</span>
         </button>
       </nav>
 
       <!-- ONGLET 1 : Les 9 Fréquences Sacrées (Solfeggio) + 432 Hz -->
       <section id="tab-frequencies" class="tab-panel is-active" role="tabpanel">
         <div class="recommendation-banner">
-          <span>✨ <strong>Conseil d’écoute :</strong> Combinez une fréquence sacrée avec un instrument (Bols, Handpan, Piano, Chœurs) ou un son d’eau pour un enveloppement harmonieux.</span>
+          <span>✨ <strong>Conseil d’écoute :</strong> Combinez une fréquence sacrée avec un fond musical (onglet <em>Musique &amp; OM</em>) ou un son d’eau pour un enveloppement doux.</span>
         </div>
         <div id="frequencies-container" class="categorized-sections"></div>
       </section>
 
-      <!-- ONGLET 2 : Instruments Thérapeutiques, Chant Tibétain OM (136.1 Hz) & Accompagnements -->
+      <!-- ONGLET 2 : Fonds Musicaux Évolutifs, Instruments Thérapeutiques & Chant Tibétain OM -->
       <section id="tab-instruments" class="tab-panel" role="tabpanel">
         <div class="recommendation-banner">
-          <span>🕉️ <strong>Mantra OM (136,1 Hz) &amp; Instruments :</strong> Synthèse modale et formantique temps réel avec réverbération spatiale.</span>
+          <span>🕉️ <strong>Auto-Accordage Sacré :</strong> Les 5 fonds musicaux s’accordent automatiquement sur la fréquence sacrée que vous activez.</span>
         </div>
         <div id="instruments-container" class="categorized-sections"></div>
       </section>
 
-      <!-- ONGLET 3 : Bruits Colorés & Ondes Binaurales / Schumann -->
+      <!-- ONGLET 3 : Méthode Silva, Ondes Cérébrales & Bruits Colorés -->
       <section id="tab-synthesis" class="tab-panel" role="tabpanel">
         <div class="recommendation-banner">
-          <span>🎧 <strong>Casque recommandé :</strong> Les battements binauraux (Alpha, Thêta, Delta) et la résonance de Schumann (7,83 Hz / ~62,6 Hz) agissent par différence de fréquence gauche/droite.</span>
+          <span>🧠 <strong>Méthode Silva (10 Hz &amp; 7,5 Hz) :</strong> Le son Alpha Silva combine une pulsation rythmique feutrée et un battement binaural pour descendre en relaxation profonde et travailler sur son Moi intérieur.</span>
         </div>
         <div id="synthesis-container" class="categorized-sections"></div>
       </section>
@@ -148,20 +166,20 @@
       <!-- ONGLET 4 : Nature & Eau -->
       <section id="tab-nature" class="tab-panel" role="tabpanel">
         <div class="recommendation-banner">
-          <span>💧 <strong>Masquage naturel :</strong> La pluie fine, les vagues et la rivière adoucissent le côté électronique d’une fréquence pure ou d’une onde binaurale.</span>
+          <span>💧 <strong>Enregistrements Studio HQ :</strong> Vraie pluie fine, vagues océaniques, ruisseau en forêt et feu de cheminée crépitant en boucle sans coupure.</span>
         </div>
         <div id="nature-container" class="categorized-sections"></div>
       </section>
 
-      <!-- ONGLET 5 : ASMR & Triggers Binauraux -->
+      <!-- ONGLET 5 : ASMR & Triggers -->
       <section id="tab-asmr" class="tab-panel" role="tabpanel">
         <div class="recommendation-banner">
-          <span>🫧 <strong>ASMR Binaural 3D :</strong> Tapping (bois, flacons de verre), Scratching (velours, micro), Feuilletage de pages, Emballages plastiques, Papier bulle et Glace qui craque spatialisés gauche/droite.</span>
+          <span>🫧 <strong>ASMR &amp; Détente Sensorielle :</strong> Tapping sur bois, grattage texturé, feuilletage de pages, froissement plastique, bulles, neige et glace qui craque.</span>
         </div>
         <div id="asmr-container" class="categorized-sections"></div>
       </section>
 
-      <!-- ONGLET 6 : Combinaisons Pré-établies, Guide d'Association & Minuteur de Sommeil -->
+      <!-- ONGLET 6 : Minuteur de Sommeil, Combinaisons détaillées & Guide -->
       <section id="tab-mix" class="tab-panel" role="tabpanel">
         <div class="glass-card">
           <div class="card-header">
@@ -188,9 +206,9 @@
         <div class="glass-card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Combinaisons Sacrées &amp; Favoris</h2>
+              <h2 class="card-title">Catalogue des Ambiances &amp; Favoris</h2>
               <p class="card-subtitle">
-                Associations pré-établies (Fréquences + Instruments + Nature + ASMR) ou vos mix
+                Touchez une ambiance pour la lancer et voir sa composition détaillée
               </p>
             </div>
           </div>
@@ -200,26 +218,22 @@
         <div class="glass-card">
           <div class="card-header">
             <div>
-              <h2 class="card-title">Guide des Associations Sonores</h2>
-              <p class="card-subtitle">Comment marier fréquences pures, instruments et ASMR</p>
+              <h2 class="card-title">Guide : Méthode Silva &amp; Fréquences</h2>
+              <p class="card-subtitle">Comprendre l’action des ondes et des associations</p>
             </div>
           </div>
           <div class="guide-grid">
             <div class="guide-item">
-              <h4>1. Relaxation profonde (174, 285, 396, 417 Hz • Delta / Thêta)</h4>
-              <p>Associez-les au <strong>Drone Soundscape</strong>, au <strong>Handpan</strong> et aux sons d’eau (<strong>Pluie</strong>, <strong>Rivière</strong>, <strong>Vagues</strong>) pour masquer la pureté électronique.</p>
+              <h4>🧠 La Méthode Silva (Alpha 10 Hz &amp; Thêta 7,5 Hz)</h4>
+              <p>Créée par José Silva, cette méthode utilise une pulsation sonore douce à <strong>10 Hz (Niveau Alpha)</strong> pour ralentir l’activité mentale sans s’endormir. C’est l’état idéal pour l’introspection, la visualisation positive et le dialogue avec son <strong>Moi intérieur</strong>. Le niveau <strong>7,5 Hz</strong> agit à la frontière du subconscient pour lever les blocages profonds.</p>
             </div>
             <div class="guide-item">
-              <h4>2. Harmonie &amp; Ouverture (432, 528, 639 Hz • Onde Alpha)</h4>
-              <p>Sublimez-les avec les <strong>Chœurs Éthérés</strong>, le <strong>Piano Minimaliste</strong> et les <strong>Bols de Cristal de Quartz</strong> aux harmoniques pures.</p>
+              <h4>🕉️ Le Mantra OM (136,1 Hz) &amp; les Bols Tibétains</h4>
+              <p>Résonance traditionnelle liée à la Terre, le chant diphonique <strong>OM</strong> associé aux <strong>Bols Tibétains</strong> et au <strong>Feu de cheminée</strong> crée un cocon vibratoire qui apaise instantanément le stress.</p>
             </div>
             <div class="guide-item">
-              <h4>3. Ancrage Terrestre (Mantra OM 136,1 Hz &amp; Schumann 7,83 Hz)</h4>
-              <p>Combinez le <strong>Chant OM Tibétain</strong> avec les <strong>Bols Tibétains en métal</strong> et le <strong>Gong Thérapeutique</strong> pour une résonance corporelle profonde.</p>
-            </div>
-            <div class="guide-item">
-              <h4>4. Détente Sensorielle &amp; Frissons ASMR</h4>
-              <p>Superposez le <strong>Tapping Bois &amp; Verre</strong>, le <strong>Feuilletage de Livre</strong> ou la <strong>Glace qui Craque</strong> avec une nappe douce ou un bruit rose à faible volume.</p>
+              <h4>✨ Les Fréquences Sacrées &amp; Fonds Musicaux</h4>
+              <p>Grâce à l’<strong>Auto-Accordage Sacré</strong>, chaque fond musical (<em>Harpe, Odyssée Ambient, Violoncelles, Kyoto</em>) s’adapte automatiquement à la fréquence choisie (<strong>174 Hz</strong>, <strong>432 Hz</strong>, <strong>528 Hz</strong>...) pour une écoute musicale sans aucune dissonance.</p>
             </div>
           </div>
         </div>
@@ -232,7 +246,7 @@
         <div class="dock-status">
           <div id="dock-title" class="dock-title">Aucune piste active</div>
           <div id="dock-subtitle" class="dock-subtitle">
-            Touchez plusieurs tuiles ou choisissez un Mix sacré
+            Choisissez une ambiance en haut ou touchez plusieurs tuiles
           </div>
         </div>
 
@@ -263,7 +277,7 @@
         </div>
       </div>
 
-      <!-- RÉGLAGE DE VOLUME GÉNÉRAL (Master Volume du Mix combiné) -->
+      <!-- RÉGLAGE DE VOLUME GÉNÉRAL -->
       <div class="dock-master-volume-row">
         <span class="master-vol-label" title="Volume Général du Mix">
           <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none">

@@ -1,22 +1,27 @@
 /**
  * app.js
- * Contrôleur UI / UX, Fonds Musicaux Auto-Accordés, Enregistrements Studio HQ, Volume Général & Minuteur
+ * Contrôleur UI Mobile-First : Carrousel latéral d'ambiances, Carte explicative dynamique,
+ * Méthode Silva (10 Hz & 7.5 Hz), Fonds Musicaux Auto-Accordés & Maintien en veille
  */
 
 import { SoundEngine } from './audio-engine.js';
 
 const STORAGE_KEYS = {
   USER_NAME: 'aether_user_name_v1',
-  FAVORITE_MIXES: 'aether_favorite_mixes_v3',
+  FAVORITE_MIXES: 'aether_favorite_mixes_v4',
   MASTER_VOLUME: 'aether_master_volume_v1'
 };
 
-// Combinaisons pré-établies enrichies avec les Fonds Musicaux Génératifs + Enregistrements Studio HQ
+// Ambiances combinées avec noms épurés (sans Hz dans le bouton) + explication claire de leurs bienfaits
 const DEFAULT_PRESET_MIXES = [
   {
     id: 'preset-om-sanctuary',
-    name: '🕉️ Sanctuaire Tibétain (OM 136.1 Hz)',
-    tag: 'OM Diphonique + Bols + Gong + Vrai Feu',
+    emoji: '🕉️',
+    shortName: 'Sanctuaire Tibétain',
+    tag: 'Ancrage & Lâcher-prise',
+    benefit: 'Idéal pour : Calmer le mental & méditer profondément',
+    description:
+      'Associe le chant diphonique OM des moines tibétains aux vibrations des bols 7 métaux, du gong et d’un vrai feu de cheminée pour créer un cocon de sécurité intérieure.',
     isBuiltin: true,
     mix: {
       'tibetan-om': 0.5,
@@ -26,9 +31,29 @@ const DEFAULT_PRESET_MIXES = [
     }
   },
   {
+    id: 'preset-silva-mind',
+    emoji: '🧠',
+    shortName: 'Méthode Silva',
+    tag: 'Moi Intérieur',
+    benefit: 'Idéal pour : Introspection, visualisation & subconscient',
+    description:
+      'Utilise la pulsation Alpha Silva (10 Hz) combinée à l’onde subconsciente (7,5 Hz), une nappe lumineuse et un ruisseau doux pour descendre au « niveau de base » et travailler sur son Moi intérieur.',
+    isBuiltin: true,
+    mix: {
+      'silva-alpha': 0.38,
+      'silva-theta': 0.24,
+      'ambient-pad': 0.38,
+      'river': 0.32
+    }
+  },
+  {
     id: 'preset-528-miracle',
-    name: '✨ Miracle & Harpe Céleste (528 Hz)',
-    tag: '528 Hz + Harpe + Chœurs + Rivière',
+    emoji: '✨',
+    shortName: 'Miracle & Cœur',
+    tag: 'Harmonie & Amour',
+    benefit: 'Idéal pour : Apaiser le stress & ouvrir le cœur',
+    description:
+      'Enveloppe la fréquence 528 Hz (réduction du cortisol) dans des arpèges de harpe céleste, des chœurs éthérés et le murmure d’une rivière en forêt.',
     isBuiltin: true,
     mix: {
       'solfeggio-528': 0.28,
@@ -39,8 +64,12 @@ const DEFAULT_PRESET_MIXES = [
   },
   {
     id: 'preset-432-odyssey',
-    name: '🌌 Odyssée 432 Hz & Pluie Studio',
-    tag: '432 Hz + Accords Ambient + Piano + Pluie',
+    emoji: '🌌',
+    shortName: 'Odyssée Céleste',
+    tag: 'Détente Absolue',
+    benefit: 'Idéal pour : Déconnecter après une longue journée',
+    description:
+      'Mariez l’accord naturel 432 Hz avec de lents accords Ambient (style Brian Eno), quelques notes de piano feutré et une vraie pluie douce.',
     isBuiltin: true,
     mix: {
       'freq-432': 0.28,
@@ -51,8 +80,12 @@ const DEFAULT_PRESET_MIXES = [
   },
   {
     id: 'preset-174-strings',
-    name: '🎻 Guérison & Violoncelles (174 Hz)',
-    tag: '174 Hz + Cordes Chaudes + Vagues',
+    emoji: '🎻',
+    shortName: 'Soin & Réconfort',
+    tag: 'Corps & Douceur',
+    benefit: 'Idéal pour : Relâcher les tensions physiques',
+    description:
+      'Un ensemble de violoncelles chaleureux et de handpan accordés sur la fréquence de sécurité (174 Hz), bercés par le ressac lent des vagues océaniques.',
     isBuiltin: true,
     mix: {
       'solfeggio-174': 0.3,
@@ -63,8 +96,12 @@ const DEFAULT_PRESET_MIXES = [
   },
   {
     id: 'preset-kyoto-zen',
-    name: '🎋 Temple de Kyoto (639 Hz)',
-    tag: 'Koto + Flûte + Bols Cristal + Ruisseau',
+    emoji: '🎋',
+    shortName: 'Jardin de Kyoto',
+    tag: 'Sérénité Zen',
+    benefit: 'Idéal pour : Paix intérieure & contemplation',
+    description:
+      'Les cordes pincées du Koto japonais et la flûte en bambou Shakuhachi dialoguent avec les bols de cristal et l’eau vive d’un ruisseau.',
     isBuiltin: true,
     mix: {
       'solfeggio-639': 0.25,
@@ -75,8 +112,12 @@ const DEFAULT_PRESET_MIXES = [
   },
   {
     id: 'preset-lofi-alpha',
-    name: '☕ Focus Rhodes Chill & Alpha',
-    tag: 'Piano Rhodes + Onde Alpha + Pluie',
+    emoji: '☕',
+    shortName: 'Focus & Flow',
+    tag: 'Concentration',
+    benefit: 'Idéal pour : Travailler, lire ou étudier (TDAH)',
+    description:
+      'Accords veloutés de piano électrique Rhodes, bruit brun enveloppant et onde Alpha sous une pluie fine pour isoler l’esprit des distractions.',
     isBuiltin: true,
     mix: {
       'music-rhodes': 0.5,
@@ -87,8 +128,12 @@ const DEFAULT_PRESET_MIXES = [
   },
   {
     id: 'preset-asmr-tingles',
-    name: '🫧 Frissons ASMR Studio',
-    tag: 'Tapping + Pages + Glace + Pluie douce',
+    emoji: '🫧',
+    shortName: 'Frissons ASMR',
+    tag: 'Détente Sensorielle',
+    benefit: 'Idéal pour : Déclencher le relâchement nerveux & le sommeil',
+    description:
+      'Tapotements doux sur le bois, pages de livre tournées lentement et tintements de glace sur un tapis de pluie nocturne.',
     isBuiltin: true,
     mix: {
       'asmr-tapping': 0.48,
@@ -99,8 +144,12 @@ const DEFAULT_PRESET_MIXES = [
   },
   {
     id: 'preset-schumann-earth',
-    name: '🌍 Schumann 7.83 Hz & Forêt',
-    tag: 'Ancrage Terrestre + Handpan + Rivière',
+    emoji: '🌍',
+    shortName: 'Souffle de la Terre',
+    tag: 'Vitalité & Racines',
+    benefit: 'Idéal pour : Se recentrer et retrouver son énergie',
+    description:
+      'La résonance fondamentale de la Terre (Schumann) accompagnée des notes hypnotiques du Handpan et d’une rivière forestière.',
     isBuiltin: true,
     mix: {
       'schumann-resonance': 0.45,
@@ -116,6 +165,8 @@ const TILE_ICONS = {
   'pink-noise': `<svg viewBox="0 0 24 24"><path d="M4 14c2-4 4-4 6 0s4 4 6 0 4-4 4 0"/><path d="M4 18c2-3 4-3 6 0s4 3 6 0 4-3 4 0"/></svg>`,
   'brown-noise': `<svg viewBox="0 0 24 24"><path d="M3 17c3-6 6-6 9 0s6 6 9 0"/><path d="M3 11c3-4 6-4 9 0s6 4 9 0"/></svg>`,
   'green-noise': `<svg viewBox="0 0 24 24"><path d="M12 3c4.5 4 7 8 7 12a7 7 0 1 1-14 0c0-4 2.5-8 7-12z"/><path d="M12 10v9"/></svg>`,
+  'silva-alpha': `<svg viewBox="0 0 24 24"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><circle cx="12" cy="12" r="3.5"/></svg>`,
+  'silva-theta': `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg>`,
   'binaural-alpha': `<svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>`,
   'binaural-theta': `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="9" ry="4"/></svg>`,
   'binaural-delta': `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
@@ -164,6 +215,7 @@ class ZenApp {
     this.renderGreeting();
     this.renderCategorizedGrids();
     this.renderProfilesAndMixes();
+    this.enableCarouselDragScroll();
     this.bindEvents();
     this.registerServiceWorker();
 
@@ -325,6 +377,7 @@ class ZenApp {
       const currentSliderVal = Number(slider.value) / 100;
       await this.engine.toggleSound(item.id, currentSliderVal);
       this.renderProfilesAndMixes();
+      this.updateMixInsightCard();
     });
 
     article.addEventListener('keydown', (e) => {
@@ -336,6 +389,10 @@ class ZenApp {
 
     return article;
   }
+
+  // =========================================================================
+  // CARROUSEL LATÉRAL D'AMBIANCES & CARTE EXPLICATIVE SOUS LE CARROUSEL
+  // =========================================================================
 
   getCustomFavorites() {
     try {
@@ -362,15 +419,24 @@ class ZenApp {
       return;
     }
 
-    const defaultName = `Mon Mix (${keys.length} sons)`;
-    const name = window.prompt('Nom de votre combinaison favorite :', defaultName);
+    const defaultName = `Mon Mix`;
+    const name = window.prompt('Nom court de votre ambiance favorite :', defaultName);
     if (!name || !name.trim()) return;
+
+    const desc =
+      window.prompt(
+        'Petite note sur son usage (ex: Méditation du soir, Lecture, Sommeil) :',
+        'Création personnelle sur-mesure'
+      ) || 'Création personnelle sur-mesure';
 
     const custom = this.getCustomFavorites();
     const newFav = {
       id: `fav-${Date.now()}`,
-      name: `⭐ ${name.trim()}`,
-      tag: 'Favori personnel',
+      emoji: '⭐',
+      shortName: name.trim(),
+      tag: 'Favori',
+      benefit: 'Ambiance personnalisée',
+      description: desc.trim(),
       isBuiltin: false,
       mix: snapshot
     };
@@ -378,7 +444,8 @@ class ZenApp {
     this.saveCustomFavorites(custom);
     this.activePresetId = newFav.id;
     this.renderProfilesAndMixes();
-    this.showToast(`Combinaison « ${newFav.name} » enregistrée`);
+    this.updateMixInsightCard();
+    this.showToast(`Ambiance « ${newFav.shortName} » enregistrée`);
   }
 
   deleteCustomFavorite(id) {
@@ -388,6 +455,7 @@ class ZenApp {
       this.activePresetId = null;
     }
     this.renderProfilesAndMixes();
+    this.updateMixInsightCard();
     this.showToast('Favori supprimé');
   }
 
@@ -409,16 +477,21 @@ class ZenApp {
     savedMixesList.innerHTML = '';
 
     allMixes.forEach((preset) => {
+      // 1. Carte épurée dans le carrousel horizontal du haut (sans Hz dans le nom)
       const pill = document.createElement('button');
       pill.type = 'button';
       pill.className = `profile-pill ${this.activePresetId === preset.id ? 'is-active' : ''}`;
       pill.innerHTML = `
-        <span>${preset.name}</span>
-        ${
-          !preset.isBuiltin
-            ? `<span class="delete-fav" data-delete-id="${preset.id}" title="Supprimer">×</span>`
-            : ''
-        }
+        <div class="pill-top-line">
+          <span class="pill-emoji">${preset.emoji || '✨'}</span>
+          <span class="pill-tag">${preset.tag || 'Mix'}</span>
+          ${
+            !preset.isBuiltin
+              ? `<span class="delete-fav" data-delete-id="${preset.id}" title="Supprimer">×</span>`
+              : ''
+          }
+        </div>
+        <div class="pill-title">${preset.shortName || preset.name}</div>
       `;
 
       pill.addEventListener('click', async (e) => {
@@ -431,16 +504,19 @@ class ZenApp {
         this.activePresetId = preset.id;
         await this.engine.applyMix(preset.mix);
         this.renderProfilesAndMixes();
-        this.showToast(`Combinaison « ${preset.name} » activée`);
+        this.updateMixInsightCard();
+        this.showToast(`${preset.emoji || '✨'} ${preset.shortName || preset.name}`);
       });
 
       profilesBar.appendChild(pill);
 
+      // 2. Carte complète dans l'onglet 6 (Minuteur & Guide)
       const row = document.createElement('div');
       row.className = 'preset-row';
       row.innerHTML = `
         <div class="preset-info">
-          <div class="preset-name">${preset.name}</div>
+          <div class="preset-name">${preset.emoji || '✨'} ${preset.shortName || preset.name} • <small>${preset.tag || ''}</small></div>
+          <div class="preset-desc-small">${preset.description || ''}</div>
           <div class="preset-recipe">${this.formatMixRecipe(preset.mix)}</div>
         </div>
         <span class="preset-play-badge">
@@ -451,11 +527,110 @@ class ZenApp {
         this.activePresetId = preset.id;
         await this.engine.applyMix(preset.mix);
         this.renderProfilesAndMixes();
-        this.showToast(`Combinaison « ${preset.name} » activée`);
+        this.updateMixInsightCard();
+        this.showToast(`${preset.emoji || '✨'} ${preset.shortName || preset.name}`);
       });
 
       savedMixesList.appendChild(row);
     });
+  }
+
+  /**
+   * Met à jour la carte d'explication sous le carrousel :
+   * Affiche à quoi sert l'ambiance sélectionnée (ou décrit le mix personnalisé en cours).
+   */
+  updateMixInsightCard() {
+    const badgeEl = document.getElementById('mix-insight-badge');
+    const benefitEl = document.getElementById('mix-insight-benefit');
+    const descEl = document.getElementById('mix-insight-desc');
+    const tracksEl = document.getElementById('mix-insight-tracks');
+    if (!badgeEl || !descEl || !tracksEl) return;
+
+    const allMixes = this.getAllMixes();
+    const activePreset = allMixes.find((p) => p.id === this.activePresetId);
+
+    if (activePreset) {
+      badgeEl.textContent = `${activePreset.emoji || '✨'} ${activePreset.shortName || activePreset.name}`;
+      benefitEl.textContent = activePreset.benefit || activePreset.tag || 'Ambiance active';
+      descEl.textContent = activePreset.description || '';
+      tracksEl.innerHTML = Object.entries(activePreset.mix)
+        .map(([id, vol]) => {
+          const name = this.engine.catalog[id]?.name || id;
+          return `<span class="mix-track-chip">${name} • ${Math.round(vol * 100)}%</span>`;
+        })
+        .join('');
+      return;
+    }
+
+    // Si l'utilisateur a sélectionné ses propres tuiles manuellement
+    if (this.engine.activeNodes.size > 0) {
+      badgeEl.textContent = '🎛️ Mix Personnalisé en cours';
+      benefitEl.textContent = `${this.engine.activeNodes.size} source${
+        this.engine.activeNodes.size > 1 ? 's' : ''
+      } active${this.engine.activeNodes.size > 1 ? 's' : ''}`;
+      descEl.textContent =
+        'Vous écoutez votre propre combinaison. Vous pouvez ajuster chaque volume ou toucher « Sauver ce mix » en haut à droite pour la mémoriser.';
+      tracksEl.innerHTML = Array.from(this.engine.activeNodes.entries())
+        .map(([id, entry]) => {
+          const name = this.engine.catalog[id]?.name || id;
+          return `<span class="mix-track-chip">${name} • ${Math.round(
+            entry.targetVolume * 100
+          )}%</span>`;
+        })
+        .join('');
+      return;
+    }
+
+    // Aucun son actif
+    badgeEl.textContent = '✨ Choisissez une ambiance ci-dessus';
+    benefitEl.textContent = 'Glissez latéralement ↔';
+    descEl.textContent =
+      'Touchez l’une des cartes ci-dessus (Sanctuaire Tibétain, Méthode Silva, Miracle & Cœur, Jardin de Kyoto...) pour lancer la combinaison et afficher ici ses bienfaits.';
+    tracksEl.innerHTML = '';
+  }
+
+  /**
+   * Permet de faire glisser le carrousel horizontal aussi bien au doigt sur mobile
+   * qu'avec la souris ou la molette sur ordinateur.
+   */
+  enableCarouselDragScroll() {
+    const carousel = document.getElementById('profiles-bar');
+    if (!carousel) return;
+
+    let isDown = false;
+    let startX = 0;
+    let scrollLeft = 0;
+
+    carousel.addEventListener('mousedown', (e) => {
+      isDown = true;
+      startX = e.pageX - carousel.offsetLeft;
+      scrollLeft = carousel.scrollLeft;
+    });
+    carousel.addEventListener('mouseleave', () => {
+      isDown = false;
+    });
+    carousel.addEventListener('mouseup', () => {
+      isDown = false;
+    });
+    carousel.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - carousel.offsetLeft;
+      const walk = (x - startX) * 1.6;
+      carousel.scrollLeft = scrollLeft - walk;
+    });
+
+    // Molette verticale convertie en défilement horizontal sur le carrousel
+    carousel.addEventListener(
+      'wheel',
+      (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          carousel.scrollLeft += e.deltaY;
+        }
+      },
+      { passive: false }
+    );
   }
 
   setSleepTimer(minutes) {
@@ -537,7 +712,7 @@ class ZenApp {
     const statusLabel = document.getElementById('audio-status-label');
     liveDot.classList.toggle('is-playing', isPlaying);
     statusLabel.textContent = isPlaying
-      ? `${activeNodes.size} source${activeNodes.size > 1 ? 's' : ''} en harmonie`
+      ? `${activeNodes.size} source${activeNodes.size > 1 ? 's' : ''} • Audio Arrière-Plan Actif`
       : activeNodes.size > 0
       ? 'Mix en pause'
       : 'Moteur Audio Prêt';
@@ -577,16 +752,16 @@ class ZenApp {
 
     if (activeNodes.size === 0) {
       dockTitle.textContent = 'Aucune piste active';
-      dockSubtitle.textContent = 'Touchez plusieurs tuiles ou choisissez un Mix sacré';
+      dockSubtitle.textContent = 'Choisissez une ambiance en haut ou touchez plusieurs tuiles';
     } else {
       const names = Array.from(activeNodes.keys()).map(
         (id) => this.engine.catalog[id]?.name || id
       );
       dockTitle.textContent = names.join(' + ');
       dockSubtitle.textContent = isPlaying
-        ? `${activeNodes.size} piste${activeNodes.size > 1 ? 's' : ''} • Accordage ${Math.round(
-            this.engine.getHarmonicRootFreq()
-          )} Hz • Vol. ${Math.round(this.engine.userMasterVolume * 100)}%`
+        ? `${activeNodes.size} piste${activeNodes.size > 1 ? 's' : ''} • Maintien en veille actif • Vol. ${Math.round(
+            this.engine.userMasterVolume * 100
+          )}%`
         : 'En pause — Touchez Play pour reprendre';
     }
 
@@ -600,6 +775,8 @@ class ZenApp {
         <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none" />
       `;
     }
+
+    this.updateMixInsightCard();
   }
 
   bindEvents() {
@@ -655,7 +832,8 @@ class ZenApp {
           this.activePresetId = defaultPreset.id;
           await this.engine.applyMix(defaultPreset.mix);
           this.renderProfilesAndMixes();
-          this.showToast(`Combinaison « ${defaultPreset.name} » démarrée`);
+          this.updateMixInsightCard();
+          this.showToast(`${defaultPreset.emoji} ${defaultPreset.shortName} démarré`);
         } else {
           await this.engine.toggleGlobalPlayPause();
         }
@@ -666,6 +844,7 @@ class ZenApp {
       this.engine.stopAll();
       this.setSleepTimer(0);
       this.renderProfilesAndMixes();
+      this.updateMixInsightCard();
       this.showToast('Mix réinitialisé');
     });
 

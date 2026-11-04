@@ -96,14 +96,14 @@ body::after {
   max-width: 600px;
   margin: 0 auto;
   min-height: 100dvh;
-  padding: calc(var(--safe-top) + 14px) 18px calc(var(--safe-bottom) + 190px);
+  padding: calc(var(--safe-top) + 12px) 16px calc(var(--safe-bottom) + 195px);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 /* =========================================================================
-   HEADER & PROFILS / FAVORIS RAPIDES (100% VISIBLES SANS COUPURE)
+   HEADER & CARROUSEL LATÉRAL MOBILE DES AMBIANCES COMBINÉES
    ========================================================================= */
 
 .app-header {
@@ -126,7 +126,7 @@ body::after {
 }
 
 .greeting-eyebrow {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -156,7 +156,7 @@ body::after {
 }
 
 .greeting-title {
-  font-size: 1.55rem;
+  font-size: 1.48rem;
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
@@ -176,17 +176,11 @@ body::after {
   transition: all 0.2s ease;
 }
 
-.edit-name-btn:hover,
-.edit-name-btn:active {
-  color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.14);
-}
-
 .save-mix-chip {
   background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.18));
   border: 1px solid rgba(129, 140, 248, 0.38);
   color: var(--text-primary);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
   padding: 8px 13px;
   border-radius: var(--pill-radius);
@@ -196,59 +190,146 @@ body::after {
   cursor: pointer;
   backdrop-filter: var(--blur-md);
   -webkit-backdrop-filter: var(--blur-md);
-  transition: transform 0.18s ease, border-color 0.2s ease;
 }
 
-.save-mix-chip:active {
-  transform: scale(0.96);
-}
-
-/* Retour à la ligne automatique (flex-wrap) pour voir tous les boutons de mix d'un coup */
-.profiles-bar {
+/* Section Carrousel Mobile + Carte d'explication en dessous */
+.mix-carousel-section {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 10px;
 }
 
+.carousel-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.carousel-section-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.carousel-swipe-hint {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  opacity: 0.85;
+}
+
+/* Défilement horizontal fluide au doigt (mobile) et à la souris (PC) */
+.profiles-carousel {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 6px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.profiles-carousel:active {
+  cursor: grabbing;
+}
+
+.profiles-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+/* Carte de combinaison compacte style App Mobile iOS */
 .profile-pill {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  min-width: 148px;
+  max-width: 185px;
   background: var(--glass-surface);
   border: 1px solid var(--glass-border);
-  color: var(--text-secondary);
-  padding: 7px 12px;
-  border-radius: var(--pill-radius);
-  font-size: 0.76rem;
-  font-weight: 500;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  color: var(--text-primary);
+  padding: 11px 14px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   cursor: pointer;
   backdrop-filter: var(--blur-md);
   -webkit-backdrop-filter: var(--blur-md);
-  transition: all 0.2s ease;
+  transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  text-align: left;
+  position: relative;
 }
 
 .profile-pill:hover {
   border-color: var(--glass-border-highlight);
-  color: var(--text-primary);
+  background: var(--glass-surface-hover);
+}
+
+.profile-pill:active {
+  transform: scale(0.97);
 }
 
 .profile-pill.is-active {
-  background: rgba(56, 189, 248, 0.18);
-  border-color: rgba(56, 189, 248, 0.55);
+  background: linear-gradient(
+    145deg,
+    rgba(56, 189, 248, 0.22),
+    rgba(129, 140, 248, 0.16)
+  );
+  border-color: rgba(56, 189, 248, 0.7);
+  box-shadow: 0 8px 22px -6px rgba(56, 189, 248, 0.3);
+}
+
+.pill-top-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+}
+
+.pill-emoji {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.pill-tag {
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background: rgba(56, 189, 248, 0.12);
+  padding: 2px 7px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.pill-title {
+  font-size: 0.86rem;
+  font-weight: 700;
   color: var(--text-primary);
-  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.15);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  margin-top: 2px;
 }
 
 .profile-pill .delete-fav {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.14);
+  font-size: 0.75rem;
   line-height: 1;
   color: var(--text-secondary);
 }
@@ -258,8 +339,68 @@ body::after {
   color: #fff;
 }
 
+/* Carte explicative sous le carrousel : explique à quoi sert la combinaison */
+.mix-insight-card {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  backdrop-filter: var(--blur-md);
+  -webkit-backdrop-filter: var(--blur-md);
+}
+
+.mix-insight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mix-insight-badge {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.mix-insight-benefit {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--accent-emerald);
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.mix-insight-desc {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+  line-height: 1.42;
+}
+
+.mix-insight-tracks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.mix-track-chip {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
 /* =========================================================================
-   NAVIGATION PAR ONGLETS (GRILLE 3x2 TOUJOURS 100% VISIBLE SANS COUPURE)
+   NAVIGATION PAR ONGLETS (GRILLE 3x2 TOUJOURS 100% VISIBLE)
    ========================================================================= */
 
 .tabs-nav {
@@ -279,9 +420,9 @@ body::after {
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid transparent;
   color: var(--text-secondary);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  padding: 10px 6px;
+  padding: 9px 6px;
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
@@ -335,7 +476,7 @@ body::after {
   border: 1px solid rgba(56, 189, 248, 0.22);
   border-radius: 16px;
   padding: 11px 14px;
-  font-size: 0.77rem;
+  font-size: 0.76rem;
   line-height: 1.45;
   color: #cbd5e1;
 }
@@ -357,7 +498,7 @@ body::after {
 }
 
 .group-header-title {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -543,7 +684,7 @@ body::after {
 }
 
 .tile-title {
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 600;
   color: var(--text-primary);
   letter-spacing: -0.01em;
@@ -593,10 +734,6 @@ body::after {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
   border: 2px solid var(--tile-accent, var(--accent-primary));
   transition: transform 0.15s ease;
-}
-
-.volume-slider::-webkit-slider-thumb:active {
-  transform: scale(1.2);
 }
 
 .volume-pct {
@@ -675,10 +812,16 @@ body::after {
   font-weight: 600;
 }
 
-.preset-recipe {
-  font-size: 0.73rem;
-  color: var(--text-secondary);
+.preset-desc-small {
+  font-size: 0.75rem;
+  color: #cbd5e1;
   line-height: 1.35;
+}
+
+.preset-recipe {
+  font-size: 0.7rem;
+  color: var(--accent-primary);
+  line-height: 1.3;
 }
 
 .preset-play-badge {
@@ -775,7 +918,7 @@ body::after {
   width: calc(100% - 28px);
   max-width: 564px;
   z-index: 30;
-  background: rgba(15, 23, 42, 0.86);
+  background: rgba(15, 23, 42, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 26px;
   padding: 12px 16px;
@@ -862,7 +1005,6 @@ body::after {
   stroke-linejoin: round;
 }
 
-/* Ligne Volume Général (Master Volume) */
 .dock-master-volume-row {
   display: flex;
   align-items: center;
@@ -902,10 +1044,6 @@ body::after {
   border: 2px solid var(--accent-primary);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
   transition: transform 0.15s ease;
-}
-
-.master-volume-slider::-webkit-slider-thumb:active {
-  transform: scale(1.18);
 }
 
 .master-vol-pct {
@@ -969,7 +1107,7 @@ body::after {
   font-size: 0.82rem;
   font-weight: 500;
   padding: 10px 18px;
-  border-radius: var(--pill-radius);
+  border-radius: 9999px;
   backdrop-filter: var(--blur-md);
   -webkit-backdrop-filter: var(--blur-md);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
