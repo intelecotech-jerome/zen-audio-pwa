@@ -1,7 +1,7 @@
 /**
- * Service Worker (sw.js) — Cache v8 (Mise à jour immédiate)
+ * Service Worker (sw.js) — Cache v9 (Mise à jour immédiate)
  */
-const CACHE_NAME = 'aether-zen-pwa-v8';
+const CACHE_NAME = 'aether-zen-pwa-v9';
 
 const CORE_ASSETS = [
   './',

@@ -257,6 +257,8 @@ const TILE_ICONS = {
   'pink-noise': `<svg viewBox="0 0 24 24"><path d="M4 14c2-4 4-4 6 0s4 4 6 0 4-4 4 0"/><path d="M4 18c2-3 4-3 6 0s4 3 6 0 4-3 4 0"/></svg>`,
   'brown-noise': `<svg viewBox="0 0 24 24"><path d="M3 17c3-6 6-6 9 0s6 6 9 0"/><path d="M3 11c3-4 6-4 9 0s6 4 9 0"/></svg>`,
   'green-noise': `<svg viewBox="0 0 24 24"><path d="M12 3c4.5 4 7 8 7 12a7 7 0 1 1-14 0c0-4 2.5-8 7-12z"/><path d="M12 10v9"/></svg>`,
+  'grey-noise': `<svg viewBox="0 0 24 24"><path d="M3 8c4 5 14 5 18 0"/><path d="M3 16c4-5 14-5 18 0"/><line x1="3" y1="12" x2="21" y2="12" stroke-dasharray="2 2"/></svg>`,
+  'violet-noise': `<svg viewBox="0 0 24 24"><polyline points="3 18 9 13 15 9 21 4"/><polyline points="3 20 12 14 21 8"/></svg>`,
   'silva-alpha': `<svg viewBox="0 0 24 24"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><circle cx="12" cy="12" r="3.5"/></svg>`,
   'silva-theta': `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="4"/></svg>`,
   'binaural-alpha': `<svg viewBox="0 0 24 24"><circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/></svg>`,

@@ -512,7 +512,7 @@ export class SoundEngine {
         id: 'white-noise',
         name: 'Bruit Blanc',
         subtitle: 'Masquage sonore intégral',
-        group: 'Bruits Colorés (Concentration & Sommeil)',
+        group: 'Bruits Colorés & Psychoacoustiques (Focus & Masquage)',
         category: 'synthesis',
         kind: 'noise',
         noiseColor: 'white',
@@ -523,7 +523,7 @@ export class SoundEngine {
         id: 'pink-noise',
         name: 'Bruit Rose',
         subtitle: 'Détente & Pluie fine (-3dB/oct)',
-        group: 'Bruits Colorés (Concentration & Sommeil)',
+        group: 'Bruits Colorés & Psychoacoustiques (Focus & Masquage)',
         category: 'synthesis',
         kind: 'noise',
         noiseColor: 'pink',
@@ -534,7 +534,7 @@ export class SoundEngine {
         id: 'brown-noise',
         name: 'Bruit Brun',
         subtitle: 'Focus & TDAH (-6dB/oct)',
-        group: 'Bruits Colorés (Concentration & Sommeil)',
+        group: 'Bruits Colorés & Psychoacoustiques (Focus & Masquage)',
         category: 'synthesis',
         kind: 'noise',
         noiseColor: 'brown',
@@ -545,12 +545,36 @@ export class SoundEngine {
         id: 'green-noise',
         name: 'Bruit Vert',
         subtitle: 'Équilibre naturel • 500 Hz',
-        group: 'Bruits Colorés (Concentration & Sommeil)',
+        group: 'Bruits Colorés & Psychoacoustiques (Focus & Masquage)',
         category: 'synthesis',
         kind: 'noise',
         noiseColor: 'green',
         defaultVolume: 0.42,
         accent: '#34d399'
+      },
+      'grey-noise': {
+        id: 'grey-noise',
+        name: 'Bruit Gris • Psychoacoustique',
+        subtitle: 'Calibré oreille humaine • Coupe les bruits maison',
+        roleBadge: 'Égale Sonie ISO',
+        group: 'Bruits Colorés & Psychoacoustiques (Focus & Masquage)',
+        category: 'synthesis',
+        kind: 'noise',
+        noiseColor: 'grey',
+        defaultVolume: 0.44,
+        accent: '#94a3b8'
+      },
+      'violet-noise': {
+        id: 'violet-noise',
+        name: 'Bruit Violet',
+        subtitle: 'Voile cristallin (+6dB/oct) • Acouphènes & aigus',
+        roleBadge: 'Haute Fréquence',
+        group: 'Bruits Colorés & Psychoacoustiques (Focus & Masquage)',
+        category: 'synthesis',
+        kind: 'noise',
+        noiseColor: 'violet',
+        defaultVolume: 0.28,
+        accent: '#c084fc'
       },
 
       // =====================================================================
@@ -1207,7 +1231,7 @@ export class SoundEngine {
         for (let i = 0; i < bufferSize; i++) {
           data[i] = Math.random() * 2 - 1;
         }
-      } else if (color === 'pink') {
+      } else if (color === 'pink' || color === 'grey') {
         let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
         for (let i = 0; i < bufferSize; i++) {
           const white = Math.random() * 2 - 1;
@@ -1227,6 +1251,14 @@ export class SoundEngine {
           data[i] = (lastOut + 0.02 * white) / 1.02;
           lastOut = data[i];
           data[i] *= 3.2;
+        }
+      } else if (color === 'violet') {
+        // Bruit Violet (+6 dB/octave : dérivée première du bruit blanc)
+        let prevWhite = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          data[i] = (white - prevWhite) * 0.32;
+          prevWhite = white;
         }
       }
 
@@ -1268,6 +1300,39 @@ export class SoundEngine {
       lastNode.connect(shelf);
       lastNode = shelf;
       extraNodes.push(shelf);
+    } else if (color === 'grey') {
+      // Courbe Psychoacoustique d'Égale Sonie (Fletcher-Munson / ISO 226 inverse) :
+      // 1. Renforce les graves chauds (< 180 Hz) où l'oreille est moins sensible
+      const lowShelf = this.ctx.createBiquadFilter();
+      lowShelf.type = 'lowshelf';
+      lowShelf.frequency.setValueAtTime(180, this.ctx.currentTime);
+      lowShelf.gain.setValueAtTime(6.5, this.ctx.currentTime);
+
+      // 2. Creuse la zone 2.2 kHz - 3.2 kHz (résonance du conduit auditif / voix humaines)
+      const earCanalDip = this.ctx.createBiquadFilter();
+      earCanalDip.type = 'peaking';
+      earCanalDip.frequency.setValueAtTime(2500, this.ctx.currentTime);
+      earCanalDip.Q.setValueAtTime(1.15, this.ctx.currentTime);
+      earCanalDip.gain.setValueAtTime(-7.5, this.ctx.currentTime);
+
+      // 3. Équilibre le haut du spectre sans agressivité
+      const highSmooth = this.ctx.createBiquadFilter();
+      highSmooth.type = 'lowpass';
+      highSmooth.frequency.setValueAtTime(7800, this.ctx.currentTime);
+
+      lastNode.connect(lowShelf);
+      lowShelf.connect(earCanalDip);
+      earCanalDip.connect(highSmooth);
+      lastNode = highSmooth;
+      extraNodes.push(lowShelf, earCanalDip, highSmooth);
+    } else if (color === 'violet') {
+      // Adoucit l'extrême aigu (> 5.2 kHz) pour un voile cristallin anti-acouphènes très doux
+      const violetSmooth = this.ctx.createBiquadFilter();
+      violetSmooth.type = 'lowpass';
+      violetSmooth.frequency.setValueAtTime(5200, this.ctx.currentTime);
+      lastNode.connect(violetSmooth);
+      lastNode = violetSmooth;
+      extraNodes.push(violetSmooth);
     }
 
     lastNode.connect(destinationNode);
