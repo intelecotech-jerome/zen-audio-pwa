@@ -28,6 +28,7 @@ export class SoundEngine {
     this.keepAliveAudio = null;
     this.wakeLock = null;
     this.onStateChange = onStateChange;
+    this.breathingGuide = new BreathingAudioGuide(this);
 
     this.catalog = {
       // =====================================================================
@@ -5070,5 +5071,288 @@ export class SoundEngine {
     navigator.mediaSession.setActionHandler('stop', () => {
       this.stopAll();
     });
+  }
+}
+
+/**
+ * Moteur Audio-Guidé "Yeux Fermés" (100% Web Audio API)
+ * Fonctionne seul ou superposé aux mix sonores en cours de lecture :
+ * - Souffle / Vague respiratoire (Bruit rose filtré passe-bas : 180 Hz -> 750 Hz à l'inspi, 750 Hz -> 140 Hz à l'expi)
+ * - Drone harmonique doux pendant les phases d'apnée (rétention)
+ * - Clochette cristalline de transition à chaque phase (528 Hz inspi, 432 Hz apnée, 396 Hz expi)
+ * - Bol chantant de fin de séance avec fondu sonore doux
+ */
+export class BreathingAudioGuide {
+  constructor(soundEngine) {
+    this.engine = soundEngine;
+    this.isEnabled = true;
+    this.guideVolume = 0.65;
+    this.isRunning = false;
+
+    this.masterGuideGain = null;
+    this.breathNoiseInstance = null;
+    this.breathFilter = null;
+    this.breathWaveGain = null;
+    this.holdDroneOsc1 = null;
+    this.holdDroneOsc2 = null;
+    this.holdDroneGain = null;
+  }
+
+  async start() {
+    await this.engine.initContext();
+    const ctx = this.engine.ctx;
+    const now = ctx.currentTime;
+
+    if (!this.engine.isGlobalPlaying) {
+      this.engine.isGlobalPlaying = true;
+      this.engine._rampGain(this.engine.masterGain.gain, this.engine.userMasterVolume, 0.25);
+    }
+    this.engine._startBackgroundKeepAlive();
+
+    if (this.isRunning) {
+      this.stop(0.05);
+    }
+
+    this.isRunning = true;
+
+    this.masterGuideGain = ctx.createGain();
+    this.masterGuideGain.gain.setValueAtTime(this.isEnabled ? this.guideVolume : 0.0001, now);
+    this.masterGuideGain.connect(this.engine.compressor);
+
+    // 1. Souffle / Vague respiratoire (Bruit rose doux -> BiquadFilterNode passe-bas)
+    this.breathFilter = ctx.createBiquadFilter();
+    this.breathFilter.type = 'lowpass';
+    this.breathFilter.frequency.setValueAtTime(180, now);
+    this.breathFilter.Q.setValueAtTime(1.3, now);
+
+    this.breathWaveGain = ctx.createGain();
+    this.breathWaveGain.gain.setValueAtTime(0.0001, now);
+
+    this.breathFilter.connect(this.breathWaveGain);
+    this.breathWaveGain.connect(this.masterGuideGain);
+
+    this.breathNoiseInstance = this.engine._createColoredNoise('pink', this.breathFilter);
+
+    // 2. Léger drone harmonique stable pour les phases d'apnée (rétention)
+    const root = 216; // Sous-octave de 432 Hz
+    this.holdDroneOsc1 = ctx.createOscillator();
+    this.holdDroneOsc2 = ctx.createOscillator();
+    this.holdDroneGain = ctx.createGain();
+
+    this.holdDroneOsc1.type = 'sine';
+    this.holdDroneOsc2.type = 'triangle';
+    this.holdDroneOsc1.frequency.setValueAtTime(root, now);
+    this.holdDroneOsc2.frequency.setValueAtTime(root * 1.5, now);
+
+    const droneLowpass = ctx.createBiquadFilter();
+    droneLowpass.type = 'lowpass';
+    droneLowpass.frequency.setValueAtTime(360, now);
+
+    this.holdDroneGain.gain.setValueAtTime(0.0001, now);
+
+    this.holdDroneOsc1.connect(droneLowpass);
+    this.holdDroneOsc2.connect(droneLowpass);
+    droneLowpass.connect(this.holdDroneGain);
+    this.holdDroneGain.connect(this.masterGuideGain);
+    if (this.engine.reverbNode) {
+      this.holdDroneGain.connect(this.engine.reverbNode);
+    }
+
+    this.holdDroneOsc1.start(now);
+    this.holdDroneOsc2.start(now);
+  }
+
+  setEnabled(enabled) {
+    this.isEnabled = Boolean(enabled);
+    if (this.masterGuideGain && this.engine.ctx) {
+      this.engine._rampGain(
+        this.masterGuideGain.gain,
+        this.isEnabled ? this.guideVolume : 0.0001,
+        0.18
+      );
+    }
+  }
+
+  setVolume(vol) {
+    this.guideVolume = Math.max(0, Math.min(1, Number(vol)));
+    if (this.masterGuideGain && this.engine.ctx && this.isEnabled) {
+      this.engine._rampGain(this.masterGuideGain.gain, this.guideVolume, 0.12);
+    }
+  }
+
+  /**
+   * Déclenche la vague sonore et la clochette correspondant à la phase respiratoire :
+   * - 'inhale'      : ouvre le filtre de 180 Hz à 750 Hz + clochette 528 Hz
+   * - 'inhale1'     : 1re inspi du soupir physiologique (180 Hz -> 560 Hz) + clochette 528 Hz
+   * - 'inhale2'     : 2e reprise haute du soupir (560 Hz -> 820 Hz) + clochette 660 Hz
+   * - 'holdFull'    : maintient le drone harmonique stable + clochette 432 Hz
+   * - 'exhale'      : referme le filtre de 750 Hz à 140 Hz + clochette 396 Hz
+   * - 'holdEmpty'   : maintient le drone harmonique calme + clochette 432 Hz
+   */
+  triggerPhase(phaseType, durationSeconds) {
+    if (!this.isRunning || !this.engine.ctx) return;
+    const ctx = this.engine.ctx;
+    const now = ctx.currentTime;
+    const dur = Math.max(0.2, durationSeconds);
+
+    // 1. Clochette cristalline de transition
+    if (phaseType === 'inhale' || phaseType === 'inhale1') {
+      this._playTransitionChime(528.0, 0.2);
+    } else if (phaseType === 'inhale2') {
+      this._playTransitionChime(660.0, 0.16);
+    } else if (phaseType === 'holdFull' || phaseType === 'holdEmpty') {
+      this._playTransitionChime(432.0, 0.15);
+    } else if (phaseType === 'exhale') {
+      this._playTransitionChime(396.0, 0.2);
+    }
+
+    // 2. Sculpture du souffle et du drone
+    if (!this.breathFilter || !this.breathWaveGain || !this.holdDroneGain) return;
+
+    this.breathFilter.frequency.cancelScheduledValues(now);
+    this.breathWaveGain.gain.cancelScheduledValues(now);
+    this.holdDroneGain.gain.cancelScheduledValues(now);
+
+    const currentFreq = Math.max(120, this.breathFilter.frequency.value || 180);
+    this.breathFilter.frequency.setValueAtTime(currentFreq, now);
+    this.breathWaveGain.gain.setValueAtTime(Math.max(0.0001, this.breathWaveGain.gain.value), now);
+    this.holdDroneGain.gain.setValueAtTime(Math.max(0.0001, this.holdDroneGain.gain.value), now);
+
+    if (phaseType === 'inhale') {
+      this.holdDroneGain.gain.linearRampToValueAtTime(0.02, now + 0.35);
+      this.breathFilter.frequency.setValueAtTime(180, now);
+      this.breathFilter.frequency.exponentialRampToValueAtTime(750, now + dur);
+      this.breathWaveGain.gain.linearRampToValueAtTime(0.38, now + dur * 0.75);
+      this.breathWaveGain.gain.linearRampToValueAtTime(0.22, now + dur);
+    } else if (phaseType === 'inhale1') {
+      this.holdDroneGain.gain.linearRampToValueAtTime(0.02, now + 0.25);
+      this.breathFilter.frequency.setValueAtTime(180, now);
+      this.breathFilter.frequency.exponentialRampToValueAtTime(560, now + dur);
+      this.breathWaveGain.gain.linearRampToValueAtTime(0.32, now + dur * 0.85);
+    } else if (phaseType === 'inhale2') {
+      this.breathFilter.frequency.setValueAtTime(560, now);
+      this.breathFilter.frequency.exponentialRampToValueAtTime(820, now + dur);
+      this.breathWaveGain.gain.linearRampToValueAtTime(0.42, now + dur * 0.75);
+      this.breathWaveGain.gain.linearRampToValueAtTime(0.24, now + dur);
+    } else if (phaseType === 'exhale') {
+      this.holdDroneGain.gain.linearRampToValueAtTime(0.015, now + 0.4);
+      this.breathFilter.frequency.setValueAtTime(750, now);
+      this.breathFilter.frequency.exponentialRampToValueAtTime(140, now + dur);
+      this.breathWaveGain.gain.linearRampToValueAtTime(0.32, now + 0.3);
+      this.breathWaveGain.gain.exponentialRampToValueAtTime(0.025, now + dur);
+    } else if (phaseType === 'holdFull' || phaseType === 'holdEmpty') {
+      // Phase d'apnée : apaise le bruit de souffle et maintient le léger drone harmonique stable
+      this.breathWaveGain.gain.linearRampToValueAtTime(0.015, now + 0.35);
+      this.breathFilter.frequency.exponentialRampToValueAtTime(260, now + 0.5);
+      this.holdDroneGain.gain.linearRampToValueAtTime(0.14, now + 0.45);
+      this.holdDroneGain.gain.setValueAtTime(0.14, now + Math.max(0.5, dur - 0.3));
+    }
+  }
+
+  _playTransitionChime(freq, peakAmp = 0.18) {
+    if (!this.engine.ctx || !this.masterGuideGain) return;
+    const ctx = this.engine.ctx;
+    const now = ctx.currentTime;
+    const dur = 1.45;
+
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const g2 = ctx.createGain();
+    const env = ctx.createGain();
+
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(freq, now);
+
+    osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(freq * 2, now);
+    g2.gain.setValueAtTime(0.05, now);
+    g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.35);
+
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(peakAmp, now + 0.018);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+    osc1.connect(env);
+    osc2.connect(g2);
+    g2.connect(env);
+    env.connect(this.masterGuideGain);
+    if (this.engine.reverbNode) {
+      env.connect(this.engine.reverbNode);
+    }
+
+    osc1.start(now);
+    osc2.start(now);
+    osc1.stop(now + dur + 0.05);
+    osc2.stop(now + 0.4);
+  }
+
+  playCompletionBowl() {
+    if (!this.engine.ctx) return;
+    const ctx = this.engine.ctx;
+    const now = ctx.currentTime;
+    const bowlFreqs = [432.0, 648.0, 864.0];
+
+    const bowlMaster = ctx.createGain();
+    bowlMaster.gain.setValueAtTime(this.isEnabled ? this.guideVolume : 0.4, now);
+    bowlMaster.connect(this.engine.compressor);
+    if (this.engine.reverbNode) {
+      bowlMaster.connect(this.engine.reverbNode);
+    }
+
+    bowlFreqs.forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      const env = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(f, now);
+
+      const dur = 5.5 - idx * 0.8;
+      const amp = 0.24 / (idx + 1);
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(amp, now + 0.08);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      osc.connect(env);
+      env.connect(bowlMaster);
+      osc.start(now);
+      osc.stop(now + dur + 0.1);
+    });
+  }
+
+  stop(fadeSeconds = 0.6) {
+    if (!this.isRunning) return;
+    this.isRunning = false;
+
+    const ctx = this.engine.ctx;
+    const masterRef = this.masterGuideGain;
+    const noiseRef = this.breathNoiseInstance;
+    const d1 = this.holdDroneOsc1;
+    const d2 = this.holdDroneOsc2;
+
+    if (ctx && masterRef) {
+      const now = ctx.currentTime;
+      masterRef.gain.cancelScheduledValues(now);
+      masterRef.gain.setValueAtTime(masterRef.gain.value, now);
+      masterRef.gain.linearRampToValueAtTime(0.0001, now + fadeSeconds);
+    }
+
+    setTimeout(() => {
+      try {
+        if (noiseRef) noiseRef.stop();
+        if (d1) {
+          d1.stop();
+          d1.disconnect();
+        }
+        if (d2) {
+          d2.stop();
+          d2.disconnect();
+        }
+        if (masterRef) masterRef.disconnect();
+      } catch (_) {}
+    }, Math.ceil(fadeSeconds * 1000) + 40);
+
+    if (this.engine.activeNodes.size === 0) {
+      this.engine.isGlobalPlaying = false;
+      this.engine._stopBackgroundKeepAlive();
+    }
   }
 }

@@ -317,6 +317,95 @@ const TILE_ICONS = {
   'ice': `<svg viewBox="0 0 24 24"><polygon points="12 2 19 9 12 22 5 9 12 2"/><line x1="5" y1="9" x2="19" y2="9"/></svg>`
 };
 
+// Les 8 Programmes de Cohérence Cardiaque & Respiration
+const BREATHING_PROGRAMS = [
+  {
+    id: 'equilibre-365',
+    name: '1. Équilibre 365',
+    cadence: '5 - 0 - 5 - 0',
+    desc: 'Recentrage & baisse du cortisol',
+    phases: [
+      { type: 'inhale', label: 'Inspirez...', duration: 5, fromScale: 0.56, toScale: 1.0 },
+      { type: 'exhale', label: 'Expirez...', duration: 5, fromScale: 1.0, toScale: 0.56 }
+    ]
+  },
+  {
+    id: 'relax-devoirs',
+    name: '2. Relaxation & Devoirs',
+    cadence: '4 - 0 - 6 - 0',
+    desc: 'Anti-stress & retour au calme',
+    phases: [
+      { type: 'inhale', label: 'Inspirez...', duration: 4, fromScale: 0.56, toScale: 1.0 },
+      { type: 'exhale', label: 'Expirez...', duration: 6, fromScale: 1.0, toScale: 0.56 }
+    ]
+  },
+  {
+    id: 'box-4444',
+    name: '3. Respiration Carrée (Box)',
+    cadence: '4 - 4 - 4 - 4',
+    desc: 'Focus intense & clarté mentale',
+    phases: [
+      { type: 'inhale', label: 'Inspirez...', duration: 4, fromScale: 0.56, toScale: 1.0 },
+      { type: 'holdFull', label: 'Bloquez (plein)...', duration: 4, fromScale: 1.0, toScale: 1.0 },
+      { type: 'exhale', label: 'Expirez...', duration: 4, fromScale: 1.0, toScale: 0.56 },
+      { type: 'holdEmpty', label: 'Poumons vides...', duration: 4, fromScale: 0.56, toScale: 0.56 }
+    ]
+  },
+  {
+    id: 'sommeil-478',
+    name: '4. Sommeil 4-7-8',
+    cadence: '4 - 7 - 8 - 0',
+    desc: 'Endormissement rapide profond',
+    phases: [
+      { type: 'inhale', label: 'Inspirez...', duration: 4, fromScale: 0.56, toScale: 1.0 },
+      { type: 'holdFull', label: 'Bloquez...', duration: 7, fromScale: 1.0, toScale: 1.0 },
+      { type: 'exhale', label: 'Expirez longuement...', duration: 8, fromScale: 1.0, toScale: 0.56 }
+    ]
+  },
+  {
+    id: 'soupir-sos',
+    name: '5. Soupir Physiologique SOS',
+    cadence: '2+1 - 0 - 6 - 0',
+    desc: 'Double inspi • Urgence anti-panique',
+    phases: [
+      { type: 'inhale1', label: '1re Inspiration (80%)...', duration: 2, fromScale: 0.56, toScale: 0.85 },
+      { type: 'inhale2', label: '2e Inspi haute (100%) !', duration: 1, fromScale: 0.85, toScale: 1.0 },
+      { type: 'exhale', label: 'Soupirez lentement...', duration: 6, fromScale: 1.0, toScale: 0.56 }
+    ]
+  },
+  {
+    id: 'triangle-silva',
+    name: '6. Triangle Silva / Yoga',
+    cadence: '4 - 4 - 4 - 0',
+    desc: 'Descente en ondes Alpha',
+    phases: [
+      { type: 'inhale', label: 'Inspirez...', duration: 4, fromScale: 0.56, toScale: 1.0 },
+      { type: 'holdFull', label: 'Retenez (Alpha)...', duration: 4, fromScale: 1.0, toScale: 1.0 },
+      { type: 'exhale', label: 'Expirez...', duration: 4, fromScale: 1.0, toScale: 0.56 }
+    ]
+  },
+  {
+    id: 'coherence-ados',
+    name: '7. Cohérence Ados / Douce',
+    cadence: '3 - 0 - 4 - 0',
+    desc: 'Rythme naturel sans forcer',
+    phases: [
+      { type: 'inhale', label: 'Inspirez doux...', duration: 3, fromScale: 0.56, toScale: 1.0 },
+      { type: 'exhale', label: 'Expirez doux...', duration: 4, fromScale: 1.0, toScale: 0.56 }
+    ]
+  },
+  {
+    id: 'boost-energie',
+    name: '8. Boost d’Énergie',
+    cadence: '6 - 0 - 4 - 0',
+    desc: 'Réveil & dynamisme matinal',
+    phases: [
+      { type: 'inhale', label: 'Inspirez amplement...', duration: 6, fromScale: 0.56, toScale: 1.0 },
+      { type: 'exhale', label: 'Expirez tonique...', duration: 4, fromScale: 1.0, toScale: 0.56 }
+    ]
+  }
+];
+
 class ZenApp {
   constructor() {
     this.engine = new SoundEngine(() => this.syncUI());
@@ -324,6 +413,15 @@ class ZenApp {
     this.timerRemainingSeconds = 0;
     this.selectedTimerMinutes = 0;
     this.activePresetId = null;
+
+    // État du module de Cohérence Cardiaque
+    this.selectedBreathProgId = BREATHING_PROGRAMS[0].id;
+    this.selectedBreathDurationMins = 5;
+    this.isBreathingActive = false;
+    this.breathRafId = null;
+    this.breathSessionStartMs = 0;
+    this.breathPhaseIndex = 0;
+    this.breathPhaseStartMs = 0;
 
     this.init();
   }
@@ -333,6 +431,7 @@ class ZenApp {
     this.renderGreeting();
     this.renderCategorizedGrids();
     this.renderProfilesAndMixes();
+    this.renderBreathingPrograms();
     this.enableCarouselDragScroll();
     this.bindEvents();
     this.registerServiceWorker();
@@ -974,6 +1073,238 @@ class ZenApp {
         this.setSleepTimer(mins);
       });
     });
+
+    // Événements du module Cohérence Cardiaque & Respiration
+    document.querySelectorAll('[data-breath-mins]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.selectedBreathDurationMins = Number(btn.dataset.breathMins);
+        document.querySelectorAll('[data-breath-mins]').forEach((b) => {
+          b.classList.toggle(
+            'is-active',
+            Number(b.dataset.breathMins) === this.selectedBreathDurationMins
+          );
+        });
+        if (!this.isBreathingActive) {
+          this.updateBreathIdleLabels();
+        }
+      });
+    });
+
+    const breathAudioToggle = document.getElementById('breath-audio-toggle');
+    if (breathAudioToggle) {
+      breathAudioToggle.addEventListener('change', (e) => {
+        this.engine.breathingGuide.setEnabled(e.target.checked);
+      });
+    }
+
+    const breathVolSlider = document.getElementById('breath-guide-volume');
+    const breathVolPct = document.getElementById('breath-guide-vol-pct');
+    if (breathVolSlider) {
+      breathVolSlider.addEventListener('input', (e) => {
+        const val = Number(e.target.value) / 100;
+        if (breathVolPct) breathVolPct.textContent = `${Math.round(val * 100)}%`;
+        this.engine.breathingGuide.setVolume(val);
+      });
+    }
+
+    const breathStartBtn = document.getElementById('breath-start-btn');
+    if (breathStartBtn) {
+      breathStartBtn.addEventListener('click', () => {
+        if (this.isBreathingActive) {
+          this.stopBreathingSession(false);
+        } else {
+          this.startBreathingSession();
+        }
+      });
+    }
+  }
+
+  // =========================================================================
+  // MODULE COHÉRENCE CARDIAQUE & RESPIRATION (ANIMATION rAF + GUIDAGE AUDIO)
+  // =========================================================================
+
+  getSelectedBreathingProgram() {
+    return (
+      BREATHING_PROGRAMS.find((p) => p.id === this.selectedBreathProgId) ||
+      BREATHING_PROGRAMS[0]
+    );
+  }
+
+  renderBreathingPrograms() {
+    const grid = document.getElementById('breath-programs-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+
+    BREATHING_PROGRAMS.forEach((prog) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `breath-prog-card ${
+        prog.id === this.selectedBreathProgId ? 'is-active' : ''
+      }`;
+      btn.innerHTML = `
+        <div class="breath-prog-top">
+          <span class="breath-prog-name">${prog.name}</span>
+          <span class="breath-prog-cadence">${prog.cadence}</span>
+        </div>
+        <div class="breath-prog-desc">${prog.desc}</div>
+      `;
+
+      btn.addEventListener('click', () => {
+        this.selectedBreathProgId = prog.id;
+        this.renderBreathingPrograms();
+        if (this.isBreathingActive) {
+          this.startBreathingSession();
+        } else {
+          this.updateBreathIdleLabels();
+        }
+      });
+
+      grid.appendChild(btn);
+    });
+
+    this.updateBreathIdleLabels();
+  }
+
+  updateBreathIdleLabels() {
+    const prog = this.getSelectedBreathingProgram();
+    const labelEl = document.getElementById('breath-phase-label');
+    const timerEl = document.getElementById('breath-phase-timer');
+    const counterEl = document.getElementById('breath-session-counter');
+    const wrapEl = document.getElementById('breath-sphere-wrap');
+
+    if (labelEl) labelEl.textContent = 'Prêt à respirer';
+    if (timerEl) timerEl.textContent = `${prog.phases[0].duration}.0s`;
+    if (counterEl) {
+      const durText =
+        this.selectedBreathDurationMins > 0
+          ? `${this.selectedBreathDurationMins} min`
+          : 'Infini';
+      counterEl.textContent = `Séance : ${durText} • ${prog.name.replace(/^\d+\.\s*/, '')}`;
+    }
+    if (wrapEl) {
+      wrapEl.style.setProperty('--sphere-scale', '0.62');
+    }
+  }
+
+  async startBreathingSession() {
+    if (this.breathRafId) {
+      cancelAnimationFrame(this.breathRafId);
+      this.breathRafId = null;
+    }
+
+    const prog = this.getSelectedBreathingProgram();
+    this.isBreathingActive = true;
+    this.breathSessionStartMs = performance.now();
+    this.breathPhaseIndex = 0;
+    this.breathPhaseStartMs = this.breathSessionStartMs;
+
+    const startBtn = document.getElementById('breath-start-btn');
+    if (startBtn) {
+      startBtn.classList.add('is-running');
+      startBtn.innerHTML = `<span>⏹️ Arrêter la séance de respiration</span>`;
+    }
+
+    await this.engine.breathingGuide.start();
+    const firstPhase = prog.phases[0];
+    this.engine.breathingGuide.triggerPhase(firstPhase.type, firstPhase.duration);
+
+    const tick = (nowMs) => {
+      if (!this.isBreathingActive) return;
+
+      const totalElapsedSec = (nowMs - this.breathSessionStartMs) / 1000;
+      const maxSeconds =
+        this.selectedBreathDurationMins > 0 ? this.selectedBreathDurationMins * 60 : Infinity;
+
+      if (totalElapsedSec >= maxSeconds) {
+        this.stopBreathingSession(true);
+        return;
+      }
+
+      const activeProg = this.getSelectedBreathingProgram();
+      let currentPhase = activeProg.phases[this.breathPhaseIndex];
+      let phaseElapsedSec = (nowMs - this.breathPhaseStartMs) / 1000;
+
+      if (phaseElapsedSec >= currentPhase.duration) {
+        this.breathPhaseIndex = (this.breathPhaseIndex + 1) % activeProg.phases.length;
+        this.breathPhaseStartMs = nowMs;
+        currentPhase = activeProg.phases[this.breathPhaseIndex];
+        phaseElapsedSec = 0;
+        this.engine.breathingGuide.triggerPhase(currentPhase.type, currentPhase.duration);
+      }
+
+      const progress = Math.max(0, Math.min(1, phaseElapsedSec / currentPhase.duration));
+      // Courbe sinusoïdale douce pour l'expansion/contraction
+      const eased = 0.5 - 0.5 * Math.cos(Math.PI * progress);
+      let scale =
+        currentPhase.fromScale + (currentPhase.toScale - currentPhase.fromScale) * eased;
+
+      // Légère pulsation cardiaque organique pendant les phases de rétention (apnée)
+      if (currentPhase.type === 'holdFull' || currentPhase.type === 'holdEmpty') {
+        scale += Math.sin(phaseElapsedSec * Math.PI * 2.2) * 0.022;
+      }
+
+      const wrapEl = document.getElementById('breath-sphere-wrap');
+      const labelEl = document.getElementById('breath-phase-label');
+      const timerEl = document.getElementById('breath-phase-timer');
+      const counterEl = document.getElementById('breath-session-counter');
+
+      if (wrapEl) {
+        wrapEl.style.setProperty('--sphere-scale', scale.toFixed(4));
+      }
+      if (labelEl) {
+        labelEl.textContent = currentPhase.label;
+      }
+      if (timerEl) {
+        const remainingPhase = Math.max(0, currentPhase.duration - phaseElapsedSec);
+        timerEl.textContent = `${remainingPhase.toFixed(1)}s`;
+      }
+      if (counterEl) {
+        if (maxSeconds < Infinity) {
+          const remTotal = Math.max(0, Math.ceil(maxSeconds - totalElapsedSec));
+          const mins = Math.floor(remTotal / 60);
+          const secs = remTotal % 60;
+          counterEl.textContent = `Restant : ${String(mins).padStart(2, '0')}:${String(
+            secs
+          ).padStart(2, '0')} • ${activeProg.name.replace(/^\d+\.\s*/, '')}`;
+        } else {
+          const elap = Math.floor(totalElapsedSec);
+          const mins = Math.floor(elap / 60);
+          const secs = elap % 60;
+          counterEl.textContent = `En cours : ${String(mins).padStart(2, '0')}:${String(
+            secs
+          ).padStart(2, '0')} • Infini`;
+        }
+      }
+
+      this.breathRafId = requestAnimationFrame(tick);
+    };
+
+    this.breathRafId = requestAnimationFrame(tick);
+  }
+
+  stopBreathingSession(completedNaturally = false) {
+    this.isBreathingActive = false;
+    if (this.breathRafId) {
+      cancelAnimationFrame(this.breathRafId);
+      this.breathRafId = null;
+    }
+
+    if (completedNaturally) {
+      this.engine.breathingGuide.playCompletionBowl();
+      this.engine.breathingGuide.stop(1.2);
+      this.showToast('Séance de cohérence cardiaque terminée ✨');
+    } else {
+      this.engine.breathingGuide.stop(0.4);
+    }
+
+    const startBtn = document.getElementById('breath-start-btn');
+    if (startBtn) {
+      startBtn.classList.remove('is-running');
+      startBtn.innerHTML = `<span>🌬️ Démarrer la séance de respiration</span>`;
+    }
+
+    this.updateBreathIdleLabels();
+    this.syncUI();
   }
 
   showToast(message) {

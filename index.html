@@ -179,8 +179,77 @@
         <div id="asmr-container" class="categorized-sections"></div>
       </section>
 
-      <!-- ONGLET 6 : Minuteur de Sommeil, Combinaisons détaillées & Guide -->
+      <!-- ONGLET 6 : Cohérence Cardiaque, Minuteur de Sommeil, Combinaisons & Guide -->
       <section id="tab-mix" class="tab-panel" role="tabpanel">
+        <!-- MODULE 1 : GUIDE DE COHÉRENCE CARDIAQUE & RESPIRATION (VISUEL + AUDIO-GUIDÉ) -->
+        <div class="glass-card breathing-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Cohérence Cardiaque &amp; Respiration</h2>
+              <p class="card-subtitle">
+                Sphère visuelle &amp; guidage sonore « yeux fermés » (fonctionne seul ou sur votre mix actif)
+              </p>
+            </div>
+          </div>
+
+          <!-- La Sphère de Respiration Multicouche au centre -->
+          <div class="breathing-stage">
+            <div id="breath-sphere-wrap" class="breath-sphere-wrap">
+              <div class="breath-halo-outer"></div>
+              <div class="breath-halo-mid"></div>
+              <div id="breath-sphere-core" class="breath-sphere-core"></div>
+
+              <div class="breath-center-overlay">
+                <span id="breath-phase-label" class="breath-phase-label">Prêt à respirer</span>
+                <span id="breath-phase-timer" class="breath-phase-timer">5.0s</span>
+                <span id="breath-session-counter" class="breath-session-counter">Séance : 5 min • Équilibre 365</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sélecteur des 8 Programmes Respiratoires -->
+          <div class="breath-section-label">Choisissez votre programme respiratoire (8 protocoles) :</div>
+          <div id="breath-programs-grid" class="breath-programs-grid" role="radiogroup" aria-label="Programmes de respiration"></div>
+
+          <!-- Contrôles de session : Durée, Guidage Audio Yeux Fermés & Bouton Start/Stop -->
+          <div class="breath-controls-panel">
+            <div class="breath-duration-row">
+              <span class="breath-ctrl-label">Durée de la séance :</span>
+              <div class="breath-duration-pills">
+                <button class="breath-dur-btn" data-breath-mins="1" type="button">1 min (SOS)</button>
+                <button class="breath-dur-btn" data-breath-mins="3" type="button">3 min</button>
+                <button class="breath-dur-btn is-active" data-breath-mins="5" type="button">5 min (365)</button>
+                <button class="breath-dur-btn" data-breath-mins="0" type="button">Infini</button>
+              </div>
+            </div>
+
+            <div class="breath-audio-guide-row">
+              <label class="breath-toggle-wrap" for="breath-audio-toggle">
+                <input id="breath-audio-toggle" type="checkbox" checked />
+                <span class="breath-toggle-switch"></span>
+                <span class="breath-toggle-text">Guidage Audio (Yeux fermés)</span>
+              </label>
+
+              <div class="breath-guide-vol-wrap">
+                <input
+                  id="breath-guide-volume"
+                  type="range"
+                  class="volume-slider"
+                  min="0"
+                  max="100"
+                  value="65"
+                  aria-label="Volume du guidage respiratoire"
+                />
+                <span id="breath-guide-vol-pct" class="volume-pct">65%</span>
+              </div>
+            </div>
+
+            <button id="breath-start-btn" class="breath-start-btn" type="button">
+              <span>🌬️ Démarrer la séance de respiration</span>
+            </button>
+          </div>
+        </div>
+
         <div class="glass-card">
           <div class="card-header">
             <div>
