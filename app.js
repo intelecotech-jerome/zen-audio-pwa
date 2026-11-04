@@ -62,6 +62,54 @@ const DEFAULT_PRESET_MIXES = [
     }
   },
   {
+    id: 'preset-chalet-guitar',
+    emoji: '🎸',
+    shortName: 'Soirée au Chalet',
+    tag: 'Guitare & Feu',
+    benefit: 'Idéal pour : Se détendre le soir & préparer le sommeil',
+    description:
+      'Guitare acoustique en fingerpicking lent (50 %), Feu qui crépite (55 %), Pluie sur la tente (45 %) et Sub-Bass pulsant à 60 BPM comme un cœur au repos.',
+    isBuiltin: true,
+    mix: {
+      'acoustic-guitar': 0.5,
+      'fire': 0.55,
+      'rain-tent': 0.45,
+      'heartbeat-sub': 0.34
+    }
+  },
+  {
+    id: 'preset-lofi-study',
+    emoji: '🎧',
+    shortName: 'Studio Lo-Fi & Code',
+    tag: 'Focus & Devoirs',
+    benefit: 'Idéal pour : Coder, étudier ou travailler dans sa bulle',
+    description:
+      'Beat Lo-Fi feutré avec grain vinyle (48 %), accords de Piano Rhodes Chill (48 %), Marimba doux (34 %) et Pluie sur la vitre (40 %).',
+    isBuiltin: true,
+    mix: {
+      'lofi-beat': 0.48,
+      'music-rhodes': 0.48,
+      'warm-marimba': 0.34,
+      'rain-tent': 0.4
+    }
+  },
+  {
+    id: 'preset-native-spirit',
+    emoji: '🪈',
+    shortName: 'Souffle Amérindien',
+    tag: 'Air & Espace',
+    benefit: 'Idéal pour : Respiration profonde & voyage intérieur',
+    description:
+      'Flûte amérindienne boisée (48 %), Drone Soundscape (45 %), Carillons Koshi 4 éléments (38 %) et Ruisseau de montagne (42 %).',
+    isBuiltin: true,
+    mix: {
+      'native-flute': 0.48,
+      'drone-pad': 0.45,
+      'koshi-chimes': 0.38,
+      'river': 0.42
+    }
+  },
+  {
     id: 'preset-mountain-chalet',
     emoji: '🏔️',
     shortName: 'Chalet d’Altitude',
@@ -230,6 +278,17 @@ const TILE_ICONS = {
   'ethereal-choir': `<svg viewBox="0 0 24 24"><path d="M12 3c-4 4-7 7-7 11a7 7 0 0 0 14 0c0-4-3-7-7-11z"/><circle cx="12" cy="14" r="2.5"/></svg>`,
   'drone-pad': `<svg viewBox="0 0 24 24"><path d="M2 9c4-3 8 3 12 0s6-3 8 0"/><path d="M2 15c4-3 8 3 12 0s6-3 8 0"/></svg>`,
   'ambient-pad': `<svg viewBox="0 0 24 24"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"/></svg>`,
+  'native-flute': `<svg viewBox="0 0 24 24"><line x1="3" y1="21" x2="21" y2="3"/><circle cx="9" cy="15" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="15" cy="9" r="1"/><path d="M18 3c2 0 3 1 3 3"/></svg>`,
+  'shakuhachi': `<svg viewBox="0 0 24 24"><path d="M6 21L18 3"/><line x1="9" y1="16" x2="12" y2="18"/><line x1="13" y1="10" x2="16" y2="12"/><circle cx="11" cy="13" r="1"/></svg>`,
+  'harmonium-shruti': `<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="7" y1="14" x2="17" y2="14"/></svg>`,
+  'acoustic-guitar': `<svg viewBox="0 0 24 24"><path d="m11.9 12.1 4.514-4.514"/><path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z"/><circle cx="9" cy="15" r="5"/></svg>`,
+  'postrock-guitar': `<svg viewBox="0 0 24 24"><circle cx="9" cy="15" r="4"/><path d="M12 12 20 4"/><circle cx="12" cy="12" r="8" stroke-dasharray="2 3"/></svg>`,
+  'guzheng-koto': `<svg viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="8" rx="2"/><line x1="5" y1="10" x2="19" y2="10"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="14" x2="19" y2="14"/></svg>`,
+  'chill-arp': `<svg viewBox="0 0 24 24"><polyline points="3 17 8 11 13 15 21 6"/><polyline points="16 6 21 6 21 11"/></svg>`,
+  'lofi-beat': `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 6v2m0 8v2"/></svg>`,
+  'warm-marimba': `<svg viewBox="0 0 24 24"><rect x="3" y="5" width="3" height="14" rx="1"/><rect x="8" y="6" width="3" height="12" rx="1"/><rect x="13" y="7" width="3" height="10" rx="1"/><rect x="18" y="8" width="3" height="8" rx="1"/></svg>`,
+  'heartbeat-sub': `<svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+  'koshi-chimes': `<svg viewBox="0 0 24 24"><path d="M12 2v4"/><rect x="7" y="6" width="10" height="12" rx="2"/><line x1="10" y1="18" x2="10" y2="22"/><line x1="14" y1="18" x2="14" y2="22"/></svg>`,
   'rain-tent': `<svg viewBox="0 0 24 24"><polygon points="12 4 2 20 22 20 12 4"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="8" y1="2" x2="6" y2="6"/><line x1="16" y1="2" x2="14" y2="6"/></svg>`,
   'distant-thunder': `<svg viewBox="0 0 24 24"><path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/><path d="M4 19c3-1.5 6 1.5 9 0s5-1.5 7 0"/></svg>`,
   'tropical-rain': `<svg viewBox="0 0 24 24"><path d="M17 3c-6 0-11 5-11 11 0 3 2 5 5 5 6 0 11-5 11-11 0-3-2-5-5-5z"/><path d="M6 19L19 6"/><circle cx="8" cy="8" r="1.5"/></svg>`,

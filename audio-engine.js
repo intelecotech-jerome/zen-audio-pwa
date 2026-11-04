@@ -300,6 +300,138 @@ export class SoundEngine {
         defaultVolume: 0.4,
         accent: '#2dd4bf'
       },
+      'native-flute': {
+        id: 'native-flute',
+        name: 'Flûte Amérindienne & Bansuri',
+        subtitle: 'Souffle boisé chaud & aérien (Pentatonique)',
+        roleBadge: 'Gamme Pentatonique',
+        group: '1. Souffles & Instruments à Vent (Air & Respiration)',
+        category: 'instruments',
+        kind: 'instrument',
+        instrumentType: 'native-flute',
+        defaultVolume: 0.44,
+        accent: '#f59e0b'
+      },
+      'shakuhachi': {
+        id: 'shakuhachi',
+        name: 'Flûte Zen Shakuhachi',
+        subtitle: 'Longues notes méditatives japonaises',
+        roleBadge: 'Gamme Pentatonique',
+        group: '1. Souffles & Instruments à Vent (Air & Respiration)',
+        category: 'instruments',
+        kind: 'instrument',
+        instrumentType: 'shakuhachi',
+        defaultVolume: 0.42,
+        accent: '#34d399'
+      },
+      'harmonium-shruti': {
+        id: 'harmonium-shruti',
+        name: 'Harmonium Indien & Shrutibox',
+        subtitle: 'Bourdonnement acoustique chaud à soufflet',
+        roleBadge: 'Bourdon Organique',
+        group: '1. Souffles & Instruments à Vent (Air & Respiration)',
+        category: 'instruments',
+        kind: 'instrument',
+        instrumentType: 'harmonium-shruti',
+        defaultVolume: 0.45,
+        accent: '#fb923c'
+      },
+      'acoustic-guitar': {
+        id: 'acoustic-guitar',
+        name: 'Guitare Acoustique',
+        subtitle: 'Fingerpicking lent feutré (Soirée chalet)',
+        roleBadge: 'Gamme Pentatonique',
+        group: '2. Cordes Pincées & Acoustiques (Réconfort du Soir)',
+        category: 'instruments',
+        kind: 'instrument',
+        instrumentType: 'acoustic-guitar',
+        defaultVolume: 0.46,
+        accent: '#fbbf24'
+      },
+      'postrock-guitar': {
+        id: 'postrock-guitar',
+        name: 'Guitare Ambient (Delay)',
+        subtitle: 'Notes électriques douces noyées dans l’écho',
+        roleBadge: 'Gamme Pentatonique',
+        group: '2. Cordes Pincées & Acoustiques (Réconfort du Soir)',
+        category: 'instruments',
+        kind: 'instrument',
+        instrumentType: 'postrock-guitar',
+        defaultVolume: 0.44,
+        accent: '#38bdf8'
+      },
+      'guzheng-koto': {
+        id: 'guzheng-koto',
+        name: 'Guzheng & Harpe sur Table',
+        subtitle: 'Glissandos d’eau délicats pentatoniques',
+        roleBadge: 'Gamme Pentatonique',
+        group: '2. Cordes Pincées & Acoustiques (Réconfort du Soir)',
+        category: 'instruments',
+        kind: 'instrument',
+        instrumentType: 'guzheng-koto',
+        defaultVolume: 0.44,
+        accent: '#f472b6'
+      },
+      'chill-arp': {
+        id: 'chill-arp',
+        name: 'Arpège Synthé Chill',
+        subtitle: 'Séquence feutrée (Style Blade Runner calme)',
+        roleBadge: 'Gamme Pentatonique',
+        group: '3. Textures « Focus & Étude » (Devoirs & Code)',
+        category: 'instruments',
+        kind: 'instrument',
+        instrumentType: 'chill-arp',
+        defaultVolume: 0.42,
+        accent: '#818cf8'
+      },
+      'lofi-beat': {
+        id: 'lofi-beat',
+        name: 'Beat Lo-Fi Feutré (68 BPM)',
+        subtitle: 'Rythme sourd étouffé + grain vinyle doux',
+        roleBadge: 'Rythme Focus',
+        group: '3. Textures « Focus & Étude » (Devoirs & Code)',
+        category: 'instruments',
+        kind: 'instrument',
+        instrumentType: 'lofi-beat',
+        defaultVolume: 0.46,
+        accent: '#a78bfa'
+      },
+      'warm-marimba': {
+        id: 'warm-marimba',
+        name: 'Marimba & Vibraphone',
+        subtitle: 'Notes boisées rondes aux mailloches douces',
+        roleBadge: 'Gamme Pentatonique',
+        group: '3. Textures « Focus & Étude » (Devoirs & Code)',
+        category: 'instruments',
+        kind: 'instrument',
+        instrumentType: 'warm-marimba',
+        defaultVolume: 0.45,
+        accent: '#fcd34d'
+      },
+      'heartbeat-sub': {
+        id: 'heartbeat-sub',
+        name: 'Sub-Bass Pulsation (60 BPM)',
+        subtitle: 'Basse profonde au rythme d’un cœur au repos',
+        roleBadge: 'Ancrage Sommeil',
+        group: '4. Basses & Ancrages Sommeil (Lier tous les sons)',
+        category: 'instruments',
+        kind: 'instrument',
+        instrumentType: 'heartbeat-sub',
+        defaultVolume: 0.46,
+        accent: '#f87171'
+      },
+      'koshi-chimes': {
+        id: 'koshi-chimes',
+        name: 'Carillons Koshi (4 Éléments)',
+        subtitle: 'Accords cristallins Terre, Eau, Air & Feu',
+        roleBadge: 'Gamme Pentatonique',
+        group: '4. Basses & Ancrages Sommeil (Lier tous les sons)',
+        category: 'instruments',
+        kind: 'instrument',
+        instrumentType: 'koshi-chimes',
+        defaultVolume: 0.42,
+        accent: '#67e8f9'
+      },
 
       // =====================================================================
       // ONGLET 3 : MÉTHODE SILVA, ONDES CÉRÉBRALES & BRUITS COLORÉS
@@ -1431,6 +1563,28 @@ export class SoundEngine {
         return this._createEtherealChoir(destinationNode);
       case 'drone-pad':
         return this._createDeepDronePad(destinationNode);
+      case 'native-flute':
+        return this._createNativeFluteGenerator(destinationNode);
+      case 'shakuhachi':
+        return this._createShakuhachiGenerator(destinationNode);
+      case 'harmonium-shruti':
+        return this._createIndianHarmoniumGenerator(destinationNode);
+      case 'acoustic-guitar':
+        return this._createAcousticFingerpickingGuitar(destinationNode);
+      case 'postrock-guitar':
+        return this._createAmbientPostRockGuitar(destinationNode);
+      case 'guzheng-koto':
+        return this._createGuzhengTableHarp(destinationNode);
+      case 'chill-arp':
+        return this._createBladeRunnerChillArp(destinationNode);
+      case 'lofi-beat':
+        return this._createMuffledLofiBeat(destinationNode);
+      case 'warm-marimba':
+        return this._createWarmMarimbaVibraphone(destinationNode);
+      case 'heartbeat-sub':
+        return this._createHeartbeatSubBass(destinationNode);
+      case 'koshi-chimes':
+        return this._createKoshiElementalChimes(destinationNode);
       default:
         return this._createAmbientPad(destinationNode);
     }
@@ -1442,11 +1596,13 @@ export class SoundEngine {
     let stepIndex = 0;
     const activeOscs = new Set();
 
+    // Accords 100% basés sur la Gamme Universelle Pentatonique (Do Majeur / La Mineur Pentatonique)
+    // Ratios exclusifs : 0.5, 0.5625, 0.625, 0.75, 0.8333, 1.0, 1.125, 1.25, 1.5, 1.6667, 2.0
     const chordProgression = [
-      [0.5, 1.0, 1.25, 1.5, 1.875],
-      [0.416, 0.833, 1.0, 1.25, 1.5],
-      [0.666, 1.0, 1.333, 1.666, 2.0],
-      [0.75, 1.125, 1.5, 1.6875, 2.25]
+      [0.5, 1.0, 1.25, 1.5, 2.0],
+      [0.8333, 1.0, 1.25, 1.6667, 2.0],
+      [0.625, 1.0, 1.125, 1.5, 2.25],
+      [0.75, 1.125, 1.5, 1.6667, 2.5]
     ];
 
     const playChordStep = () => {
@@ -1599,11 +1755,12 @@ export class SoundEngine {
     let chordStep = 0;
     const activeOscs = new Set();
 
+    // Voicings 100% Pentatoniques Universels (zéro dissonance avec les autres instruments)
     const celloChords = [
       [0.5, 0.75, 1.0, 1.25],
       [0.4167, 0.625, 0.8333, 1.25],
-      [0.3333, 0.6667, 1.0, 1.3333],
-      [0.375, 0.75, 1.125, 1.5]
+      [0.5, 0.8333, 1.125, 1.5],
+      [0.375, 0.75, 1.125, 1.6667]
     ];
 
     const bowStrings = () => {
@@ -1681,11 +1838,12 @@ export class SoundEngine {
     let step = 0;
     const activeOscs = new Set();
 
+    // Accords Rhodes 100% Pentatoniques Universels (Do Majeur / La Mineur Pentatonique)
     const jazzVoicings = [
-      [0.5, 1.0, 1.25, 1.5, 1.875],
-      [0.5625, 1.125, 1.333, 1.666, 2],
-      [0.4167, 0.833, 1.0, 1.25, 1.5],
-      [0.6667, 1.0, 1.333, 1.666, 1.875]
+      [0.5, 1.0, 1.25, 1.5, 1.6667],
+      [0.5625, 1.0, 1.125, 1.5, 2.0],
+      [0.4167, 0.8333, 1.0, 1.25, 1.5],
+      [0.625, 1.0, 1.25, 1.6667, 2.25]
     ];
 
     const playRhodesChord = () => {
@@ -1759,7 +1917,8 @@ export class SoundEngine {
     let timer = null;
     const activeOscs = new Set();
 
-    const hirajoshi = [1.0, 1.125, 1.2, 1.5, 1.6, 2.0, 2.25, 2.4];
+    // Unifié sur la Gamme Pentatonique Universelle pour une consonance totale avec tous les autres instruments
+    const hirajoshi = [1.0, 1.125, 1.25, 1.5, 1.6667, 2.0, 2.25, 2.5];
 
     const playKyotoPhrase = () => {
       if (!active || !this.ctx) return;
@@ -2046,7 +2205,7 @@ export class SoundEngine {
       if (!active || !this.ctx) return;
       const now = this.ctx.currentTime;
       const root = this.getHarmonicRootFreq();
-      const ratios = [1.0, 1.25, 1.3333, 1.5, 2.0];
+      const ratios = [1.0, 1.125, 1.25, 1.5, 1.6667, 2.0];
       const freq = root * ratios[Math.floor(Math.random() * ratios.length)];
       const dur = 8.5;
 
@@ -2190,7 +2349,7 @@ export class SoundEngine {
     let active = true;
     let timer = null;
     const activeOscs = new Set();
-    const scaleRatios = [0.6667, 1.0, 1.0667, 1.2, 1.3333, 1.5, 1.6, 2.0];
+    const scaleRatios = [0.75, 0.8333, 1.0, 1.125, 1.25, 1.5, 1.6667, 2.0];
 
     const playHandpanNote = () => {
       if (!active || !this.ctx) return;
@@ -2252,7 +2411,7 @@ export class SoundEngine {
     let active = true;
     let timer = null;
     const activeOscs = new Set();
-    const scaleRatios = [0.75, 1.0, 1.125, 1.25, 1.3333, 1.5, 1.6667, 2.0];
+    const scaleRatios = [0.75, 0.8333, 1.0, 1.125, 1.25, 1.5, 1.6667, 2.0];
 
     const playSoftKey = () => {
       if (!active || !this.ctx) return;
@@ -2441,7 +2600,7 @@ export class SoundEngine {
   _createAmbientPad(destinationNode) {
     const now = this.ctx.currentTime;
     const root = this.getHarmonicRootFreq();
-    const chordFreqs = [root, root * 1.5, root * 1.875];
+    const chordFreqs = [root, root * 1.25, root * 1.5];
     const oscTypes = ['triangle', 'sine', 'triangle'];
     const detunes = [-6, 0, +7];
     const pans = [-0.45, 0.0, 0.45];
@@ -2501,6 +2660,844 @@ export class SoundEngine {
           filter.disconnect();
           padEnvelope.disconnect();
         } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 1. Flûte Amérindienne & Bansuri (Gamme Pentatonique Universelle) :
+   * Son boisé, chaud et très aérien avec souffle de bois et vibrato organique.
+   */
+  _createNativeFluteGenerator(destinationNode) {
+    let active = true;
+    let timer = null;
+    const pentatonic = [1.0, 1.125, 1.25, 1.5, 1.6667, 2.0];
+
+    const playFlutePhrase = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const root = this.getHarmonicRootFreq();
+      const notesCount = 2 + Math.floor(Math.random() * 2);
+
+      let offset = 0;
+      for (let i = 0; i < notesCount; i++) {
+        const start = now + offset;
+        const dur = 1.8 + Math.random() * 1.4;
+        offset += dur * 0.82;
+
+        const ratio = pentatonic[Math.floor(Math.random() * pentatonic.length)];
+        const freq = root * ratio * 1.5;
+
+        const oscFund = this.ctx.createOscillator();
+        const oscWood = this.ctx.createOscillator();
+        const woodGain = this.ctx.createGain();
+        const env = this.ctx.createGain();
+        const pan = this.ctx.createStereoPanner();
+
+        // Légère inflexion d'attaque typique de la flûte amérindienne
+        oscFund.type = 'sine';
+        oscFund.frequency.setValueAtTime(freq * 0.97, start);
+        oscFund.frequency.exponentialRampToValueAtTime(freq, start + 0.16);
+
+        oscWood.type = 'triangle';
+        oscWood.frequency.setValueAtTime(freq * 2, start);
+        woodGain.gain.setValueAtTime(0.08, start);
+
+        // Vibrato lent et chaleureux (4.6 Hz)
+        const vib = this.ctx.createOscillator();
+        const vibDepth = this.ctx.createGain();
+        vib.frequency.setValueAtTime(4.6, start);
+        vibDepth.gain.setValueAtTime(freq * 0.008, start);
+        vib.connect(vibDepth);
+        vibDepth.connect(oscFund.frequency);
+
+        env.gain.setValueAtTime(0.0001, start);
+        env.gain.linearRampToValueAtTime(0.24, start + 0.35);
+        env.gain.setValueAtTime(0.22, start + dur - 0.45);
+        env.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+        pan.pan.setValueAtTime((Math.random() - 0.5) * 0.7, start);
+
+        oscFund.connect(env);
+        oscWood.connect(woodGain);
+        woodGain.connect(env);
+        env.connect(pan);
+        pan.connect(destinationNode);
+        if (this.reverbNode) pan.connect(this.reverbNode);
+
+        oscFund.start(start);
+        oscWood.start(start);
+        vib.start(start);
+        oscFund.stop(start + dur + 0.05);
+        oscWood.stop(start + dur + 0.05);
+        vib.stop(start + dur + 0.05);
+      }
+
+      timer = setTimeout(playFlutePhrase, (offset + 1.8 + Math.random() * 2.2) * 1000);
+    };
+
+    playFlutePhrase();
+
+    return {
+      stop: () => {
+        active = false;
+        if (timer) clearTimeout(timer);
+      }
+    };
+  }
+
+  /**
+   * 2. Flûte Zen Shakuhachi (Gamme Pentatonique Universelle) :
+   * Longues notes méditatives japonaises avec souffle de bambou (Suizen).
+   */
+  _createShakuhachiGenerator(destinationNode) {
+    let active = true;
+    let timer = null;
+    const pentatonic = [1.0, 1.125, 1.25, 1.5, 1.6667, 2.0];
+
+    const playBreathNote = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const root = this.getHarmonicRootFreq();
+      const freq = root * pentatonic[Math.floor(Math.random() * pentatonic.length)] * 1.5;
+      const dur = 4.6 + Math.random() * 2.0;
+
+      // 1. Ton principal de bambou avec glissando Muraiki
+      const osc = this.ctx.createOscillator();
+      const env = this.ctx.createGain();
+      const pan = this.ctx.createStereoPanner();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq * 0.985, now);
+      osc.frequency.linearRampToValueAtTime(freq, now + 0.55);
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.25, now + 1.1);
+      env.gain.setValueAtTime(0.22, now + dur - 1.2);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      // 2. Souffle d'air caractéristique dans l'encoche du bambou (Utaguchi)
+      const bufSize = Math.floor(this.ctx.sampleRate * dur);
+      const airBuf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
+      const data = airBuf.getChannelData(0);
+      for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
+      const airSrc = this.ctx.createBufferSource();
+      airSrc.buffer = airBuf;
+      const airBp = this.ctx.createBiquadFilter();
+      airBp.type = 'bandpass';
+      airBp.frequency.setValueAtTime(freq * 2, now);
+      airBp.Q.setValueAtTime(4.5, now);
+
+      const airEnv = this.ctx.createGain();
+      airEnv.gain.setValueAtTime(0.0001, now);
+      airEnv.gain.linearRampToValueAtTime(0.055, now + 0.35);
+      airEnv.gain.exponentialRampToValueAtTime(0.0001, now + dur * 0.85);
+
+      pan.pan.setValueAtTime((Math.random() - 0.5) * 0.6, now);
+
+      osc.connect(env);
+      airSrc.connect(airBp);
+      airBp.connect(airEnv);
+      airEnv.connect(pan);
+      env.connect(pan);
+
+      pan.connect(destinationNode);
+      if (this.reverbNode) pan.connect(this.reverbNode);
+
+      osc.start(now);
+      airSrc.start(now);
+      osc.stop(now + dur + 0.05);
+      airSrc.stop(now + dur + 0.05);
+
+      timer = setTimeout(playBreathNote, (dur + 1.6 + Math.random() * 2.2) * 1000);
+    };
+
+    playBreathNote();
+
+    return {
+      stop: () => {
+        active = false;
+        if (timer) clearTimeout(timer);
+      }
+    };
+  }
+
+  /**
+   * 3. Harmonium Indien & Shrutibox :
+   * Bourdonnement acoustique chaud à anches libres et soufflet respirant,
+   * accordé sur la tonique et la quinte (1.0 et 1.5). Idéal avec OM et Bols Tibétains.
+   */
+  _createIndianHarmoniumGenerator(destinationNode) {
+    const now = this.ctx.currentTime;
+    const root = this.getHarmonicRootFreq() * 0.5;
+    const reedRatios = [1.0, 1.5, 2.0, 3.0];
+    const oscs = [];
+
+    // Filtre boisé d'harmonium en teck
+    const woodBoxFilter = this.ctx.createBiquadFilter();
+    woodBoxFilter.type = 'lowpass';
+    woodBoxFilter.frequency.setValueAtTime(620, now);
+    woodBoxFilter.Q.setValueAtTime(1.3, now);
+
+    const nasalFormant = this.ctx.createBiquadFilter();
+    nasalFormant.type = 'peaking';
+    nasalFormant.frequency.setValueAtTime(380, now);
+    nasalFormant.Q.setValueAtTime(2.0, now);
+    nasalFormant.gain.setValueAtTime(4.5, now);
+
+    // Soufflet lent pompé à la main (respiration organique à 0.16 Hz)
+    const bellowsLfo = this.ctx.createOscillator();
+    const bellowsDepth = this.ctx.createGain();
+    bellowsLfo.type = 'sine';
+    bellowsLfo.frequency.setValueAtTime(0.16, now);
+    bellowsDepth.gain.setValueAtTime(110, now);
+    bellowsLfo.connect(bellowsDepth);
+    bellowsDepth.connect(woodBoxFilter.frequency);
+
+    const outGain = this.ctx.createGain();
+    outGain.gain.setValueAtTime(0.001, now);
+    outGain.gain.linearRampToValueAtTime(0.42, now + 2.5);
+
+    reedRatios.forEach((r, i) => {
+      [-3.5, +3.5].forEach((det) => {
+        const osc = this.ctx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(root * r, now);
+        osc.detune.setValueAtTime(det, now);
+
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.16 / (i * 0.6 + 1), now);
+        osc.connect(g);
+        g.connect(woodBoxFilter);
+        osc.start(now);
+        oscs.push(osc);
+      });
+    });
+
+    woodBoxFilter.connect(nasalFormant);
+    nasalFormant.connect(outGain);
+    outGain.connect(destinationNode);
+    if (this.reverbNode) outGain.connect(this.reverbNode);
+    bellowsLfo.start(now);
+
+    return {
+      stop: () => {
+        try {
+          bellowsLfo.stop();
+          bellowsLfo.disconnect();
+          oscs.forEach((o) => {
+            o.stop();
+            o.disconnect();
+          });
+          woodBoxFilter.disconnect();
+          nasalFormant.disconnect();
+          outGain.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 4. Guitare Acoustique (Fingerpicking lent — Gamme Pentatonique Universelle) :
+   * Arpèges doux et feutrés avec réverbération chaude. Ambiance « soirée au chalet » ultime.
+   */
+  _createAcousticFingerpickingGuitar(destinationNode) {
+    let active = true;
+    let timer = null;
+    let step = 0;
+
+    // Pattern de fingerpicking pentatonique (Basse -> Médium -> Aigu -> Médium)
+    const patterns = [
+      [0.5, 1.0, 1.25, 1.5, 2.0, 1.5, 1.25, 1.0],
+      [0.8333, 1.0, 1.25, 1.6667, 2.0, 1.6667, 1.25, 1.0],
+      [0.75, 1.125, 1.5, 1.6667, 2.25, 1.6667, 1.5, 1.125]
+    ];
+    let patIdx = 0;
+
+    const pluckGuitarNote = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const root = this.getHarmonicRootFreq();
+      const pattern = patterns[patIdx % patterns.length];
+      const ratio = pattern[step % pattern.length];
+      step++;
+      if (step % pattern.length === 0) patIdx++;
+
+      const freq = root * ratio;
+      const dur = 3.2;
+
+      const osc1 = this.ctx.createOscillator();
+      const osc2 = this.ctx.createOscillator();
+      const bodyFilter = this.ctx.createBiquadFilter();
+      const env = this.ctx.createGain();
+      const pan = this.ctx.createStereoPanner();
+
+      osc1.type = 'triangle';
+      osc2.type = 'sawtooth';
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const g2 = this.ctx.createGain();
+      g2.gain.setValueAtTime(0.12, now);
+      g2.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+
+      bodyFilter.type = 'lowpass';
+      bodyFilter.frequency.setValueAtTime(freq * 3.8, now);
+      bodyFilter.frequency.exponentialRampToValueAtTime(freq * 1.1, now + dur);
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(ratio < 1.0 ? 0.28 : 0.2, now + 0.014);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      pan.pan.setValueAtTime(((step % 4) - 1.5) * 0.25, now);
+
+      osc1.connect(bodyFilter);
+      osc2.connect(g2);
+      g2.connect(bodyFilter);
+      bodyFilter.connect(env);
+      env.connect(pan);
+      pan.connect(destinationNode);
+      if (this.reverbNode) pan.connect(this.reverbNode);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + dur + 0.05);
+      osc2.stop(now + dur + 0.05);
+
+      timer = setTimeout(pluckGuitarNote, step % 8 === 0 ? 1100 : 520);
+    };
+
+    pluckGuitarNote();
+
+    return {
+      stop: () => {
+        active = false;
+        if (timer) clearTimeout(timer);
+      }
+    };
+  }
+
+  /**
+   * 5. Guitare Ambient (Style Post-Rock / Delay — Gamme Pentatonique Universelle) :
+   * Notes électriques très douces noyées dans l'écho stéréo (zéro distorsion).
+   */
+  _createAmbientPostRockGuitar(destinationNode) {
+    let active = true;
+    let timer = null;
+    const pentatonic = [1.0, 1.125, 1.25, 1.5, 1.6667, 2.0, 2.25, 2.5];
+
+    // Réseau de Delay Stéréo (écho doux à 460 ms avec filtre passe-bas analogique)
+    const delayNode = this.ctx.createDelay(2.0);
+    delayNode.delayTime.setValueAtTime(0.46, this.ctx.currentTime);
+    const feedback = this.ctx.createGain();
+    feedback.gain.setValueAtTime(0.54, this.ctx.currentTime);
+    const echoFilter = this.ctx.createBiquadFilter();
+    echoFilter.type = 'lowpass';
+    echoFilter.frequency.setValueAtTime(1100, this.ctx.currentTime);
+
+    delayNode.connect(echoFilter);
+    echoFilter.connect(feedback);
+    feedback.connect(delayNode);
+    echoFilter.connect(destinationNode);
+    if (this.reverbNode) echoFilter.connect(this.reverbNode);
+
+    const triggerSwellNote = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const root = this.getHarmonicRootFreq();
+      const freq = root * pentatonic[Math.floor(Math.random() * pentatonic.length)];
+      const dur = 4.2;
+
+      const osc1 = this.ctx.createOscillator();
+      const osc2 = this.ctx.createOscillator();
+      const env = this.ctx.createGain();
+      const pan = this.ctx.createStereoPanner();
+
+      osc1.type = 'sine';
+      osc2.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq, now);
+      osc2.detune.setValueAtTime(5, now);
+
+      // Volume swell (attaque douce façon pédale de volume Post-Rock)
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.2, now + 0.55);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      pan.pan.setValueAtTime((Math.random() - 0.5) * 0.9, now);
+
+      osc1.connect(env);
+      osc2.connect(env);
+      env.connect(pan);
+      pan.connect(destinationNode);
+      pan.connect(delayNode);
+      if (this.reverbNode) pan.connect(this.reverbNode);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + dur + 0.05);
+      osc2.stop(now + dur + 0.05);
+
+      timer = setTimeout(triggerSwellNote, 2400 + Math.random() * 2200);
+    };
+
+    triggerSwellNote();
+
+    return {
+      stop: () => {
+        active = false;
+        if (timer) clearTimeout(timer);
+        try {
+          delayNode.disconnect();
+          feedback.disconnect();
+          echoFilter.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 6. Guzheng / Harpe asiatique sur table (Gamme Pentatonique Universelle) :
+   * Des glissandos d'eau pentatoniques très délicats qui complètent à merveille la harpe céleste.
+   */
+  _createGuzhengTableHarp(destinationNode) {
+    let active = true;
+    let timer = null;
+    const cascadeRatios = [0.75, 0.8333, 1.0, 1.125, 1.25, 1.5, 1.6667, 2.0, 2.25, 2.5];
+
+    const triggerGuzhengGlissando = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const root = this.getHarmonicRootFreq();
+      const ascending = Math.random() < 0.65;
+      const startIndex = Math.floor(Math.random() * 4);
+      const count = 4 + Math.floor(Math.random() * 4);
+
+      for (let i = 0; i < count; i++) {
+        const idx = ascending
+          ? Math.min(cascadeRatios.length - 1, startIndex + i)
+          : Math.max(0, startIndex + count - 1 - i);
+        const t = now + i * 0.095;
+        const freq = root * cascadeRatios[idx];
+        const dur = 2.8;
+
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const env = this.ctx.createGain();
+        const pan = this.ctx.createStereoPanner();
+
+        osc.type = 'sawtooth';
+        // Légère inflexion de chevalet du Guzheng
+        osc.frequency.setValueAtTime(freq * 1.012, t);
+        osc.frequency.exponentialRampToValueAtTime(freq, t + 0.06);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(freq * 4.2, t);
+        filter.frequency.exponentialRampToValueAtTime(freq * 1.0, t + dur);
+
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(0.16, t + 0.01);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+        pan.pan.setValueAtTime(((i / count) - 0.5) * 1.1, t);
+
+        osc.connect(filter);
+        filter.connect(env);
+        env.connect(pan);
+        pan.connect(destinationNode);
+        if (this.reverbNode) pan.connect(this.reverbNode);
+
+        osc.start(t);
+        osc.stop(t + dur + 0.05);
+      }
+
+      timer = setTimeout(triggerGuzhengGlissando, 3400 + Math.random() * 2800);
+    };
+
+    triggerGuzhengGlissando();
+
+    return {
+      stop: () => {
+        active = false;
+        if (timer) clearTimeout(timer);
+      }
+    };
+  }
+
+  /**
+   * 7. Arpège Synthé Chill (Style Synthwave douce / Blade Runner calme) :
+   * Séquence de notes synthétiques feutrées en boucle lente (filtre passe-bas très fermé)
+   * sur la Gamme Pentatonique Universelle.
+   */
+  _createBladeRunnerChillArp(destinationNode) {
+    let active = true;
+    let timer = null;
+    let step = 0;
+    const arpSequence = [0.5, 0.75, 1.0, 1.25, 1.5, 1.6667, 1.5, 1.25, 1.0, 1.125, 1.25, 0.8333];
+
+    const playArpStep = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const root = this.getHarmonicRootFreq();
+      const ratio = arpSequence[step % arpSequence.length];
+      step++;
+
+      const freq = root * ratio;
+      const dur = 0.85;
+
+      const osc1 = this.ctx.createOscillator();
+      const osc2 = this.ctx.createOscillator();
+      const filter = this.ctx.createBiquadFilter();
+      const env = this.ctx.createGain();
+      const pan = this.ctx.createStereoPanner();
+
+      osc1.type = 'sawtooth';
+      osc2.type = 'sawtooth';
+      osc1.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq, now);
+      osc1.detune.setValueAtTime(-7, now);
+      osc2.detune.setValueAtTime(+7, now);
+
+      // Filtre passe-bas analogique très feutré type CS-80 / Juno
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(220, now);
+      filter.frequency.exponentialRampToValueAtTime(580, now + 0.08);
+      filter.frequency.exponentialRampToValueAtTime(190, now + dur);
+      filter.Q.setValueAtTime(2.2, now);
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.22, now + 0.03);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      pan.pan.setValueAtTime(Math.sin(step * 0.6) * 0.5, now);
+
+      osc1.connect(filter);
+      osc2.connect(filter);
+      filter.connect(env);
+      env.connect(pan);
+      pan.connect(destinationNode);
+      if (this.reverbNode) pan.connect(this.reverbNode);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + dur + 0.05);
+      osc2.stop(now + dur + 0.05);
+
+      timer = setTimeout(playArpStep, 440);
+    };
+
+    playArpStep();
+
+    return {
+      stop: () => {
+        active = false;
+        if (timer) clearTimeout(timer);
+      }
+    };
+  }
+
+  /**
+   * 8. Beat Lo-Fi feutré (68 BPM — Sans mélodie, juste le rythme sourd + grain vinyle) :
+   * Transforme le Piano Rhodes Chill ou le Piano Minimaliste en vraie piste Lo-Fi d'étude.
+   */
+  _createMuffledLofiBeat(destinationNode) {
+    let active = true;
+    let beatTimer = null;
+    let step = 0;
+
+    // 1. Léger grain chaleureux de disque vinyle en arrière-plan
+    const vinylFilter = this.ctx.createBiquadFilter();
+    vinylFilter.type = 'bandpass';
+    vinylFilter.frequency.setValueAtTime(1400, this.ctx.currentTime);
+    vinylFilter.Q.setValueAtTime(1.5, this.ctx.currentTime);
+    const vinylGain = this.ctx.createGain();
+    vinylGain.gain.setValueAtTime(0.05, this.ctx.currentTime);
+    vinylFilter.connect(vinylGain);
+    vinylGain.connect(destinationNode);
+    const vinylNoise = this._createColoredNoise('pink', vinylFilter);
+
+    // 68 BPM -> 1 croche = ~441 ms
+    const eighthMs = 441;
+
+    const triggerStep = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const pos = step % 8;
+      step++;
+
+      // Kick très rond et étouffé sur les temps 0, 3 (syncopé) et 4
+      if (pos === 0 || pos === 3 || pos === 4) {
+        const kickOsc = this.ctx.createOscillator();
+        const kickEnv = this.ctx.createGain();
+        kickOsc.type = 'sine';
+        kickOsc.frequency.setValueAtTime(115, now);
+        kickOsc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+
+        const amp = pos === 3 ? 0.26 : 0.38;
+        kickEnv.gain.setValueAtTime(0.0001, now);
+        kickEnv.gain.linearRampToValueAtTime(amp, now + 0.008);
+        kickEnv.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
+
+        kickOsc.connect(kickEnv);
+        kickEnv.connect(destinationNode);
+        kickOsc.start(now);
+        kickOsc.stop(now + 0.26);
+      }
+
+      // Snare / Rimshot feutré très doux sur les temps 2 et 6
+      if (pos === 2 || pos === 6) {
+        const rimOsc = this.ctx.createOscillator();
+        const rimEnv = this.ctx.createGain();
+        const rimFilter = this.ctx.createBiquadFilter();
+
+        rimOsc.type = 'triangle';
+        rimOsc.frequency.setValueAtTime(240, now);
+        rimOsc.frequency.exponentialRampToValueAtTime(110, now + 0.065);
+
+        rimFilter.type = 'lowpass';
+        rimFilter.frequency.setValueAtTime(520, now);
+
+        rimEnv.gain.setValueAtTime(0.0001, now);
+        rimEnv.gain.linearRampToValueAtTime(0.18, now + 0.005);
+        rimEnv.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+        rimOsc.connect(rimFilter);
+        rimFilter.connect(rimEnv);
+        rimEnv.connect(destinationNode);
+        rimOsc.start(now);
+        rimOsc.stop(now + 0.1);
+      }
+
+      // Brosse / Shaker feutré très discret sur chaque croche avec léger swing
+      const hatDur = 0.045;
+      const bufLen = Math.floor(this.ctx.sampleRate * hatDur);
+      const hatBuf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+      const data = hatBuf.getChannelData(0);
+      for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
+      const hatSrc = this.ctx.createBufferSource();
+      hatSrc.buffer = hatBuf;
+
+      const hatFilter = this.ctx.createBiquadFilter();
+      hatFilter.type = 'bandpass';
+      hatFilter.frequency.setValueAtTime(2400, now);
+      hatFilter.Q.setValueAtTime(2.5, now);
+
+      const hatEnv = this.ctx.createGain();
+      hatEnv.gain.setValueAtTime(0.0001, now);
+      hatEnv.gain.linearRampToValueAtTime(pos % 2 === 1 ? 0.035 : 0.02, now + 0.004);
+      hatEnv.gain.exponentialRampToValueAtTime(0.0001, now + hatDur);
+
+      hatSrc.connect(hatFilter);
+      hatFilter.connect(hatEnv);
+      hatEnv.connect(destinationNode);
+      hatSrc.start(now);
+
+      // Swing Lo-Fi J Dilla (croche paire un peu plus longue, croche impaire plus courte)
+      const nextDelay = pos % 2 === 0 ? eighthMs * 1.12 : eighthMs * 0.88;
+      beatTimer = setTimeout(triggerStep, nextDelay);
+    };
+
+    triggerStep();
+
+    return {
+      stop: () => {
+        active = false;
+        if (beatTimer) clearTimeout(beatTimer);
+        vinylNoise.stop();
+        try {
+          vinylFilter.disconnect();
+          vinylGain.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
+   * 9. Marimba & Vibraphone feutré (Gamme Pentatonique Universelle) :
+   * Notes boisées et rondes jouées avec des mailloches en laine douce.
+   */
+  _createWarmMarimbaVibraphone(destinationNode) {
+    let active = true;
+    let timer = null;
+    const pentatonic = [0.75, 0.8333, 1.0, 1.125, 1.25, 1.5, 1.6667, 2.0];
+
+    const strikeMallet = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const root = this.getHarmonicRootFreq();
+      const freq = root * pentatonic[Math.floor(Math.random() * pentatonic.length)];
+      const dur = 1.9;
+
+      // Fondamentale boisée + harmonique 4x caractéristique des lames de palissandre du marimba
+      const oscFund = this.ctx.createOscillator();
+      const oscHarm4 = this.ctx.createOscillator();
+      const harmGain = this.ctx.createGain();
+      const env = this.ctx.createGain();
+      const pan = this.ctx.createStereoPanner();
+
+      oscFund.type = 'sine';
+      oscFund.frequency.setValueAtTime(freq, now);
+
+      oscHarm4.type = 'sine';
+      oscHarm4.frequency.setValueAtTime(freq * 4, now);
+      harmGain.gain.setValueAtTime(0.09, now);
+      harmGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.28, now + 0.012);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+      pan.pan.setValueAtTime((Math.random() - 0.5) * 0.85, now);
+
+      oscFund.connect(env);
+      oscHarm4.connect(harmGain);
+      harmGain.connect(env);
+      env.connect(pan);
+      pan.connect(destinationNode);
+      if (this.reverbNode) pan.connect(this.reverbNode);
+
+      oscFund.start(now);
+      oscHarm4.start(now);
+      oscFund.stop(now + dur + 0.05);
+      oscHarm4.stop(now + 0.2);
+
+      const nextDelay = [480, 720, 960, 1440][Math.floor(Math.random() * 4)];
+      timer = setTimeout(strikeMallet, nextDelay);
+    };
+
+    strikeMallet();
+
+    return {
+      stop: () => {
+        active = false;
+        if (timer) clearTimeout(timer);
+      }
+    };
+  }
+
+  /**
+   * 10. Sub-Bass Pulsation (60 BPM — 1 battement par seconde) :
+   * Une basse très ronde et profonde accordée sur la tonique grave qui pulse doucement
+   * au rythme d'un cœur au repos (60 BPM) pour ralentir le corps avant de dormir.
+   */
+  _createHeartbeatSubBass(destinationNode) {
+    let active = true;
+    let pulseTimer = null;
+
+    const triggerRestingPulse = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      // Sous-octave profonde de la racine harmonique (entre 54 Hz et 72 Hz)
+      let subFreq = this.getHarmonicRootFreq() * 0.25;
+      if (subFreq < 48) subFreq *= 2;
+
+      const osc = this.ctx.createOscillator();
+      const env = this.ctx.createGain();
+      const lp = this.ctx.createBiquadFilter();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(subFreq, now);
+
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(110, now);
+
+      // Pulsation ronde de 1 seconde (60 BPM) sans attaque brusque
+      env.gain.setValueAtTime(0.02, now);
+      env.gain.linearRampToValueAtTime(0.42, now + 0.28);
+      env.gain.exponentialRampToValueAtTime(0.02, now + 0.96);
+
+      osc.connect(lp);
+      lp.connect(env);
+      env.connect(destinationNode);
+
+      osc.start(now);
+      osc.stop(now + 0.98);
+
+      pulseTimer = setTimeout(triggerRestingPulse, 1000);
+    };
+
+    triggerRestingPulse();
+
+    return {
+      stop: () => {
+        active = false;
+        if (pulseTimer) clearTimeout(pulseTimer);
+      }
+    };
+  }
+
+  /**
+   * 11. Carillons Koshi (4 Éléments — Gamme Pentatonique Universelle) :
+   * Produit de vrais accords cristallins harmoniques (Terre, Eau, Air, Feu)
+   * qui se marient magnifiquement avec le Handpan et tous les fonds musicaux.
+   */
+  _createKoshiElementalChimes(destinationNode) {
+    let active = true;
+    let timer = null;
+    let elemIdx = 0;
+
+    // 4 accords élémentaires 100% pentatoniques (Terre, Eau, Air, Feu)
+    const elementalChords = [
+      [1.0, 1.25, 1.5, 2.0], // Terra
+      [1.125, 1.5, 1.6667, 2.25], // Aqua
+      [1.25, 1.5, 2.0, 2.5], // Aria
+      [1.0, 1.5, 1.6667, 2.0] // Ignis
+    ];
+
+    const playKoshiChord = () => {
+      if (!active || !this.ctx) return;
+      const now = this.ctx.currentTime;
+      const root = this.getHarmonicRootFreq();
+      const chord = elementalChords[elemIdx++ % elementalChords.length];
+
+      chord.forEach((ratio, idx) => {
+        const t = now + idx * (0.22 + Math.random() * 0.14);
+        const freq = root * ratio * 2.0;
+        const dur = 3.8;
+
+        const oscFund = this.ctx.createOscillator();
+        const oscOver = this.ctx.createOscillator();
+        const overGain = this.ctx.createGain();
+        const env = this.ctx.createGain();
+        const pan = this.ctx.createStereoPanner();
+
+        oscFund.type = 'sine';
+        oscFund.frequency.setValueAtTime(freq, t);
+
+        oscOver.type = 'sine';
+        oscOver.frequency.setValueAtTime(freq * 2.0, t);
+        overGain.gain.setValueAtTime(0.06, t);
+        overGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+
+        env.gain.setValueAtTime(0.0001, t);
+        env.gain.linearRampToValueAtTime(0.16, t + 0.015);
+        env.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+        pan.pan.setValueAtTime((idx - 1.5) * 0.45, t);
+
+        oscFund.connect(env);
+        oscOver.connect(overGain);
+        overGain.connect(env);
+        env.connect(pan);
+        pan.connect(destinationNode);
+        if (this.reverbNode) pan.connect(this.reverbNode);
+
+        oscFund.start(t);
+        oscOver.start(t);
+        oscFund.stop(t + dur + 0.05);
+        oscOver.stop(t + 1.0);
+      });
+
+      timer = setTimeout(playKoshiChord, 3800 + Math.random() * 2400);
+    };
+
+    playKoshiChord();
+
+    return {
+      stop: () => {
+        active = false;
+        if (timer) clearTimeout(timer);
       }
     };
   }
