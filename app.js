@@ -1015,6 +1015,24 @@ class ZenApp {
       .getElementById('save-favorite-btn')
       .addEventListener('click', () => this.saveCurrentMixAsFavorite());
 
+    const forceUpdateBtn = document.getElementById('force-update-btn');
+    if (forceUpdateBtn) {
+      forceUpdateBtn.addEventListener('click', () => this.forceUpdateApp());
+    }
+    const cardForceUpdateBtn = document.getElementById('card-force-update-btn');
+    if (cardForceUpdateBtn) {
+      cardForceUpdateBtn.addEventListener('click', () => this.forceUpdateApp());
+    }
+
+    const openBrowserBtn = document.getElementById('open-browser-btn');
+    if (openBrowserBtn) {
+      openBrowserBtn.addEventListener('click', () => this.openOrCopyBrowserLink());
+    }
+    const cardCopyLinkBtn = document.getElementById('card-copy-link-btn');
+    if (cardCopyLinkBtn) {
+      cardCopyLinkBtn.addEventListener('click', () => this.openOrCopyBrowserLink());
+    }
+
     const masterSlider = document.getElementById('master-volume-slider');
     const masterPct = document.getElementById('master-volume-pct');
     if (masterSlider) {
@@ -1318,10 +1336,100 @@ class ZenApp {
     }, 2600);
   }
 
+  getCanonicalAppUrl() {
+    if (
+      window.location.hostname.includes('github.io') ||
+      window.location.protocol.startsWith('http')
+    ) {
+      return `${window.location.origin}${window.location.pathname}`;
+    }
+    return 'https://intelecotech-jerome.github.io/zen-audio-pwa/';
+  }
+
+  async forceUpdateApp() {
+    this.showToast('🔄 Mise à jour en cours (vidage du cache)...');
+    const label = document.getElementById('update-btn-label');
+    if (label) label.textContent = 'Mise à jour...';
+
+    try {
+      if ('serviceWorker' in navigator) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((reg) => reg.unregister()));
+      }
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((key) => caches.delete(key)));
+      }
+    } catch (_) {}
+
+    const cleanBase = `${window.location.origin}${window.location.pathname}`;
+    window.location.replace(`${cleanBase}?v=${Date.now()}`);
+  }
+
+  async openOrCopyBrowserLink() {
+    const url = this.getCanonicalAppUrl();
+
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(url);
+        this.showToast('📋 Lien copié ! Collez-le dans Safari / Chrome');
+      }
+    } catch (_) {}
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Aether — Relaxation & Fréquences',
+          text: 'Lien direct pour ouvrir Aether dans le navigateur :',
+          url
+        });
+        return;
+      } catch (_) {}
+    }
+
+    try {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } catch (_) {
+      window.prompt('Copiez ce lien direct pour l’ouvrir dans votre navigateur :', url);
+    }
+  }
+
   registerServiceWorker() {
+    const linkEl = document.getElementById('direct-browser-link');
+    if (linkEl && window.location.protocol.startsWith('http')) {
+      const url = this.getCanonicalAppUrl();
+      linkEl.href = url;
+      linkEl.textContent = url;
+    }
+
     if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      window.addEventListener('load', async () => {
+        try {
+          const reg = await navigator.serviceWorker.register('./sw.js', {
+            updateViaCache: 'none'
+          });
+          reg.update().catch(() => {});
+
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+              reg.update().catch(() => {});
+            }
+          });
+
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                const btn = document.getElementById('force-update-btn');
+                const label = document.getElementById('update-btn-label');
+                if (btn) btn.classList.add('has-update');
+                if (label) label.textContent = 'Nouvelle version !';
+                this.showToast('✨ Nouvelle mise à jour prête ! Touchez « Mise à jour » en haut.');
+              }
+            });
+          });
+        } catch (_) {}
       });
     }
   }

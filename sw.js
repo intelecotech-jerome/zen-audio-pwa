@@ -1,7 +1,7 @@
 /**
- * Service Worker (sw.js) — Cache v10 (Mise à jour immédiate)
+ * Service Worker (sw.js) — Cache v12 (Mise à jour réseau prioritaire sans cache HTTP obsolète)
  */
-const CACHE_NAME = 'aether-zen-pwa-v10';
+const CACHE_NAME = 'aether-zen-pwa-v12';
 
 const CORE_ASSETS = [
   './',
@@ -46,8 +46,23 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
+  const url = new URL(event.request.url);
+  const isCodeOrHtml =
+    event.request.mode === 'navigate' ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.js') ||
+    url.pathname.endsWith('.css') ||
+    url.pathname.endsWith('.json');
+
+  // Pour le code (HTML/JS/CSS), on force cache: 'no-cache' afin que le téléphone
+  // télécharge toujours immédiatement la dernière version publiée sur GitHub Pages
+  const fetchPromise = isCodeOrHtml
+    ? fetch(event.request, { cache: 'no-cache' })
+    : fetch(event.request);
+
   event.respondWith(
-    fetch(event.request)
+    fetchPromise
       .then((networkResponse) => {
         if (networkResponse && networkResponse.status === 200) {
           const clone = networkResponse.clone();

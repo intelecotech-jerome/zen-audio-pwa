@@ -51,12 +51,42 @@
             </div>
           </div>
 
-          <button id="save-favorite-btn" class="save-mix-chip" type="button">
-            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none">
-              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
-            </svg>
-            <span>Sauver ce mix</span>
-          </button>
+          <div class="header-actions">
+            <button
+              id="force-update-btn"
+              class="header-util-chip update-chip"
+              type="button"
+              title="Vider le cache et charger la dernière version"
+            >
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none">
+                <polyline points="23 4 23 10 17 10" />
+                <polyline points="1 20 1 14 7 14" />
+                <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+              </svg>
+              <span id="update-btn-label">Mise à jour</span>
+            </button>
+
+            <button
+              id="open-browser-btn"
+              class="header-util-chip browser-chip"
+              type="button"
+              title="Copier ou ouvrir le lien direct dans le navigateur"
+            >
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span>Navigateur</span>
+            </button>
+
+            <button id="save-favorite-btn" class="save-mix-chip" type="button">
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.2" fill="none">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+              </svg>
+              <span>Sauver</span>
+            </button>
+          </div>
         </div>
 
         <!-- Carrousel horizontal tactile de combinaisons (noms courts sans Hz) -->
@@ -282,6 +312,41 @@
             </div>
           </div>
           <div id="saved-mixes-list" class="presets-list"></div>
+        </div>
+
+        <div class="glass-card pwa-tools-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Application, Mise à Jour &amp; Lien Navigateur</h2>
+              <p class="card-subtitle">
+                Version v12 (Optimisée Voiture &amp; Bluetooth A2DP) • Rafraîchissement instantané
+              </p>
+            </div>
+          </div>
+          <div class="pwa-tools-body">
+            <p class="pwa-tools-desc">
+              Lorsque l’application est installée sur l’écran d’accueil du téléphone, utilisez les boutons ci-dessous pour forcer le téléchargement de la dernière mise à jour ou récupérer le lien direct du navigateur :
+            </p>
+            <div class="pwa-url-box">
+              <a
+                id="direct-browser-link"
+                href="https://intelecotech-jerome.github.io/zen-audio-pwa/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="pwa-url-link"
+              >
+                https://intelecotech-jerome.github.io/zen-audio-pwa/
+              </a>
+            </div>
+            <div class="pwa-tools-actions">
+              <button id="card-force-update-btn" class="pwa-action-btn is-primary" type="button">
+                <span>🔄 Forcer la mise à jour maintenant</span>
+              </button>
+              <button id="card-copy-link-btn" class="pwa-action-btn" type="button">
+                <span>📋 Copier / Partager le lien navigateur</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         <div class="glass-card">
