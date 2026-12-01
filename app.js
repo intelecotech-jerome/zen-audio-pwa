@@ -4,16 +4,79 @@
  * Méthode Silva (10 Hz & 7.5 Hz), Fonds Musicaux Auto-Accordés & Maintien en veille
  */
 
-import { SoundEngine } from './audio-engine.js';
+import { SoundEngine, ZEN_WAVE_MODES } from './audio-engine.js';
 
 const STORAGE_KEYS = {
   USER_NAME: 'aether_user_name_v1',
   FAVORITE_MIXES: 'aether_favorite_mixes_v4',
-  MASTER_VOLUME: 'aether_master_volume_v1'
+  MASTER_VOLUME: 'aether_master_volume_v1',
+  ZEN_WAVE_CONFIG: 'aether_zen_wave_config_v1'
 };
 
 // Ambiances combinées avec noms épurés (sans Hz dans le bouton) + explication claire de leurs bienfaits
 const DEFAULT_PRESET_MIXES = [
+  {
+    id: 'preset-jungle-zen-wave',
+    emoji: '🌿',
+    shortName: 'Jungle & Instant Zen',
+    tag: 'Onde Silva 7,5 Hz',
+    benefit: 'Idéal pour : Évasion profonde, vraie jungle & handpan modulé',
+    description:
+      'Combine la vraie musique « Instant Zen » (Tongue Drum & Cordes en 432 Hz traversée par l’onde Silva 7,5 Hz) avec un véritable enregistrement de Jungle Tropicale humide.',
+    isBuiltin: true,
+    waveMode: 'silva-75',
+    mix: {
+      'zen-that-zen-moment': 0.58,
+      'real-jungle-rainforest': 0.46
+    }
+  },
+  {
+    id: 'preset-wild-dawn-harp',
+    emoji: '🌅',
+    shortName: 'Aube Sauvage & Harpe',
+    tag: 'Onde Alpha 10 Hz',
+    benefit: 'Idéal pour : Réveil doux, route sereine & clarté mentale',
+    description:
+      'Associe « Aurore à la Harpe & Flûte » (modulée en Onde Alpha 10 Hz • 432 Hz) à de vrais chants d’oiseaux enregistrés à l’aube en réserve naturelle et au vent réel dans les arbres.',
+    isBuiltin: true,
+    waveMode: 'alpha-10',
+    mix: {
+      'zen-morning-harp': 0.56,
+      'real-birds-dawn': 0.46,
+      'real-trees-wind': 0.3
+    }
+  },
+  {
+    id: 'preset-delta-deep-sleep',
+    emoji: '🌌',
+    shortName: 'Sommeil Delta Spatial',
+    tag: 'Onde Delta 2,5 Hz',
+    benefit: 'Idéal pour : Endormissement rapide & nuit réparatrice',
+    description:
+      'Plonge le grand drone « Base Tranquillité » sous une vague neuronale Delta (2,5 Hz) accompagnée d’un véritable étang nocturne de Dordogne.',
+    isBuiltin: true,
+    waveMode: 'delta-25',
+    mix: {
+      'zen-tranquility-base': 0.58,
+      'real-night-pond-frogs': 0.38
+    }
+  },
+  {
+    id: 'preset-lake-loon-schumann',
+    emoji: '🦌',
+    shortName: 'Grand Lac & Orage',
+    tag: 'Schumann 7,83 Hz',
+    benefit: 'Idéal pour : Ancrage terrestre & grands espaces sauvages',
+    description:
+      'Mariez « Paysage Fluide » (traversé par la Résonance de Schumann 7,83 Hz) au chant réel du Huard sur le lac de Yellowstone et à la pluie d’orage sauvage.',
+    isBuiltin: true,
+    waveMode: 'schumann-783',
+    mix: {
+      'zen-fluidscape': 0.54,
+      'real-lake-loon': 0.4,
+      'real-wild-thunder': 0.44
+    }
+  },
   {
     id: 'preset-tent-storm',
     emoji: '⛺',
@@ -314,7 +377,22 @@ const TILE_ICONS = {
   'asmr-plastic': `<svg viewBox="0 0 24 24"><polygon points="4 4 10 6 16 4 20 10 18 18 12 20 6 18 4 11"/><polyline points="4 11 12 12 18 18"/><polyline points="10 6 12 12 16 4"/></svg>`,
   'asmr-bubbles': `<svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="4"/><circle cx="16" cy="15" r="5"/><circle cx="17" cy="6" r="2.5"/><circle cx="7" cy="17" r="2"/></svg>`,
   'snow': `<svg viewBox="0 0 24 24"><path d="M12 2v20m-7-7 7-3 7 3m-14-6 7 3 7-3"/></svg>`,
-  'ice': `<svg viewBox="0 0 24 24"><polygon points="12 2 19 9 12 22 5 9 12 2"/><line x1="5" y1="9" x2="19" y2="9"/></svg>`
+  'ice': `<svg viewBox="0 0 24 24"><polygon points="12 2 19 9 12 22 5 9 12 2"/><line x1="5" y1="9" x2="19" y2="9"/></svg>`,
+  'zen-that-zen-moment': `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="9" ry="5"/><circle cx="12" cy="11" r="2"/><path d="M4 7c4-3 12-3 16 0"/></svg>`,
+  'zen-ethereal-relaxation': `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12c3-4 6 4 9 0s6 4 9 0"/></svg>`,
+  'zen-kalimba-dream': `<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="4"/><line x1="8" y1="3" x2="8" y2="12"/><line x1="11" y1="3" x2="11" y2="15"/><line x1="14" y1="3" x2="14" y2="14"/><line x1="17" y1="3" x2="17" y2="11"/><circle cx="12" cy="17" r="2"/></svg>`,
+  'zen-meditation-impromptu': `<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/><path d="M7 3c3-1.5 7 1.5 10 0"/></svg>`,
+  'zen-morning-harp': `<svg viewBox="0 0 24 24"><path d="M6 3v18c6 0 12-4 12-12 0-3-2-6-6-6H6z"/><line x1="10" y1="4" x2="10" y2="19"/><line x1="14" y1="5" x2="14" y2="16"/></svg>`,
+  'zen-fluidscape': `<svg viewBox="0 0 24 24"><path d="M2 9c4-4 8 4 12 0s6-4 8 0"/><path d="M2 15c4-4 8 4 12 0s6-4 8 0"/><circle cx="12" cy="5" r="1.5"/></svg>`,
+  'zen-tranquility-base': `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><circle cx="18" cy="5" r="1.5"/></svg>`,
+  'zen-cylinder-five': `<svg viewBox="0 0 24 24"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><circle cx="12" cy="12" r="3"/></svg>`,
+  'real-birds-dawn': `<svg viewBox="0 0 24 24"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><circle cx="6" cy="6" r="2.5"/></svg>`,
+  'real-jungle-rainforest': `<svg viewBox="0 0 24 24"><path d="M17 3c-6 0-11 5-11 11 0 3 2 5 5 5 6 0 11-5 11-11 0-3-2-5-5-5z"/><path d="M6 19L19 6"/></svg>`,
+  'real-night-crickets': `<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/><path d="M15 6l2 2m0-2-2 2"/></svg>`,
+  'real-wild-thunder': `<svg viewBox="0 0 24 24"><path d="M19 16.9A5 5 0 0 0 18 7h-1.26a8 8 0 1 0-11.62 9"/><polyline points="13 11 9 17 15 17 11 23"/></svg>`,
+  'real-trees-wind': `<svg viewBox="0 0 24 24"><path d="M12 3 5 14h14L12 3z"/><path d="M12 9 6 19h12L12 9z"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`,
+  'real-night-pond-frogs': `<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="9" ry="4"/><circle cx="9" cy="10" r="2"/><circle cx="15" cy="10" r="2"/></svg>`,
+  'real-lake-loon': `<svg viewBox="0 0 24 24"><path d="M2 18c3-2 6 2 9 0s6-2 11 0"/><path d="M7 14c0-3 2-5 5-5l3-3c1 0 2 1 1 2l-2 2c2 1 3 2 3 4H7z"/></svg>`
 };
 
 // Les 8 Programmes de Cohérence Cardiaque & Respiration
@@ -428,8 +506,10 @@ class ZenApp {
 
   async init() {
     this.loadSavedMasterVolume();
+    this.loadSavedZenWaveConfig();
     this.renderGreeting();
     this.renderCategorizedGrids();
+    this.renderZenWaveStudio();
     this.renderProfilesAndMixes();
     this.renderBreathingPrograms();
     this.enableCarouselDragScroll();
@@ -438,6 +518,78 @@ class ZenApp {
 
     await this.engine.probeNatureFiles();
     this.syncUI();
+  }
+
+  loadSavedZenWaveConfig() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEYS.ZEN_WAVE_CONFIG);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed.mode && ZEN_WAVE_MODES[parsed.mode]) {
+        this.engine.zenWaveConfig.mode = parsed.mode;
+      }
+      if (typeof parsed.intensity === 'number') {
+        this.engine.zenWaveConfig.intensity = Math.max(0, Math.min(1, parsed.intensity));
+      }
+      if (typeof parsed.tune432 === 'boolean') {
+        this.engine.zenWaveConfig.tune432 = parsed.tune432;
+      }
+    } catch (_) {}
+  }
+
+  saveZenWaveConfig() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEYS.ZEN_WAVE_CONFIG,
+        JSON.stringify(this.engine.zenWaveConfig)
+      );
+    } catch (_) {}
+  }
+
+  renderZenWaveStudio() {
+    const grid = document.getElementById('zen-wave-modes-grid');
+    const titleEl = document.getElementById('zen-wave-active-title');
+    const descEl = document.getElementById('zen-wave-active-desc');
+    const slider = document.getElementById('zen-wave-intensity');
+    const pct = document.getElementById('zen-wave-intensity-pct');
+    const tuneToggle = document.getElementById('zen-tune-432-toggle');
+
+    const cfg = this.engine.zenWaveConfig;
+    const activeMode = ZEN_WAVE_MODES[cfg.mode] || ZEN_WAVE_MODES['alpha-10'];
+
+    if (grid) {
+      grid.innerHTML = '';
+      Object.values(ZEN_WAVE_MODES).forEach((m) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `zen-wave-mode-btn ${m.id === cfg.mode ? 'is-active' : ''}`;
+        btn.textContent = m.shortLabel;
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', String(m.id === cfg.mode));
+        btn.addEventListener('click', () => {
+          this.engine.setZenWaveMode(m.id);
+          this.saveZenWaveConfig();
+          this.renderZenWaveStudio();
+          this.showToast(`${m.shortLabel} appliqué aux musiques Zen`);
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    if (titleEl) titleEl.textContent = activeMode.title;
+    if (descEl) descEl.textContent = activeMode.desc;
+
+    const intensityPct = Math.round(cfg.intensity * 100);
+    if (slider && document.activeElement !== slider) {
+      slider.value = String(intensityPct);
+      slider.disabled = cfg.mode === 'pure';
+    }
+    if (pct) {
+      pct.textContent = cfg.mode === 'pure' ? 'Off' : `${intensityPct}%`;
+    }
+    if (tuneToggle) {
+      tuneToggle.checked = Boolean(cfg.tune432);
+    }
   }
 
   loadSavedMasterVolume() {
@@ -482,6 +634,7 @@ class ZenApp {
 
   renderCategorizedGrids() {
     const containers = {
+      'zen-music': document.getElementById('zen-music-container'),
       frequencies: document.getElementById('frequencies-container'),
       instruments: document.getElementById('instruments-container'),
       synthesis: document.getElementById('synthesis-container'),
@@ -721,6 +874,11 @@ class ZenApp {
           return;
         }
         this.activePresetId = preset.id;
+        if (preset.waveMode && ZEN_WAVE_MODES[preset.waveMode]) {
+          this.engine.setZenWaveMode(preset.waveMode);
+          this.saveZenWaveConfig();
+          this.renderZenWaveStudio();
+        }
         await this.engine.applyMix(preset.mix);
         this.renderProfilesAndMixes();
         this.updateMixInsightCard();
@@ -744,6 +902,11 @@ class ZenApp {
       `;
       row.addEventListener('click', async () => {
         this.activePresetId = preset.id;
+        if (preset.waveMode && ZEN_WAVE_MODES[preset.waveMode]) {
+          this.engine.setZenWaveMode(preset.waveMode);
+          this.saveZenWaveConfig();
+          this.renderZenWaveStudio();
+        }
         await this.engine.applyMix(preset.mix);
         this.renderProfilesAndMixes();
         this.updateMixInsightCard();
@@ -940,9 +1103,11 @@ class ZenApp {
       const id = tile.dataset.soundId;
       const def = this.engine.catalog[id];
       const activeEntry = activeNodes.get(id);
+      const isLoading = this.engine.loadingSounds.has(id);
       const isTileActive = Boolean(activeEntry);
 
       tile.classList.toggle('is-active', isTileActive);
+      tile.classList.toggle('is-loading', isLoading);
       tile.setAttribute('aria-pressed', String(isTileActive));
 
       if (activeEntry) {
@@ -969,16 +1134,29 @@ class ZenApp {
     const dockSubtitle = document.getElementById('dock-subtitle');
     const playIcon = document.getElementById('dock-play-icon');
 
-    if (activeNodes.size === 0) {
+    const hasZenMusicActive = Array.from(activeNodes.keys()).some(
+      (id) => this.engine.catalog[id]?.kind === 'zen-music'
+    );
+
+    if (this.engine.loadingSounds.size > 0 && activeNodes.size === 0) {
+      dockTitle.textContent = 'Chargement haute définition...';
+      dockSubtitle.textContent = 'Préparation de la boucle audio sans couture';
+    } else if (activeNodes.size === 0) {
       dockTitle.textContent = 'Aucune piste active';
       dockSubtitle.textContent = 'Choisissez une ambiance en haut ou touchez plusieurs tuiles';
     } else {
       const names = Array.from(activeNodes.keys()).map(
         (id) => this.engine.catalog[id]?.name || id
       );
+      const waveCfg = this.engine.zenWaveConfig;
+      const waveLabel = ZEN_WAVE_MODES[waveCfg.mode]?.shortLabel || '';
+      const zenSuffix = hasZenMusicActive
+        ? ` • ${waveLabel}${waveCfg.tune432 ? ' (432 Hz)' : ''}`
+        : '';
+
       dockTitle.textContent = names.join(' + ');
       dockSubtitle.textContent = isPlaying
-        ? `${activeNodes.size} piste${activeNodes.size > 1 ? 's' : ''} • Maintien en veille actif • Vol. ${Math.round(
+        ? `${activeNodes.size} piste${activeNodes.size > 1 ? 's' : ''}${zenSuffix} • Vol. ${Math.round(
             this.engine.userMasterVolume * 100
           )}%`
         : 'En pause — Touchez Play pour reprendre';
@@ -1041,6 +1219,30 @@ class ZenApp {
         if (masterPct) masterPct.textContent = `${Math.round(val * 100)}%`;
         this.engine.setMasterVolume(val);
         localStorage.setItem(STORAGE_KEYS.MASTER_VOLUME, String(val));
+      });
+    }
+
+    const zenIntensitySlider = document.getElementById('zen-wave-intensity');
+    const zenIntensityPct = document.getElementById('zen-wave-intensity-pct');
+    if (zenIntensitySlider) {
+      zenIntensitySlider.addEventListener('input', (e) => {
+        const val = Number(e.target.value) / 100;
+        if (zenIntensityPct) zenIntensityPct.textContent = `${Math.round(val * 100)}%`;
+        this.engine.setZenWaveIntensity(val);
+        this.saveZenWaveConfig();
+      });
+    }
+
+    const zenTune432Toggle = document.getElementById('zen-tune-432-toggle');
+    if (zenTune432Toggle) {
+      zenTune432Toggle.addEventListener('change', (e) => {
+        this.engine.setZenTune432(e.target.checked);
+        this.saveZenWaveConfig();
+        this.showToast(
+          e.target.checked
+            ? '✨ Diapason naturel 432 Hz activé sur les musiques Zen'
+            : '🎵 Diapason standard 440 Hz activé'
+        );
       });
     }
 

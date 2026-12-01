@@ -12,6 +12,93 @@
  *    - Niveau Thêta Silva (7.5 Hz : Frontière Alpha-Thêta pour la visualisation créatrice et le subconscient).
  */
 
+export const ZEN_WAVE_MODES = {
+  'alpha-10': {
+    id: 'alpha-10',
+    shortLabel: '🌊 Alpha • 10 Hz',
+    title: 'Onde Alpha (10 Hz) • Calme, Clarté & Route Sereine',
+    desc: 'Fait respirer la musique à 10 Hz pour apaiser le mental tout en gardant l’esprit clair et détendu.',
+    beatFreq: 10.0,
+    carrierFreq: 108.0,
+    baseCutoff: 3600,
+    filterSweep: 720,
+    ampDepth: 0.22,
+    panRate: 0.09,
+    panWidth: 0.36,
+    subAmp: 0.075
+  },
+  'silva-75': {
+    id: 'silva-75',
+    shortLabel: '🧠 Silva • 7,5 Hz',
+    title: 'Onde Silva Alpha-Thêta (7,5 Hz) • Moi Intérieur & Intuition',
+    desc: 'Sculpte une pulsation douce à 7,5 Hz (protocole José Silva) dans la musique pour la visualisation et l’introspection.',
+    beatFreq: 7.5,
+    carrierFreq: 108.0,
+    baseCutoff: 3200,
+    filterSweep: 680,
+    ampDepth: 0.25,
+    panRate: 0.08,
+    panWidth: 0.35,
+    subAmp: 0.085
+  },
+  'schumann-783': {
+    id: 'schumann-783',
+    shortLabel: '🌍 Schumann • 7,83 Hz',
+    title: 'Résonance de Schumann (7,83 Hz) • Ancrage & Bercement Stéréo',
+    desc: 'Associe la fréquence terrestre 7,83 Hz (porteuse OM 136,1 Hz) à un bercement bilatéral gauche-droite apaisant.',
+    beatFreq: 7.83,
+    carrierFreq: 136.1,
+    baseCutoff: 3400,
+    filterSweep: 640,
+    ampDepth: 0.2,
+    panRate: 0.11,
+    panWidth: 0.46,
+    subAmp: 0.085
+  },
+  'theta-6': {
+    id: 'theta-6',
+    shortLabel: '🕉️ Thêta • 6 Hz',
+    title: 'Onde Thêta (6 Hz) • Méditation Profonde & Lâcher-Prise',
+    desc: 'Enveloppe la musique d’une ondulation chaude à 6 Hz idéale pour méditer profondément et relâcher les tensions.',
+    beatFreq: 6.0,
+    carrierFreq: 108.0,
+    baseCutoff: 2800,
+    filterSweep: 600,
+    ampDepth: 0.24,
+    panRate: 0.07,
+    panWidth: 0.4,
+    subAmp: 0.085
+  },
+  'delta-25': {
+    id: 'delta-25',
+    shortLabel: '🌙 Delta • 2,5 Hz',
+    title: 'Onde Delta (2,5 Hz) • Sommeil Profond Réparateur',
+    desc: 'Adoucit les aigus en velours nocturne et berce lentement le volume à 2,5 Hz pour accompagner l’endormissement.',
+    beatFreq: 2.5,
+    carrierFreq: 96.0,
+    baseCutoff: 2100,
+    filterSweep: 480,
+    ampDepth: 0.26,
+    panRate: 0.05,
+    panWidth: 0.32,
+    subAmp: 0.08
+  },
+  'pure': {
+    id: 'pure',
+    shortLabel: '🎵 Musique Pure',
+    title: 'Écoute Naturelle Pure (Sans modulation d’onde)',
+    desc: 'Lecture audiophile transparente de la musique originale (avec accordage 432 Hz activable ci-dessous).',
+    beatFreq: 0,
+    carrierFreq: 108.0,
+    baseCutoff: 14000,
+    filterSweep: 0,
+    ampDepth: 0,
+    panRate: 0.05,
+    panWidth: 0,
+    subAmp: 0
+  }
+};
+
 export class SoundEngine {
   constructor(onStateChange = () => {}) {
     this.ctx = null;
@@ -21,12 +108,19 @@ export class SoundEngine {
     this.streamDest = null;
     this.activeNodes = new Map();
     this.decodedBuffers = new Map();
+    this.zenMusicBuffers = new Map();
+    this.loadingSounds = new Set();
     this.noiseBuffers = new Map();
     this.synthLoopBuffers = new Map();
     this.missingFiles = new Set();
     this.isGlobalPlaying = false;
     this.isFadingOut = false;
     this.userMasterVolume = 0.85;
+    this.zenWaveConfig = {
+      mode: 'alpha-10',
+      intensity: 0.55,
+      tune432: true
+    };
     this.keepAliveAudio = null;
     this.wakeLock = null;
     this.onStateChange = onStateChange;
@@ -581,8 +675,208 @@ export class SoundEngine {
       },
 
       // =====================================================================
-      // ONGLET 4 : NATURE, MÉTÉO, FAUNE & COCON (FONDS CONTINUS & TEXTURES)
+      // NOUVEAU : VRAIES MUSIQUES ZEN LIBRES DE DROITS + PASSAGE D'ONDE DYNAMIQUE
       // =====================================================================
+      'zen-that-zen-moment': {
+        id: 'zen-that-zen-moment',
+        name: 'Instant Zen (Tongue Drum)',
+        subtitle: 'Kevin MacLeod • Handpan doux & nappes de cordes',
+        roleBadge: 'Idéal Silva 7,5 Hz',
+        recommendedWave: 'silva-75',
+        group: '1. Méditation, Bols & Handpan Acoustique (Vraies Musiques)',
+        category: 'zen-music',
+        kind: 'zen-music',
+        src: './assets/music/zen-that-zen-moment.mp3',
+        composer: 'Kevin MacLeod (CC BY 4.0)',
+        defaultVolume: 0.55,
+        accent: '#34d399'
+      },
+      'zen-ethereal-relaxation': {
+        id: 'zen-ethereal-relaxation',
+        name: 'Relaxation Éthérée',
+        subtitle: 'Kevin MacLeod • Percussions rondes & voiles célestes',
+        roleBadge: 'Idéal Alpha 10 Hz',
+        recommendedWave: 'alpha-10',
+        group: '1. Méditation, Bols & Handpan Acoustique (Vraies Musiques)',
+        category: 'zen-music',
+        kind: 'zen-music',
+        src: './assets/music/zen-ethereal-relaxation.mp3',
+        composer: 'Kevin MacLeod (CC BY 4.0)',
+        defaultVolume: 0.55,
+        accent: '#38bdf8'
+      },
+      'zen-kalimba-dream': {
+        id: 'zen-kalimba-dream',
+        name: 'Rêverie Kalimba & Velours',
+        subtitle: 'Kevin MacLeod • Kalimba africain & synthé chaud',
+        roleBadge: 'Idéal Thêta 6 Hz',
+        recommendedWave: 'theta-6',
+        group: '1. Méditation, Bols & Handpan Acoustique (Vraies Musiques)',
+        category: 'zen-music',
+        kind: 'zen-music',
+        src: './assets/music/zen-kalimba-dream.mp3',
+        composer: 'Kevin MacLeod (CC BY 4.0)',
+        defaultVolume: 0.52,
+        accent: '#fbbf24'
+      },
+      'zen-meditation-impromptu': {
+        id: 'zen-meditation-impromptu',
+        name: 'Impromptu Méditatif (Piano)',
+        subtitle: 'Kevin MacLeod • Piano solo apaisant pour hypnose',
+        roleBadge: 'Idéal Alpha 10 Hz',
+        recommendedWave: 'alpha-10',
+        group: '2. Piano, Harpe & Flûte Zen (Harmonie & Cœur)',
+        category: 'zen-music',
+        kind: 'zen-music',
+        src: './assets/music/zen-meditation-impromptu.mp3',
+        composer: 'Kevin MacLeod (CC BY 4.0)',
+        defaultVolume: 0.54,
+        accent: '#93c5fd'
+      },
+      'zen-morning-harp': {
+        id: 'zen-morning-harp',
+        name: 'Aurore à la Harpe & Flûte',
+        subtitle: 'Kevin MacLeod • Guitare classique, harpe & flûte',
+        roleBadge: 'Idéal Alpha 10 Hz',
+        recommendedWave: 'alpha-10',
+        group: '2. Piano, Harpe & Flûte Zen (Harmonie & Cœur)',
+        category: 'zen-music',
+        kind: 'zen-music',
+        src: './assets/music/zen-morning-harp.mp3',
+        composer: 'Kevin MacLeod (CC BY 4.0)',
+        defaultVolume: 0.52,
+        accent: '#f472b6'
+      },
+      'zen-fluidscape': {
+        id: 'zen-fluidscape',
+        name: 'Paysage Fluide (Flûte & Harpe)',
+        subtitle: 'Kevin MacLeod • Nappes mystiques, flûte & harpe',
+        roleBadge: 'Idéal Schumann 7,83 Hz',
+        recommendedWave: 'schumann-783',
+        group: '2. Piano, Harpe & Flûte Zen (Harmonie & Cœur)',
+        category: 'zen-music',
+        kind: 'zen-music',
+        src: './assets/music/zen-fluidscape.mp3',
+        composer: 'Kevin MacLeod (CC BY 4.0)',
+        defaultVolume: 0.55,
+        accent: '#2dd4bf'
+      },
+      'zen-tranquility-base': {
+        id: 'zen-tranquility-base',
+        name: 'Base Tranquillité (Sommeil)',
+        subtitle: 'Kevin MacLeod • Grand drone spatial & clochettes',
+        roleBadge: 'Idéal Delta 2,5 Hz',
+        recommendedWave: 'delta-25',
+        group: '3. Grands Drones Ambient & Focus Route (Style Endel / Eno)',
+        category: 'zen-music',
+        kind: 'zen-music',
+        src: './assets/music/zen-tranquility-base.mp3',
+        composer: 'Kevin MacLeod (CC BY 4.0)',
+        defaultVolume: 0.56,
+        accent: '#818cf8'
+      },
+      'zen-cylinder-five': {
+        id: 'zen-cylinder-five',
+        name: 'Onde Cristalline (Cylinder V)',
+        subtitle: 'Chris Zabriskie • Ambient minimaliste moderne',
+        roleBadge: 'Idéal Route & Focus',
+        recommendedWave: 'alpha-10',
+        group: '3. Grands Drones Ambient & Focus Route (Style Endel / Eno)',
+        category: 'zen-music',
+        kind: 'zen-music',
+        src: './assets/music/zen-cylinder-five.mp3',
+        composer: 'Chris Zabriskie (CC BY 4.0)',
+        defaultVolume: 0.54,
+        accent: '#c084fc'
+      },
+
+      // =====================================================================
+      // ONGLET 4 : NATURE, MÉTÉO, FAUNE & COCON (VRAIE NATURE STUDIO + COCON)
+      // =====================================================================
+      'real-birds-dawn': {
+        id: 'real-birds-dawn',
+        name: 'Aube Sauvage (Vrais Oiseaux)',
+        subtitle: 'Prise de son réserve naturelle • Chœur du matin',
+        roleBadge: 'Vrai Son Studio',
+        group: '0. Vraie Nature • Enregistrements Terrain Studio HQ (Nouveau)',
+        category: 'nature',
+        kind: 'loop',
+        src: './assets/sounds/real-birds-dawn.mp3',
+        defaultVolume: 0.48,
+        accent: '#4ade80'
+      },
+      'real-jungle-rainforest': {
+        id: 'real-jungle-rainforest',
+        name: 'Jungle & Forêt Tropicale',
+        subtitle: 'Vraie canopée humide, oiseaux exotiques & gouttes',
+        roleBadge: 'Vrai Son Studio',
+        group: '0. Vraie Nature • Enregistrements Terrain Studio HQ (Nouveau)',
+        category: 'nature',
+        kind: 'loop',
+        src: './assets/sounds/real-jungle-rainforest.mp3',
+        defaultVolume: 0.5,
+        accent: '#10b981'
+      },
+      'real-night-crickets': {
+        id: 'real-night-crickets',
+        name: 'Grillons Nocturnes Réels',
+        subtitle: 'National Park Service • Vrai chœur d’été naturel',
+        roleBadge: 'Vrai Son Studio',
+        group: '0. Vraie Nature • Enregistrements Terrain Studio HQ (Nouveau)',
+        category: 'nature',
+        kind: 'loop',
+        src: './assets/sounds/real-night-crickets.mp3',
+        defaultVolume: 0.42,
+        accent: '#facc15'
+      },
+      'real-wild-thunder': {
+        id: 'real-wild-thunder',
+        name: 'Orage & Pluie Sauvage',
+        subtitle: 'Enregistrement CC0 • Vraie averse & tonnerre lointain',
+        roleBadge: 'Vrai Son Studio',
+        group: '0. Vraie Nature • Enregistrements Terrain Studio HQ (Nouveau)',
+        category: 'nature',
+        kind: 'loop',
+        src: './assets/sounds/real-wild-thunder.mp3',
+        defaultVolume: 0.52,
+        accent: '#818cf8'
+      },
+      'real-trees-wind': {
+        id: 'real-trees-wind',
+        name: 'Vent Réel dans les Arbres',
+        subtitle: 'Daniel Birch • Feuillages naturels dans la brise',
+        roleBadge: 'Vrai Son Studio',
+        group: '0. Vraie Nature • Enregistrements Terrain Studio HQ (Nouveau)',
+        category: 'nature',
+        kind: 'loop',
+        src: './assets/sounds/real-trees-wind.mp3',
+        defaultVolume: 0.48,
+        accent: '#34d399'
+      },
+      'real-night-pond-frogs': {
+        id: 'real-night-pond-frogs',
+        name: 'Étang de Dordogne la Nuit',
+        subtitle: 'Prise de son France • Grenouilles douces & eau calme',
+        roleBadge: 'Vrai Son Studio',
+        group: '0. Vraie Nature • Enregistrements Terrain Studio HQ (Nouveau)',
+        category: 'nature',
+        kind: 'loop',
+        src: './assets/sounds/real-night-pond-frogs.mp3',
+        defaultVolume: 0.45,
+        accent: '#2dd4bf'
+      },
+      'real-lake-loon': {
+        id: 'real-lake-loon',
+        name: 'Grand Lac & Chant du Huard',
+        subtitle: 'Yellowstone Public Domain • Appel flûté sur le lac',
+        roleBadge: 'Vrai Son Studio',
+        group: '0. Vraie Nature • Enregistrements Terrain Studio HQ (Nouveau)',
+        category: 'nature',
+        kind: 'loop',
+        src: './assets/sounds/real-lake-loon.mp3',
+        defaultVolume: 0.44,
+        accent: '#38bdf8'
+      },
       'rain-tent': {
         id: 'rain-tent',
         name: 'Pluie sur une Tente',
@@ -1048,9 +1342,36 @@ export class SoundEngine {
     return null;
   }
 
+  setZenWaveMode(modeId) {
+    if (!ZEN_WAVE_MODES[modeId]) return;
+    this.zenWaveConfig.mode = modeId;
+    this._applyZenWaveConfigToActiveTracks();
+    this.onStateChange();
+  }
+
+  setZenWaveIntensity(intensity) {
+    this.zenWaveConfig.intensity = Math.max(0, Math.min(1, Number(intensity)));
+    this._applyZenWaveConfigToActiveTracks();
+    this.onStateChange();
+  }
+
+  setZenTune432(enabled) {
+    this.zenWaveConfig.tune432 = Boolean(enabled);
+    this._applyZenWaveConfigToActiveTracks();
+    this.onStateChange();
+  }
+
+  _applyZenWaveConfigToActiveTracks() {
+    for (const entry of this.activeNodes.values()) {
+      if (typeof entry.updateWaveFn === 'function') {
+        entry.updateWaveFn(this.zenWaveConfig);
+      }
+    }
+  }
+
   async toggleSound(id, customVolume = null) {
     await this.initContext();
-    if (this.activeNodes.has(id)) {
+    if (this.activeNodes.has(id) || this.loadingSounds.has(id)) {
       this.stopSound(id);
       return false;
     } else {
@@ -1071,6 +1392,9 @@ export class SoundEngine {
       this.setSoundVolume(id, volume);
       return;
     }
+    if (this.loadingSounds.has(id)) {
+      return;
+    }
 
     if (!this.isGlobalPlaying) {
       this.isGlobalPlaying = true;
@@ -1080,33 +1404,50 @@ export class SoundEngine {
     // Démarre immédiatement la session audio d'arrière-plan pendant l'interaction utilisateur
     this._startBackgroundKeepAlive();
 
+    this.loadingSounds.add(id);
+    this.onStateChange();
+
     const trackGain = this.ctx.createGain();
     const now = this.ctx.currentTime;
     trackGain.gain.cancelScheduledValues(now);
     trackGain.gain.setValueAtTime(0.0001, now);
-    trackGain.gain.linearRampToValueAtTime(Math.max(0.0001, volume), now + 0.4);
+    trackGain.gain.linearRampToValueAtTime(Math.max(0.0001, volume), now + 0.45);
     trackGain.connect(this.compressor);
 
     let instance = null;
-
-    if (def.kind === 'noise') {
-      instance = this._createColoredNoise(def.noiseColor, trackGain);
-    } else if (def.kind === 'binaural') {
-      instance = this._createBinauralBeat(def.baseFreq, def.beatFreq, trackGain);
-    } else if (def.kind === 'silva') {
-      instance = this._createSilvaMethodSound(def.baseFreq, def.beatFreq, trackGain);
-    } else if (def.kind === 'schumann') {
-      instance = this._createSchumannResonance(def.carrierFreq, def.beatFreq, trackGain);
-    } else if (def.kind === 'sacred-freq') {
-      instance = this._createSacredFrequency(def.freq, trackGain);
-    } else if (def.kind === 'ambient') {
-      instance = this._createAmbientPad(trackGain);
-    } else if (def.kind === 'instrument') {
-      instance = this._createInstrumentGenerator(def.instrumentType, trackGain);
-    } else if (def.kind === 'nature-synth') {
-      instance = await this._createNatureSynthGenerator(def.synthType, trackGain);
-    } else if (def.kind === 'loop') {
-      instance = await this._createNatureLoopOrFallback(def, trackGain);
+    try {
+      if (def.kind === 'noise') {
+        instance = this._createColoredNoise(def.noiseColor, trackGain);
+      } else if (def.kind === 'binaural') {
+        instance = this._createBinauralBeat(def.baseFreq, def.beatFreq, trackGain);
+      } else if (def.kind === 'silva') {
+        instance = this._createSilvaMethodSound(def.baseFreq, def.beatFreq, trackGain);
+      } else if (def.kind === 'schumann') {
+        instance = this._createSchumannResonance(def.carrierFreq, def.beatFreq, trackGain);
+      } else if (def.kind === 'sacred-freq') {
+        instance = this._createSacredFrequency(def.freq, trackGain);
+      } else if (def.kind === 'ambient') {
+        instance = this._createAmbientPad(trackGain);
+      } else if (def.kind === 'instrument') {
+        instance = this._createInstrumentGenerator(def.instrumentType, trackGain);
+      } else if (def.kind === 'nature-synth') {
+        instance = await this._createNatureSynthGenerator(def.synthType, trackGain);
+      } else if (def.kind === 'loop') {
+        instance = await this._createNatureLoopOrFallback(def, trackGain);
+      } else if (def.kind === 'zen-music') {
+        instance = await this._createZenMusicWithWave(def, trackGain);
+      }
+    } finally {
+      const wasStillLoading = this.loadingSounds.has(id);
+      this.loadingSounds.delete(id);
+      if (!wasStillLoading && instance) {
+        // L'utilisateur a annulé le son pendant le téléchargement
+        try {
+          instance.stop();
+          trackGain.disconnect();
+        } catch (_) {}
+        instance = null;
+      }
     }
 
     if (instance) {
@@ -1115,14 +1456,21 @@ export class SoundEngine {
         gainNode: trackGain,
         targetVolume: volume,
         stopFn: instance.stop,
+        updateWaveFn: instance.updateWave || null,
         isFallback: Boolean(instance.isFallback)
       });
       this._updateMediaSession();
+      this.onStateChange();
+    } else {
       this.onStateChange();
     }
   }
 
   stopSound(id, fadeSeconds = 0.3) {
+    if (this.loadingSounds.has(id)) {
+      this.loadingSounds.delete(id);
+      this.onStateChange();
+    }
     const entry = this.activeNodes.get(id);
     if (!entry || !this.ctx) return;
 
@@ -5117,17 +5465,214 @@ export class SoundEngine {
   }
 
   /**
+   * Charge (avec cache LRU plafonné à 2 pistes pour préserver la RAM mobile en voiture)
+   * une vraie musique Zen libre de droits et injecte en temps réel un « Passage d'Onde »
+   * neuronal 100% matériel C++ (style Brain.fm / Endel) :
+   * 1. Accordage naturel 432 Hz véritable (`playbackRate = 432 / 440`, zéro artefact de phase)
+   * 2. Modulation spectrale douce du filtre harmonique à la fréquence de l'onde (Alpha/Silva/Schumann/Thêta/Delta)
+   * 3. Pulsation d'amplitude isochrone veloutée (fonctionne aussi bien sur les haut-parleurs de voiture qu'au casque)
+   * 4. Bercement spatial bilatéral gauche-droite lent + sous-porteuse binaurale chaude
+   */
+  async _loadZenMusicBuffer(def) {
+    if (this.zenMusicBuffers.has(def.id)) {
+      const existing = this.zenMusicBuffers.get(def.id);
+      // Rafraîchit l'ordre LRU
+      this.zenMusicBuffers.delete(def.id);
+      this.zenMusicBuffers.set(def.id, existing);
+      return existing;
+    }
+
+    const response = await fetch(def.src);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const arrayBuffer = await response.arrayBuffer();
+    const rawBuffer = await this.ctx.decodeAudioData(arrayBuffer);
+    const seamlessBuffer = this._bakeSeamlessLoopBuffer(rawBuffer, 2.4);
+
+    // Éviction LRU : garde au maximum 2 longues pistes musicales décodées en RAM
+    if (this.zenMusicBuffers.size >= 2) {
+      for (const oldestKey of this.zenMusicBuffers.keys()) {
+        if (!this.activeNodes.has(oldestKey)) {
+          this.zenMusicBuffers.delete(oldestKey);
+          break;
+        }
+      }
+    }
+
+    this.zenMusicBuffers.set(def.id, seamlessBuffer);
+    return seamlessBuffer;
+  }
+
+  async _createZenMusicWithWave(def, destinationNode) {
+    let audioBuffer = null;
+    try {
+      audioBuffer = await this._loadZenMusicBuffer(def);
+    } catch (_) {
+      this.missingFiles.add(def.id);
+      const fallback = this._createAmbientPad(destinationNode);
+      return { ...fallback, isFallback: true };
+    }
+
+    const now = this.ctx.currentTime;
+    const source = this.ctx.createBufferSource();
+    source.buffer = audioBuffer;
+    source.loop = true;
+
+    // 1. Filtre harmonique sculpté par l'onde cérébrale (entraînement neuronal spectral)
+    const waveFilter = this.ctx.createBiquadFilter();
+    waveFilter.type = 'lowpass';
+    waveFilter.Q.setValueAtTime(0.85, now);
+
+    const filterLfo = this.ctx.createOscillator();
+    const filterDepth = this.ctx.createGain();
+    filterLfo.type = 'sine';
+    filterLfo.connect(filterDepth);
+    filterDepth.connect(waveFilter.frequency);
+
+    // 2. Modulation d'amplitude isochrone douce (efficace même sur haut-parleurs auto !)
+    const ampGate = this.ctx.createGain();
+    const ampLfo = this.ctx.createOscillator();
+    const ampDepth = this.ctx.createGain();
+    ampLfo.type = 'sine';
+    ampLfo.connect(ampDepth);
+    ampDepth.connect(ampGate.gain);
+
+    // 3. Bercement stéréo bilatéral lent (gauche <-> droite apaisant)
+    const spatialPan = this.ctx.createStereoPanner();
+    const spatialLfo = this.ctx.createOscillator();
+    const spatialDepth = this.ctx.createGain();
+    spatialLfo.type = 'sine';
+    spatialLfo.connect(spatialDepth);
+    spatialDepth.connect(spatialPan.pan);
+
+    // Légère réverbération soyeuse pour lier l'ondulation
+    const reverbSend = this.ctx.createGain();
+    reverbSend.gain.setValueAtTime(0.18, now);
+
+    source.connect(waveFilter);
+    waveFilter.connect(ampGate);
+    ampGate.connect(spatialPan);
+    spatialPan.connect(destinationNode);
+    if (this.reverbNode) {
+      spatialPan.connect(reverbSend);
+      reverbSend.connect(this.reverbNode);
+    }
+
+    // 4. Sous-lit binaural chaud accordé (subtil au casque, imperceptiblement rond en voiture)
+    const binLeft = this.ctx.createOscillator();
+    const binRight = this.ctx.createOscillator();
+    const panL = this.ctx.createStereoPanner();
+    const panR = this.ctx.createStereoPanner();
+    const binBus = this.ctx.createGain();
+
+    binLeft.type = 'sine';
+    binRight.type = 'sine';
+    panL.pan.setValueAtTime(-1, now);
+    panR.pan.setValueAtTime(1, now);
+
+    binLeft.connect(panL);
+    panL.connect(binBus);
+    binRight.connect(panR);
+    panR.connect(binBus);
+    binBus.connect(destinationNode);
+
+    const applyConfig = (cfg, rampSec = 0.18) => {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      const modeDef = ZEN_WAVE_MODES[cfg.mode] || ZEN_WAVE_MODES['alpha-10'];
+      const amt = cfg.mode === 'pure' ? 0 : Math.max(0, Math.min(1, cfg.intensity));
+      const targetRate = cfg.tune432 ? 432 / 440 : 1.0;
+
+      source.playbackRate.cancelScheduledValues(t);
+      source.playbackRate.setValueAtTime(source.playbackRate.value, t);
+      source.playbackRate.linearRampToValueAtTime(targetRate, t + rampSec);
+
+      const cutoff = amt > 0 ? modeDef.baseCutoff + (1 - amt) * 2600 : 14000;
+      waveFilter.frequency.cancelScheduledValues(t);
+      waveFilter.frequency.setValueAtTime(waveFilter.frequency.value || cutoff, t);
+      waveFilter.frequency.linearRampToValueAtTime(cutoff, t + rampSec);
+
+      const beat = Math.max(0.5, modeDef.beatFreq || 8.0);
+      filterLfo.frequency.setValueAtTime(beat, t);
+      ampLfo.frequency.setValueAtTime(beat, t);
+
+      filterDepth.gain.cancelScheduledValues(t);
+      filterDepth.gain.setValueAtTime(filterDepth.gain.value, t);
+      filterDepth.gain.linearRampToValueAtTime(modeDef.filterSweep * amt, t + rampSec);
+
+      const modAmp = modeDef.ampDepth * amt;
+      ampGate.gain.cancelScheduledValues(t);
+      ampGate.gain.setValueAtTime(ampGate.gain.value || 1.0, t);
+      ampGate.gain.linearRampToValueAtTime(1.0 - modAmp * 0.85, t + rampSec);
+
+      ampDepth.gain.cancelScheduledValues(t);
+      ampDepth.gain.setValueAtTime(ampDepth.gain.value, t);
+      ampDepth.gain.linearRampToValueAtTime(modAmp, t + rampSec);
+
+      spatialLfo.frequency.setValueAtTime(modeDef.panRate || 0.08, t);
+      spatialDepth.gain.cancelScheduledValues(t);
+      spatialDepth.gain.setValueAtTime(spatialDepth.gain.value, t);
+      spatialDepth.gain.linearRampToValueAtTime(modeDef.panWidth * amt, t + rampSec);
+
+      const carrier = (modeDef.carrierFreq || 108.0) * (cfg.tune432 ? 1.0 : 440 / 432);
+      binLeft.frequency.setValueAtTime(carrier, t);
+      binRight.frequency.setValueAtTime(carrier + (modeDef.beatFreq || 0), t);
+
+      binBus.gain.cancelScheduledValues(t);
+      binBus.gain.setValueAtTime(binBus.gain.value || 0.0001, t);
+      binBus.gain.linearRampToValueAtTime(Math.max(0.0001, modeDef.subAmp * amt), t + rampSec);
+    };
+
+    // Initialisation immédiate sans rampe
+    applyConfig(this.zenWaveConfig, 0.02);
+
+    source.start(now);
+    filterLfo.start(now);
+    ampLfo.start(now);
+    spatialLfo.start(now);
+    binLeft.start(now);
+    binRight.start(now);
+
+    return {
+      isFallback: false,
+      updateWave: (newCfg) => applyConfig(newCfg, 0.18),
+      stop: () => {
+        try {
+          source.stop();
+          filterLfo.stop();
+          ampLfo.stop();
+          spatialLfo.stop();
+          binLeft.stop();
+          binRight.stop();
+          source.disconnect();
+          filterLfo.disconnect();
+          ampLfo.disconnect();
+          spatialLfo.disconnect();
+          binLeft.disconnect();
+          binRight.disconnect();
+          waveFilter.disconnect();
+          ampGate.disconnect();
+          spatialPan.disconnect();
+          reverbSend.disconnect();
+          binBus.disconnect();
+        } catch (_) {}
+      }
+    };
+  }
+
+  /**
    * Pré-calcule une seule fois en mémoire le fondu enchaîné (crossfade C1-continu en cosinus)
    * entre la fin et le début d'un AudioBuffer.
    * Permet ensuite d'utiliser un unique `AudioBufferSourceNode` avec `source.loop = true`
    * géré à 100% par le thread matériel C++ Web Audio (zéro setTimeout, zéro micro-coupure en voiture !).
    */
-  _bakeSeamlessLoopBuffer(rawBuffer) {
+  _bakeSeamlessLoopBuffer(rawBuffer, maxFadeSec = 1.8) {
     const numChannels = rawBuffer.numberOfChannels;
     const sampleRate = rawBuffer.sampleRate;
     const totalSamples = rawBuffer.length;
     const fadeSamples = Math.min(
-      Math.floor(sampleRate * 1.8),
+      Math.floor(sampleRate * maxFadeSec),
       Math.floor(totalSamples * 0.22)
     );
 

@@ -111,12 +111,21 @@
         </div>
       </header>
 
-      <!-- 2. NAVIGATION PAR ONGLETS CATÉGORISÉS (Grille 3x2 toujours 100% visible) -->
+      <!-- 2. NAVIGATION PAR ONGLETS CATÉGORISÉS (Bandeau Musiques Zen + Grille 3x2 toujours 100% visible) -->
       <nav class="tabs-nav" role="tablist" aria-label="Catégories sonores">
         <button
-          class="tab-btn is-active"
+          class="tab-btn tab-btn-featured is-active"
           role="tab"
           aria-selected="true"
+          data-tab="tab-zen-music"
+          type="button"
+        >
+          <span>🎶 Musiques Zen &amp; Passage d’Onde (Nouveau)</span>
+        </button>
+        <button
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
           data-tab="tab-frequencies"
           type="button"
         >
@@ -129,7 +138,7 @@
           data-tab="tab-instruments"
           type="button"
         >
-          <span>🕉️ Musique &amp; OM</span>
+          <span>🕉️ Synthé &amp; OM</span>
         </button>
         <button
           class="tab-btn"
@@ -147,7 +156,7 @@
           data-tab="tab-nature"
           type="button"
         >
-          <span>⛺ Nature &amp; Cocon</span>
+          <span>🌿 Vraie Nature</span>
         </button>
         <button
           class="tab-btn"
@@ -169,8 +178,56 @@
         </button>
       </nav>
 
+      <!-- NOUVEL ONGLET VEDETTE : Vraies Musiques Zen + Passage d'Onde Neuronal Dynamique -->
+      <section id="tab-zen-music" class="tab-panel is-active" role="tabpanel">
+        <div class="glass-card zen-wave-studio-card">
+          <div class="zen-wave-header">
+            <div>
+              <span class="zen-wave-kicker">Modulation Neuronale Temps Réel (Style Brain.fm)</span>
+              <h2 class="card-title">Choisissez l’Onde qui traverse la Musique</h2>
+            </div>
+            <label class="zen-432-pill" for="zen-tune-432-toggle" title="Ré-accorde naturellement les musiques 440 Hz vers le diapason doux 432 Hz">
+              <input id="zen-tune-432-toggle" type="checkbox" checked />
+              <span class="zen-432-dot"></span>
+              <span>Diapason 432 Hz</span>
+            </label>
+          </div>
+
+          <div id="zen-wave-modes-grid" class="zen-wave-modes-grid" role="radiogroup" aria-label="Mode de passage d'onde"></div>
+
+          <div class="zen-wave-info-box">
+            <div id="zen-wave-active-title" class="zen-wave-active-title">
+              Onde Alpha (10 Hz) • Calme, Clarté &amp; Route Sereine
+            </div>
+            <p id="zen-wave-active-desc" class="zen-wave-active-desc">
+              Fait respirer la musique à 10 Hz pour apaiser le mental tout en gardant l’esprit clair et détendu.
+            </p>
+          </div>
+
+          <div class="zen-wave-intensity-row">
+            <span class="zen-wave-slider-label">Intensité du passage d’onde :</span>
+            <input
+              id="zen-wave-intensity"
+              type="range"
+              class="volume-slider"
+              min="0"
+              max="100"
+              value="55"
+              aria-label="Intensité de la modulation d'onde dans la musique"
+            />
+            <span id="zen-wave-intensity-pct" class="volume-pct">55%</span>
+          </div>
+        </div>
+
+        <div class="recommendation-banner">
+          <span>🎶 <strong>Astuce Mix :</strong> Lancez l’une des <strong>8 vraies musiques Zen</strong> ci-dessous et combinez-la librement avec un vrai son de l’onglet <em>🌿 Vraie Nature</em> (ex. <em>Aube Sauvage</em>, <em>Jungle Tropicale</em> ou <em>Étang la Nuit</em>).</span>
+        </div>
+
+        <div id="zen-music-container" class="categorized-sections"></div>
+      </section>
+
       <!-- ONGLET 1 : Les 9 Fréquences Sacrées (Solfeggio) + 432 Hz -->
-      <section id="tab-frequencies" class="tab-panel is-active" role="tabpanel">
+      <section id="tab-frequencies" class="tab-panel" role="tabpanel">
         <div class="recommendation-banner">
           <span>✨ <strong>Conseil d’écoute :</strong> Combinez une fréquence sacrée avec un fond musical (onglet <em>Musique &amp; OM</em>) ou un son d’eau pour un enveloppement doux.</span>
         </div>
@@ -196,7 +253,7 @@
       <!-- ONGLET 4 : Nature, Météo, Faune & Cocon -->
       <section id="tab-nature" class="tab-panel" role="tabpanel">
         <div class="recommendation-banner">
-          <span>⛺ <strong>Fonds Continus + Textures Ponctuelles :</strong> Combinez un <em>Fond continu</em> (ex. Pluie sur une tente 70%) avec une <em>Texture ponctuelle</em> (Orage lointain 30% + Feu qui crépite 50%) pour créer un vrai cocon sonore.</span>
+          <span>🌿 <strong>7 Nouveaux Vrais Sons Terrain Studio HQ :</strong> Retrouvez tout en haut de vraies prises de son naturelles (<em>Aube Sauvage, Jungle Tropicale, Grillons, Orage Sauvage, Vent dans les Arbres, Étang de Dordogne &amp; Grand Lac Yellowstone</em>) à mixer avec nos cocons sonores !</span>
         </div>
         <div id="nature-container" class="categorized-sections"></div>
       </section>
@@ -319,7 +376,7 @@
             <div>
               <h2 class="card-title">Application, Mise à Jour &amp; Lien Navigateur</h2>
               <p class="card-subtitle">
-                Version v12 (Optimisée Voiture &amp; Bluetooth A2DP) • Rafraîchissement instantané
+                Version v13 (Vraie Nature + Musiques Zen &amp; Passage d’Onde + Voiture A2DP)
               </p>
             </div>
           </div>
@@ -368,6 +425,10 @@
             <div class="guide-item">
               <h4>✨ Les Fréquences Sacrées &amp; Fonds Musicaux</h4>
               <p>Grâce à l’<strong>Auto-Accordage Sacré</strong>, chaque fond musical (<em>Harpe, Odyssée Ambient, Violoncelles, Kyoto</em>) s’adapte automatiquement à la fréquence choisie (<strong>174 Hz</strong>, <strong>432 Hz</strong>, <strong>528 Hz</strong>...) pour une écoute musicale sans aucune dissonance.</p>
+            </div>
+            <div class="guide-item">
+              <h4>🎶 Crédits Musiques Zen &amp; Archives Sonores Naturelles</h4>
+              <p>Musiques Zen sous licence Creative Commons Attribution 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);">CC BY 4.0</a>) : <em>That Zen Moment, Ethereal Relaxation, Kalimba Relaxation Music, Meditation Impromptu 01, Morning, Fluidscape, Tranquility Base</em> par <strong>Kevin MacLeod</strong> (<a href="https://incompetech.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);">incompetech.com</a>) ; <em>Cylinder Five</em> par <strong>Chris Zabriskie</strong> (<a href="http://chriszabriskie.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);">chriszabriskie.com</a>). Prises de son nature : <strong>U.S. National Park Service &amp; MSU Acoustic Atlas / Yellowstone Sound Library</strong> (Domaine Public), <strong>Daniel Birch</strong> (<em>Trees In The Wind</em>, CC BY 4.0), <strong>DivyaCM</strong> (<em>Rainforest Dawn Chorus</em>, CC BY 4.0) et <strong>Wikimedia Commons</strong> (CC0 / CC BY).</p>
             </div>
           </div>
         </div>

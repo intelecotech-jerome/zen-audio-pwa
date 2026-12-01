@@ -1,7 +1,9 @@
 /**
- * Service Worker (sw.js) — Cache v12 (Mise à jour réseau prioritaire sans cache HTTP obsolète)
+ * Service Worker (sw.js) — Cache v13
+ * - Code UI (HTML/JS/CSS) : Network-First avec `cache: 'no-cache'` (mise à jour immédiate)
+ * - Fichiers Audio (.mp3 / .ogg) : Cache-First à la demande (zéro re-téléchargement en voiture / hors-ligne !)
  */
-const CACHE_NAME = 'aether-zen-pwa-v12';
+const CACHE_NAME = 'aether-zen-pwa-v13';
 
 const CORE_ASSETS = [
   './',
@@ -13,14 +15,7 @@ const CORE_ASSETS = [
   './assets/sounds/rain.ogg',
   './assets/sounds/waves.ogg',
   './assets/sounds/river.ogg',
-  './assets/sounds/fire.ogg',
-  './assets/sounds/tapping.ogg',
-  './assets/sounds/scratching.ogg',
-  './assets/sounds/pages.ogg',
-  './assets/sounds/plastic.ogg',
-  './assets/sounds/bubbles.ogg',
-  './assets/sounds/ice.ogg',
-  './assets/sounds/snow.ogg'
+  './assets/sounds/fire.ogg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -47,6 +42,31 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
+  const isAudioAsset =
+    url.pathname.endsWith('.mp3') ||
+    url.pathname.endsWith('.ogg') ||
+    url.pathname.endsWith('.m4a') ||
+    url.pathname.endsWith('.wav');
+
+  // 1. Pistes audio (Nature & Musiques Zen) : Cache-First avec mise en cache automatique dès la 1re écoute
+  // Permet un démarrage instantané et une écoute 100% hors-ligne en voiture sans saturer l'installation initiale
+  if (isAudioAsset && !event.request.headers.has('range')) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return networkResponse;
+        });
+      })
+    );
+    return;
+  }
+
+  // 2. Code de l'application (HTML / JS / CSS / JSON) : Réseau prioritaire sans cache HTTP obsolète
   const isCodeOrHtml =
     event.request.mode === 'navigate' ||
     url.pathname.endsWith('/') ||
@@ -55,8 +75,6 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.css') ||
     url.pathname.endsWith('.json');
 
-  // Pour le code (HTML/JS/CSS), on force cache: 'no-cache' afin que le téléphone
-  // télécharge toujours immédiatement la dernière version publiée sur GitHub Pages
   const fetchPromise = isCodeOrHtml
     ? fetch(event.request, { cache: 'no-cache' })
     : fetch(event.request);
